@@ -1,7 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import { ClerkProvider } from '@clerk/nextjs';
+import { SafeClerkProvider } from '@/components/safe-clerk-provider';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -21,10 +21,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <ClerkProvider>
-      <html lang="da">
+    <SafeClerkProvider>
+      <html lang="da" className="light">
         <body className={inter.className}>{children}</body>
       </html>
-    </ClerkProvider>
+    </SafeClerkProvider>
   );
 }

@@ -30,28 +30,6 @@
     --chart-4: 0 84% 60%;
     --chart-5: 280 40% 50%;
   }
-
-  .dark {
-    --background: 220 30% 8%;
-    --foreground: 220 10% 96%;
-    --card: 220 28% 11%;
-    --card-foreground: 220 10% 96%;
-    --popover: 220 28% 11%;
-    --popover-foreground: 220 10% 96%;
-    --primary: 38 92% 55%;
-    --primary-foreground: 220 30% 8%;
-    --secondary: 220 25% 16%;
-    --secondary-foreground: 220 10% 86%;
-    --muted: 220 25% 16%;
-    --muted-foreground: 220 10% 55%;
-    --accent: 220 60% 30%;
-    --accent-foreground: 220 10% 96%;
-    --destructive: 0 62% 45%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 220 25% 18%;
-    --input: 220 25% 18%;
-    --ring: 38 92% 55%;
-  }
 }
 
 @layer base {
@@ -59,8 +37,9 @@
     @apply border-border;
   }
   body {
-    @apply bg-white text-foreground;
-    background-color: white;
+    background-color: #ffffff;
+    color: #0f172a;
+    @apply bg-background text-foreground;
   }
 }
 
