@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { SafeClerkProvider } from '@/components/safe-clerk-provider';
 import { Calendar, Chrome as Home, MessageSquare, CreditCard, FileText, Plus, MapPin, Clock, User, Star, TrendingUp, ArrowRight } from 'lucide-react';
 
 const activeJobs = [
@@ -75,6 +76,14 @@ const invoices = [
 ];
 
 export default function DashboardPage() {
+  return (
+    <SafeClerkProvider>
+      <DashboardContent />
+    </SafeClerkProvider>
+  );
+}
+
+function DashboardContent() {
   const { isSignedIn, user } = useUser();
 
   if (!isSignedIn) {

@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { SafeClerkProvider } from '@/components/safe-clerk-provider';
 import { cn } from '@/lib/utils';
 import { ArrowLeft, ArrowRight, MapPin, Calendar as CalendarIcon, Clock, Upload, X, Camera, Chrome as Home, CircleCheck as CheckCircle2, FileText } from 'lucide-react';
 import { format } from 'date-fns';
@@ -37,6 +38,14 @@ const timeSlots = [
 ];
 
 export default function PostJobPage() {
+  return (
+    <SafeClerkProvider>
+      <PostJobContent />
+    </SafeClerkProvider>
+  );
+}
+
+function PostJobContent() {
   const router = useRouter();
   const { isSignedIn, user } = useUser();
   const [step, setStep] = useState(1);

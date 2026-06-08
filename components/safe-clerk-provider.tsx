@@ -3,25 +3,25 @@
 import React, { Component } from 'react';
 import { ClerkProvider } from '@clerk/nextjs';
 
-interface SafeClerkProviderState {
+interface State {
   hasError: boolean;
 }
 
 export class SafeClerkProvider extends Component<
   { children: React.ReactNode },
-  SafeClerkProviderState
+  State
 > {
   constructor(props: { children: React.ReactNode }) {
     super(props);
     this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError() {
+  static getDerivedStateFromError(): State {
     return { hasError: true };
   }
 
-  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.warn('ClerkProvider failed to initialize:', error.message, errorInfo);
+  componentDidCatch(error: Error) {
+    console.warn('ClerkProvider failed:', error.message);
   }
 
   render() {
@@ -29,10 +29,9 @@ export class SafeClerkProvider extends Component<
       return this.props.children;
     }
 
-    try {
-      return <ClerkProvider>{this.props.children}</ClerkProvider>;
-    } catch {
-      return this.props.children;
-    }
+    return <ClerkProvider>{this.props.children}</ClerkProvider>;
   }
 }
+
+
+export { SafeClerkProvider }

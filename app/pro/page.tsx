@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
+import { SafeClerkProvider } from '@/components/safe-clerk-provider';
 import { Calendar, Briefcase, CreditCard, Star, MapPin, Clock, User, TrendingUp, FileCheck, Shield, CircleCheck as CheckCircle2, Upload, Phone, Mail, ArrowRight } from 'lucide-react';
 
 const availableJobs = [
@@ -97,6 +98,14 @@ const earnings = [
 ];
 
 export default function ProPage() {
+  return (
+    <SafeClerkProvider>
+      <ProContent />
+    </SafeClerkProvider>
+  );
+}
+
+function ProContent() {
   const { isSignedIn, user } = useUser();
   const [showOnboarding, setShowOnboarding] = useState(false);
 
