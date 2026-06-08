@@ -5,12 +5,15 @@ import { Inter } from 'next/font/google';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Hilfr - Expert Home Care with Automatic Tax Savings',
-  description: 'Elite, vetted handymen for your home. We automatically report your 26% labor deduction to Skat.dk.',
+  title: 'Nordic Handyman - Danmarks #1 Abonnementsløsning til hjemmevedligeholdelse',
+  description: 'Få rutinemæssig vedligeholdelse med fokus på inspektioner, reparationer og forebyggende pleje. Undgå dyre reparationer og få eksklusive rabatter.',
+  icons: {
+    icon: '/images/Nordic Logo.png',
+  },
   openGraph: {
-    title: 'Hilfr - Expert Home Care with Automatic Tax Savings',
-    description: 'Elite, vetted handymen for your home. We automatically report your 26% labor deduction to Skat.dk.',
-    images: [{ url: 'https://images.pexels.com/photos/4963477/pexels-photo-4963477.jpeg?auto=compress&cs=tinysrgb&w=1200' }],
+    title: 'Nordic Handyman - Danmarks #1 Abonnementsløsning til hjemmevedligeholdelse',
+    description: 'Få rutinemæssig vedligeholdelse med fokus på inspektioner, reparationer og forebyggende pleje.',
+    images: [{ url: '/images/Hero section Cover - Nordic handyman .jpg' }],
   },
 };
 

@@ -4,50 +4,56 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 220 25% 10%;
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 220 25% 10%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 25% 10%;
-    --primary: 220 60% 18%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 220 25% 18%;
-    --muted: 220 14% 95%;
-    --muted-foreground: 220 10% 46%;
-    --accent: 38 92% 50%;
-    --accent-foreground: 220 25% 10%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 220 14% 90%;
-    --input: 220 14% 90%;
-    --ring: 220 60% 18%;
-    --radius: 0.5rem;
-    --chart-1: 220 60% 38%;
-    --chart-2: 38 92% 50%;
-    --chart-3: 145 63% 42%;
-    --chart-4: 0 84% 60%;
-    --chart-5: 280 40% 50%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    background-color: #ffffff;
-    color: #0f172a;
-    @apply bg-background text-foreground;
+    --popover-foreground: 222 47% 11%;
+    --primary: 212 65% 31%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 207 48% 44%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.75rem;
   }
 }
 
 @layer utilities {
-  .gradient-hero {
-    background: linear-gradient(135deg, hsl(220, 60%, 14%) 0%, hsl(220, 55%, 22%) 100%);
+  .animate-scroll-down {
+    animation: scroll-down 40s linear infinite;
   }
-  .gradient-amber {
-    background: linear-gradient(135deg, hsl(38, 92%, 48%) 0%, hsl(32, 95%, 42%) 100%);
+  .animate-scroll-up {
+    animation: scroll-up 40s linear infinite;
   }
+
+  @keyframes scroll-down {
+    from {
+      transform: translateY(-50%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scroll-up {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+}
+
+.gradient-nordic {
+  background: linear-gradient(135deg, #1B4B82 0%, #3A74A4 100%);
 }
