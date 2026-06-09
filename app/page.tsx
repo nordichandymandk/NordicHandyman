@@ -10,7 +10,7 @@ import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
 import {
   Shield,
-  Sparkles, UserCheck, Briefcase, Mail, Facebook, Instagram, Linkedin, Globe, Loader2
+  Sparkles, UserCheck, Briefcase, Mail, Globe, Loader2
 } from 'lucide-react';
 
 export default function Home() {
@@ -103,7 +103,7 @@ export default function Home() {
                 {lang === 'da' ? 'EN' : 'DA'}
               </button>
               <Link href="/kontakt">
-                <Button variant="outline" className="hidden sm:flex border-nordic-navy/20 text-nordic-navy hover:bg-nordic-navy hover:text-white rounded-none px-8 h-12 uppercase tracking-widest text-xs transition-all">
+                <Button variant="outline" className="hidden sm:flex border-nordic-gold/40 text-nordic-navy hover:bg-nordic-navy hover:text-white hover:border-nordic-navy rounded-none px-8 h-12 uppercase tracking-widest text-[10px] font-bold transition-all duration-500">
                   {t.nav.requestConsultation}
                 </Button>
               </Link>
@@ -113,7 +113,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24">
         {/* Background Overlay */}
         <div className="absolute inset-0 bg-black/60 z-10" />
 
@@ -128,42 +128,44 @@ export default function Home() {
           />
         </div>
 
-        <div className="relative z-20 max-w-5xl mx-auto px-4 text-center text-white">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight tracking-tight">
+        <div className="relative z-20 max-w-6xl mx-auto px-4 lg:px-8 text-center text-white py-20">
+          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl mb-10 leading-[1.15] tracking-tight">
             {t.hero.headline}
           </h1>
-          <p className="text-lg md:text-xl lg:text-2xl font-light mb-12 max-w-3xl mx-auto text-white/90 leading-relaxed">
+          <p className="text-lg md:text-xl lg:text-2xl font-light mb-16 max-w-3xl mx-auto text-white/80 leading-relaxed tracking-wide">
             {t.hero.subheadline}
           </p>
 
-          <div className="flex flex-col items-center gap-8">
-            <form onSubmit={handleLeadCapture} className="w-full max-w-md relative group">
-              <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-                <Mail className="w-5 h-5 text-white/60" />
-              </div>
-              <Input
-                type="text"
-                required
-                placeholder={t.hero.inputPlaceholder}
-                value={contactInfo}
-                onChange={(e) => setContactInfo(e.target.value)}
-                className="w-full pl-12 h-16 bg-white/10 backdrop-blur-md border-white/20 text-white placeholder:text-white/60 text-lg rounded-none focus:ring-nordic-gold focus:border-nordic-gold transition-all"
-              />
-              <div className="mt-4 flex gap-4">
-                 <Button
-                   type="submit"
-                   disabled={isSubmitting}
-                   className="flex-1 h-16 bg-white text-nordic-navy hover:bg-nordic-gold hover:text-white text-sm font-bold uppercase tracking-widest rounded-none transition-all disabled:opacity-70"
-                 >
+          <div className="flex flex-col items-center gap-10">
+            <form onSubmit={handleLeadCapture} className="w-full max-w-xl group">
+              <div className="flex flex-col sm:flex-row gap-0 border border-white/20 backdrop-blur-lg bg-black/20 focus-within:border-nordic-gold transition-all">
+                <div className="relative flex-1">
+                  <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+                    <Mail className="w-5 h-5 text-nordic-gold/60" />
+                  </div>
+                  <Input
+                    type="text"
+                    required
+                    placeholder={t.hero.inputPlaceholder}
+                    value={contactInfo}
+                    onChange={(e) => setContactInfo(e.target.value)}
+                    className="w-full pl-16 h-20 bg-transparent border-none text-white placeholder:text-white/40 text-lg rounded-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="h-20 sm:w-64 bg-white text-nordic-navy hover:bg-nordic-gold hover:text-white text-xs font-bold uppercase tracking-[0.2em] rounded-none transition-all disabled:opacity-70"
+                >
                   {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : t.hero.ctaConcierge}
                 </Button>
-                <Link href="#services" className="flex-1">
-                  <Button variant="outline" className="w-full h-16 border-white/40 text-white hover:bg-white/10 text-sm font-bold uppercase tracking-widest rounded-none transition-all">
-                    {t.hero.ctaExplore}
-                  </Button>
-                </Link>
               </div>
             </form>
+
+            <Link href="#services" className="group flex flex-col items-center gap-4 text-white/50 hover:text-white transition-colors duration-500">
+              <span className="text-[10px] uppercase tracking-[0.4em] font-bold">{t.hero.ctaExplore}</span>
+              <div className="w-px h-16 bg-gradient-to-b from-nordic-gold to-transparent group-hover:h-24 transition-all duration-700" />
+            </Link>
           </div>
         </div>
 
@@ -192,48 +194,55 @@ export default function Home() {
       </section>
 
       {/* The Golden Standards */}
-      <section className="py-32 px-4 bg-slate-50">
+      <section className="py-40 px-4 bg-slate-50 relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-nordic-navy/10 to-transparent" />
+
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-24">
-            <h2 className="text-xs uppercase tracking-[0.3em] text-nordic-gold font-bold mb-4">
+          <div className="flex flex-col items-center text-center mb-32">
+            <h2 className="text-[10px] uppercase tracking-[0.5em] text-nordic-gold font-bold mb-8">
               {t.values.title}
             </h2>
-            <h3 className="text-4xl md:text-5xl font-bold text-nordic-navy">
+            <h3 className="font-serif text-4xl md:text-6xl text-nordic-navy max-w-2xl">
               {t.values.subtitle}
             </h3>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-16">
-            <div className="text-center group">
-              <div className="w-20 h-20 mx-auto mb-8 flex items-center justify-center border border-nordic-navy/10 group-hover:border-nordic-gold transition-colors duration-500">
-                <Shield className="w-8 h-8 text-nordic-navy group-hover:text-nordic-gold transition-colors" />
+          <div className="grid lg:grid-cols-3 gap-24">
+            <div className="group">
+              <div className="mb-10 relative">
+                <Shield className="w-10 h-10 text-nordic-gold/40 group-hover:text-nordic-gold transition-colors duration-500" />
+                <span className="absolute -top-4 -left-4 text-4xl font-serif text-nordic-navy/5 group-hover:text-nordic-navy/10 transition-colors">01</span>
               </div>
-              <h4 className="text-xl font-bold text-nordic-navy mb-4">
+              <h4 className="font-serif text-2xl text-nordic-navy mb-6">
                 {t.values.discretion.title}
               </h4>
-              <p className="text-slate-600 leading-relaxed font-light">
+              <p className="text-slate-500 leading-relaxed font-light text-lg tracking-wide">
                 {t.values.discretion.text}
               </p>
             </div>
-            <div className="text-center group">
-              <div className="w-20 h-20 mx-auto mb-8 flex items-center justify-center border border-nordic-navy/10 group-hover:border-nordic-gold transition-colors duration-500">
-                <Sparkles className="w-8 h-8 text-nordic-navy group-hover:text-nordic-gold transition-colors" />
+
+            <div className="group">
+              <div className="mb-10 relative">
+                <Sparkles className="w-10 h-10 text-nordic-gold/40 group-hover:text-nordic-gold transition-colors duration-500" />
+                <span className="absolute -top-4 -left-4 text-4xl font-serif text-nordic-navy/5 group-hover:text-nordic-navy/10 transition-colors">02</span>
               </div>
-              <h4 className="text-xl font-bold text-nordic-navy mb-4">
+              <h4 className="font-serif text-2xl text-nordic-navy mb-6">
                 {t.values.quality.title}
               </h4>
-              <p className="text-slate-600 leading-relaxed font-light">
+              <p className="text-slate-500 leading-relaxed font-light text-lg tracking-wide">
                 {t.values.quality.text}
               </p>
             </div>
-            <div className="text-center group">
-              <div className="w-20 h-20 mx-auto mb-8 flex items-center justify-center border border-nordic-navy/10 group-hover:border-nordic-gold transition-colors duration-500">
-                <UserCheck className="w-8 h-8 text-nordic-navy group-hover:text-nordic-gold transition-colors" />
+
+            <div className="group">
+              <div className="mb-10 relative">
+                <UserCheck className="w-10 h-10 text-nordic-gold/40 group-hover:text-nordic-gold transition-colors duration-500" />
+                <span className="absolute -top-4 -left-4 text-4xl font-serif text-nordic-navy/5 group-hover:text-nordic-navy/10 transition-colors">03</span>
               </div>
-              <h4 className="text-xl font-bold text-nordic-navy mb-4">
+              <h4 className="font-serif text-2xl text-nordic-navy mb-6">
                 {t.values.contact.title}
               </h4>
-              <p className="text-slate-600 leading-relaxed font-light">
+              <p className="text-slate-500 leading-relaxed font-light text-lg tracking-wide">
                 {t.values.contact.text}
               </p>
             </div>
@@ -244,39 +253,38 @@ export default function Home() {
       {/* Services Showcase */}
       <section id="services" className="py-32 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
             <div className="max-w-2xl">
-              <h2 className="text-xs uppercase tracking-[0.3em] text-nordic-gold font-bold mb-4">
+              <h2 className="text-xs uppercase tracking-[0.4em] text-nordic-gold font-bold mb-6">
                 {t.services.title}
               </h2>
-              <h3 className="text-4xl md:text-5xl font-bold text-nordic-navy">
+              <h3 className="font-serif text-4xl md:text-6xl text-nordic-navy">
                 {t.services.subtitle}
               </h3>
             </div>
-            <Link href="/kontakt" className="text-sm font-bold uppercase tracking-widest text-nordic-navy border-b-2 border-nordic-gold pb-2 hover:text-nordic-gold transition-colors">
+            <Link href="/kontakt" className="text-[10px] font-bold uppercase tracking-[0.3em] text-nordic-navy border-b border-nordic-gold/40 pb-2 hover:border-nordic-gold transition-all duration-500">
               {t.services.viewAll}
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {luxuryServices.map((service) => (
-              <Link key={service.slug} href={`/services/${service.slug}`} className="group block">
-                <div className="relative h-[450px] mb-8 overflow-hidden">
-                  <Image
-                    src={service.image}
-                    alt={service.data.name}
-                    fill
-                    className="object-cover grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                  />
-                  <div className="absolute inset-0 bg-nordic-navy/20 group-hover:bg-transparent transition-colors duration-500" />
-                  <div className="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    <div className="w-12 h-px bg-nordic-gold mb-4 group-hover:w-20 transition-all duration-500" />
-                    <h4 className="text-2xl font-bold text-white mb-2">{service.data.name}</h4>
-                  </div>
+              <Link key={service.slug} href={`/services/${service.slug}`} className="group relative block overflow-hidden bg-slate-950 aspect-[3/4]">
+                <Image
+                  src={service.image}
+                  alt={service.data.name}
+                  fill
+                  className="object-cover grayscale-[0.4] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000 ease-out opacity-60 group-hover:opacity-100"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-nordic-navy/90 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-700" />
+
+                <div className="absolute inset-0 p-8 flex flex-col justify-end transform translate-y-8 group-hover:translate-y-0 transition-transform duration-700 ease-out">
+                  <div className="w-8 h-px bg-nordic-gold mb-6 group-hover:w-16 transition-all duration-700" />
+                  <h4 className="font-serif text-2xl md:text-3xl text-white mb-4">{service.data.name}</h4>
+                  <p className="text-white/0 group-hover:text-white/70 font-light leading-relaxed text-xs uppercase tracking-widest transition-all duration-700 delay-100 max-h-0 group-hover:max-h-20 overflow-hidden">
+                    {service.data.text}
+                  </p>
                 </div>
-                <p className="text-slate-600 font-light leading-relaxed text-sm opacity-80 group-hover:opacity-100 transition-opacity">
-                  {service.data.text}
-                </p>
               </Link>
             ))}
           </div>
@@ -284,26 +292,26 @@ export default function Home() {
       </section>
 
       {/* Call to Action: The Concierge Experience */}
-      <section className="py-32 px-4 bg-nordic-navy relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
+      <section className="py-48 px-4 bg-nordic-navy relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-1/2 h-full opacity-[0.03] pointer-events-none">
           <Image src="/images/Nordic Logo.png" alt="Logo Watermark" fill className="object-contain" />
         </div>
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-10 text-white">
+          <h2 className="font-serif text-4xl md:text-6xl mb-12 text-white leading-[1.2]">
             {t.ctaSection.title}
           </h2>
-          <p className="text-xl mb-12 text-white/70 font-light leading-relaxed">
+          <p className="text-xl mb-16 text-white/60 font-light leading-relaxed tracking-wide">
             {t.ctaSection.text}
           </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+          <div className="flex flex-col sm:flex-row gap-8 justify-center">
             <Link href="/kontakt">
-              <Button size="lg" className="bg-nordic-gold text-white hover:bg-nordic-navy hover:text-white text-sm font-bold uppercase tracking-[0.2em] px-12 py-8 rounded-none transition-all">
+              <Button size="lg" className="bg-white text-nordic-navy hover:bg-nordic-gold hover:text-white text-[10px] font-bold uppercase tracking-[0.3em] px-16 py-10 rounded-none transition-all duration-500 shadow-2xl">
                 {t.ctaSection.book}
               </Button>
             </Link>
             <a href="tel:+4571873367">
-              <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 text-sm font-bold uppercase tracking-[0.2em] px-12 py-8 rounded-none transition-all">
+              <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-[0.3em] px-16 py-10 rounded-none transition-all duration-500">
                 {t.ctaSection.call}
               </Button>
             </a>

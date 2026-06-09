@@ -64,6 +64,21 @@ export const translations = {
       book: 'Book en Konsultation',
       call: 'Ring direkte',
     },
+    contact: {
+      title: 'Kontakt os',
+      subtitle: 'Har du spørgsmål til vores tjenester eller brug for et uforpligtende tilbud? Vi sidder klar til at hjælpe dig.',
+      phone: 'Ring til os',
+      email: 'Send en mail',
+      visit: 'Besøg os',
+      form: {
+        name: 'Navn',
+        namePlaceholder: 'Dit navn',
+        emailPlaceholder: 'din@email.dk',
+        message: 'Besked',
+        messagePlaceholder: 'Hvordan kan vi hjælpe?',
+        send: 'Send besked',
+      }
+    },
     footer: {
       about: 'Eksklusiv ejendomspleje og concierge-service til private hjem, ambassader og internationale organisationer i Storkøbenhavn og Nordsjælland.',
       rights: 'Alle rettigheder forbeholdes. CVR: 45009769',
@@ -133,6 +148,21 @@ export const translations = {
       text: 'We invite you to a non-binding conversation about your needs for maintenance and discreet care of the property.',
       book: 'Book a Consultation',
       call: 'Call directly',
+    },
+    contact: {
+      title: 'Contact us',
+      subtitle: 'Do you have questions about our services or need a non-binding offer? We are ready to help you.',
+      phone: 'Call us',
+      email: 'Send an email',
+      visit: 'Visit us',
+      form: {
+        name: 'Name',
+        namePlaceholder: 'Your name',
+        emailPlaceholder: 'your@email.com',
+        message: 'Message',
+        messagePlaceholder: 'How can we help?',
+        send: 'Send message',
+      }
     },
     footer: {
       about: 'Exclusive property care and concierge service for private homes, embassies, and international organizations in Greater Copenhagen and North Zealand.',

@@ -1,9 +1,11 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Playfair_Display } from 'next/font/google';
 import { LanguageProvider } from '@/components/language-provider';
+import { Toaster } from 'sonner';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
 
 export const metadata: Metadata = {
   title: 'Nordic Handyman - Kompromisløs ejendomsservice til Danmarks mest eksklusive adresser',
@@ -24,10 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="da" className="light scroll-smooth">
+    <html lang="da" className={`light scroll-smooth ${inter.variable} ${playfair.variable}`}>
       <body className={inter.className}>
         <LanguageProvider>
           {children}
+          <Toaster position="top-right" />
         </LanguageProvider>
       </body>
     </html>
