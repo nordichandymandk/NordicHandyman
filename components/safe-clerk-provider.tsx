@@ -33,3 +33,5 @@ export class SafeClerkProvider extends Component<
   }
 }
 
+
+export { SafeClerkProvider }
