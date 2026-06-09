@@ -115,7 +115,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         {/* Background Overlay */}
-        <div className="absolute inset-0 bg-black/45 z-10" />
+        <div className="absolute inset-0 bg-black/60 z-10" />
 
         {/* Visual Background - YouTube Video */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
