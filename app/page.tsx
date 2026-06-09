@@ -117,14 +117,14 @@ export default function Home() {
         {/* Background Overlay */}
         <div className="absolute inset-0 bg-black/45 z-10" />
 
-        {/* Visual Background */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/Hero section Cover - Nordic handyman .jpg"
-            alt="Luxury Estate"
-            fill
-            className="object-cover scale-105"
-            priority
+        {/* Visual Background - YouTube Video */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <iframe
+            className="absolute top-1/2 left-1/2 w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.77vh] -translate-x-1/2 -translate-y-1/2"
+            src="https://www.youtube.com/embed/kkXMd1lIQuM?autoplay=1&mute=1&controls=0&loop=1&playlist=kkXMd1lIQuM&showinfo=0&rel=0&modestbranding=1"
+            title="Nordic Handyman Luxury Background"
+            frameBorder="0"
+            allow="autoplay; fullscreen"
           />
         </div>
 
@@ -298,11 +298,11 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/kontakt">
-              <Button size="lg" className="bg-nordic-gold text-white hover:bg-white hover:text-nordic-navy text-sm font-bold uppercase tracking-[0.2em] px-12 py-8 rounded-none transition-all">
+              <Button size="lg" className="bg-nordic-gold text-white hover:bg-nordic-navy hover:text-white text-sm font-bold uppercase tracking-[0.2em] px-12 py-8 rounded-none transition-all">
                 {t.ctaSection.book}
               </Button>
             </Link>
-            <a href="tel:+4512345678">
+            <a href="tel:+4571873367">
               <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 text-sm font-bold uppercase tracking-[0.2em] px-12 py-8 rounded-none transition-all">
                 {t.ctaSection.call}
               </Button>
@@ -326,17 +326,6 @@ export default function Home() {
               <p className="text-slate-500 font-light text-lg max-w-md mb-10 leading-relaxed">
                 {t.footer.about}
               </p>
-              <div className="flex gap-8">
-                <a href="#" className="text-nordic-navy/40 hover:text-nordic-gold transition-colors">
-                  <Facebook className="w-5 h-5" />
-                </a>
-                <a href="#" className="text-nordic-navy/40 hover:text-nordic-gold transition-colors">
-                  <Instagram className="w-5 h-5" />
-                </a>
-                <a href="#" className="text-nordic-navy/40 hover:text-nordic-gold transition-colors">
-                  <Linkedin className="w-5 h-5" />
-                </a>
-              </div>
             </div>
 
             <div>
@@ -360,7 +349,7 @@ export default function Home() {
           </div>
 
           <div className="pt-12 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-400 text-xs uppercase tracking-widest">
-            <p>© 2024 Nordic Handyman. {t.footer.rights}</p>
+            <p>© 2026 Nordic Handyman. {t.footer.rights}</p>
             <p>Hellerup • Strandvejen • København</p>
           </div>
         </div>

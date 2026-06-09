@@ -66,7 +66,7 @@ export const translations = {
     },
     footer: {
       about: 'Eksklusiv ejendomspleje og concierge-service til private hjem, ambassader og internationale organisationer i Storkøbenhavn og Nordsjælland.',
-      rights: 'Alle rettigheder forbeholdes.',
+      rights: 'Alle rettigheder forbeholdes. CVR: 45009769',
     }
   },
   en: {
@@ -136,7 +136,7 @@ export const translations = {
     },
     footer: {
       about: 'Exclusive property care and concierge service for private homes, embassies, and international organizations in Greater Copenhagen and North Zealand.',
-      rights: 'All rights reserved.',
+      rights: 'All rights reserved. CVR: 45009769',
     }
   }
 };

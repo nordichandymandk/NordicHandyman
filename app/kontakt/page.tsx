@@ -21,7 +21,7 @@ export default function Kontakt() {
                 </div>
                 <div>
                   <h4 className="font-bold text-nordic-navy">Ring til os</h4>
-                  <p className="text-slate-600">+45 70 20 30 40</p>
+                  <p className="text-slate-600">+45 71 87 33 67</p>
                 </div>
               </div>
               <div className="flex gap-4">
@@ -30,7 +30,7 @@ export default function Kontakt() {
                 </div>
                 <div>
                   <h4 className="font-bold text-nordic-navy">Send en mail</h4>
-                  <p className="text-slate-600">kontakt@nordichandyman.dk</p>
+                  <p className="text-slate-600">nordichandymandk@gmail.com</p>
                 </div>
               </div>
               <div className="flex gap-4">
@@ -39,7 +39,7 @@ export default function Kontakt() {
                 </div>
                 <div>
                   <h4 className="font-bold text-nordic-navy">Besøg os</h4>
-                  <p className="text-slate-600">Håndværkervej 1, 2100 København Ø</p>
+                  <p className="text-slate-600">Strandvejen 100, 2900 Hellerup</p>
                 </div>
               </div>
             </div>

@@ -148,7 +148,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
                     {t.nav.requestConsultation}
                   </Button>
                 </Link>
-                <a href="tel:+4512345678" className="block text-center py-4 text-nordic-navy font-bold border border-nordic-navy/10 hover:border-nordic-navy transition-all uppercase tracking-widest text-xs">
+                <a href="tel:+4571873367" className="block text-center py-4 text-nordic-navy font-bold border border-nordic-navy/10 hover:border-nordic-navy transition-all uppercase tracking-widest text-xs">
                   {t.ctaSection.call}
                 </a>
               </div>
@@ -173,7 +173,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             <h2 className="text-3xl md:text-5xl font-bold mb-8">{t.ctaSection.title}</h2>
             <p className="text-xl text-white/70 font-light mb-12">{t.ctaSection.text}</p>
             <Link href="/kontakt">
-              <Button size="lg" className="bg-nordic-gold text-white hover:bg-white hover:text-nordic-navy rounded-none uppercase tracking-widest px-12 py-8 transition-all">
+              <Button size="lg" className="bg-nordic-gold text-white hover:bg-nordic-navy hover:text-white rounded-none uppercase tracking-widest px-12 py-8 transition-all">
                 {t.nav.requestConsultation}
               </Button>
             </Link>
@@ -191,6 +191,9 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             height={45}
             className="mx-auto mb-12"
           />
+          <p className="text-slate-400 text-xs uppercase tracking-[0.3em] mb-4">
+            © 2026 Nordic Handyman. {t.footer.rights}
+          </p>
           <p className="text-slate-400 text-xs uppercase tracking-[0.3em]">
             Hellerup • Strandvejen • København
           </p>

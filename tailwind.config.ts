@@ -24,6 +24,7 @@ const config: Config = {
           navy: '#1B4B82', // Deep Navy from logo
           blue: '#3A74A4', // Nordic Blue from logo
           lightBlue: '#9BB8D3', // Lighter shade from logo
+          gold: '#C5A059', // Luxury Gold
           white: '#FFFFFF',
           gray: '#F8FAFC',
         },
