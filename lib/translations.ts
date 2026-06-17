@@ -10,9 +10,9 @@ export const translations = {
     hero: {
       headline: 'Kompromisløs ejendomsservice til Danmarks mest eksklusive adresser.',
       subheadline: 'Fra diskret ambassadevedligeholdelse i Hellerup til finpudset parkpleje og premium bilpleje på Strandvejen. Vi varetager dine værdier med absolut diskretion og tårnhøjt fagligt niveau.',
-      inputPlaceholder: 'Indtast telefonnummer eller e-mail',
+      inputPlaceholder: 'Indtast dit telefonnummer eller e-mail for en fortrolig samtale',
       ctaConcierge: 'Kontakt Vores Concierge',
-      ctaExplore: 'Udforsk Services',
+      ctaExplore: 'Udforsk Vores Services',
     },
     banners: {
       pet: 'PET-egnethed & Straffeattest',
@@ -41,7 +41,7 @@ export const translations = {
       viewAll: 'Se alle ydelser',
       items: {
         ejendomspleje: {
-          name: 'Ejendomspleje',
+          name: 'Ejendomspleje & Villa Service',
           text: 'Strukturel vedligeholdelse, high-end tømrerarbejde, præcisionsmaling og præventive eftersyn for luksusejendomme og diplomatiske boliger.',
         },
         havepleje: {
@@ -49,7 +49,7 @@ export const translations = {
           text: 'Omfattende pleje af godser og parker. Vi holder dine haver, indkørsler og udendørs opholdsrum i upåklagelig stand året rundt.',
         },
         bilpleje: {
-          name: 'Premium Detailing',
+          name: 'Bilpleje af Særlig Karakter',
           text: 'On-site bilpleje på museumsniveau, lakkorrektion og interiørrestaurering for luksusbiler og diplomatiske flåder.',
         },
         ambassadeservice: {
@@ -95,9 +95,9 @@ export const translations = {
     hero: {
       headline: 'Uncompromising property service for Denmark\'s most exclusive addresses.',
       subheadline: 'From discreet embassy maintenance in Hellerup to pristine park care and premium car care on Strandvejen. We protect your assets with absolute discretion and an exceptionally high level of professionalism.',
-      inputPlaceholder: 'Enter phone number or email',
+      inputPlaceholder: 'Enter your phone number or email for a confidential conversation',
       ctaConcierge: 'Contact Our Concierge',
-      ctaExplore: 'Explore Services',
+      ctaExplore: 'Explore Our Services',
     },
     banners: {
       pet: 'PET-eligibility & Clean Records',

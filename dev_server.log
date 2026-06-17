@@ -2,15 +2,20 @@
 > nextjs@0.1.0 dev
 > next dev
 
+ ⚠ Port 3000 is in use, trying 3001 instead.
+ ⚠ Port 3001 is in use, trying 3002 instead.
   ▲ Next.js 13.5.7
-  - Local:        http://localhost:3000
+  - Local:        http://localhost:3002
 
- ✓ Ready in 2.8s
- ✓ Compiled /middleware in 319ms (54 modules)
+ ✓ Ready in 1902ms
+ ✓ Compiled /middleware in 189ms (54 modules)
 Browserslist: caniuse-lite is outdated. Please run:
   npx update-browserslist-db@latest
   Why you should do it regularly: https://github.com/browserslist/update-db#readme
  ○ Compiling /page ...
+
+warn - The class `duration-[1500ms]` is ambiguous and matches multiple utilities.
+warn - If this is content and not a class, replace it with `duration-&lsqb;1500ms&rsqb;` to silence this warning.
  ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
 Critical dependency: the request of a dependency is an expression
 
@@ -21,7 +26,7 @@ Import trace for requested module:
 ./lib/supabase.ts
 ./app/page.tsx
 
- ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+ ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
  ⚠ ./node_modules/@supabase/realtime-js/dist/main/RealtimeClient.js
 Critical dependency: the request of a dependency is an expression
 
@@ -50,5 +55,4 @@ Import trace for requested module:
 ./lib/supabase.ts
 ./app/page.tsx
 
- ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-[?25h
+ ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3002". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
