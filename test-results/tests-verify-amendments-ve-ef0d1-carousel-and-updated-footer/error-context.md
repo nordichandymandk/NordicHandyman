@@ -6,8 +6,8 @@
 
 # Test info
 
-- Name: tests/final_verify.spec.ts >> verify luxury transformation and contact page
-- Location: tests/final_verify.spec.ts:3:5
+- Name: tests/verify-amendments.spec.ts >> verify luxury carousel and updated footer
+- Location: tests/verify-amendments.spec.ts:3:5
 
 # Error details
 

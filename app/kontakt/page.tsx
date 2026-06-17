@@ -177,7 +177,7 @@ export default function Kontakt() {
 
       <footer className="py-12 border-t border-slate-200 text-center">
         <p className="text-[10px] uppercase tracking-widest text-slate-400 font-medium">
-          Nordic Handyman © 2026 • Hellerup • Strandvejen
+          Nordic Handyman © 2026 • Hellerup • Strandvejen • Nordhavn
         </p>
       </footer>
     </div>

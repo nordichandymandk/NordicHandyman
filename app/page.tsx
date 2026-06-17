@@ -292,29 +292,93 @@ export default function Home() {
       </section>
 
       {/* Call to Action: The Concierge Experience */}
-      <section className="py-48 px-4 bg-nordic-navy relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full opacity-[0.03] pointer-events-none">
-          <Image src="/images/Nordic Logo.png" alt="Logo Watermark" fill className="object-contain" />
+      <section className="relative min-h-[800px] flex items-center bg-nordic-navy overflow-hidden">
+        {/* Background Animated Carousel */}
+        <div className="absolute inset-0 z-0 opacity-20 flex gap-4 px-4 overflow-hidden pointer-events-none">
+          {/* Column 1 */}
+          <div className="flex-1 flex flex-col gap-4 animate-scroll-up">
+            {[
+              '/images/Brick layer.jpg',
+              '/images/Gardner.jpg',
+              '/images/Hero section Cover - Nordic handyman .jpg',
+              '/images/Nordic Handyman.jpg',
+              '/images/Painter.jpg',
+              '/images/Brick layer.jpg',
+              '/images/Gardner.jpg',
+              '/images/Hero section Cover - Nordic handyman .jpg',
+              '/images/Nordic Handyman.jpg',
+              '/images/Painter.jpg',
+            ].map((src, i) => (
+              <div key={i} className="relative aspect-[3/4] w-full overflow-hidden border border-white/10">
+                <Image src={src} alt="Property Care" fill className="object-cover grayscale" />
+              </div>
+            ))}
+          </div>
+
+          {/* Column 2 */}
+          <div className="flex-1 hidden md:flex flex-col gap-4 animate-scroll-down">
+            {[
+              '/images/VVS.jpg',
+              '/images/Electrician.jpg',
+              '/images/Carpenter.jpg',
+              '/images/Window cleaner.jpg',
+              '/images/Plastering.jpg',
+              '/images/VVS.jpg',
+              '/images/Electrician.jpg',
+              '/images/Carpenter.jpg',
+              '/images/Window cleaner.jpg',
+              '/images/Plastering.jpg',
+            ].map((src, i) => (
+              <div key={i} className="relative aspect-[3/4] w-full overflow-hidden border border-white/10">
+                <Image src={src} alt="Estate Maintenance" fill className="object-cover grayscale" />
+              </div>
+            ))}
+          </div>
+
+          {/* Column 3 */}
+          <div className="flex-1 hidden lg:flex flex-col gap-4 animate-scroll-up">
+            {[
+              '/images/Brick layer (2).jpg',
+              '/images/Electrician (2).jpg',
+              '/images/Cleaner.jpg',
+              '/images/funiture assemby.jpg',
+              '/images/movers.jpg',
+              '/images/Brick layer (2).jpg',
+              '/images/Electrician (2).jpg',
+              '/images/Cleaner.jpg',
+              '/images/funiture assemby.jpg',
+              '/images/movers.jpg',
+            ].map((src, i) => (
+              <div key={i} className="relative aspect-[3/4] w-full overflow-hidden border border-white/10">
+                <Image src={src} alt="Concierge Services" fill className="object-cover grayscale" />
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h2 className="font-serif text-4xl md:text-6xl mb-12 text-white leading-[1.2]">
-            {t.ctaSection.title}
-          </h2>
-          <p className="text-xl mb-16 text-white/60 font-light leading-relaxed tracking-wide">
-            {t.ctaSection.text}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-8 justify-center">
-            <Link href="/kontakt">
-              <Button size="lg" className="bg-white text-nordic-navy hover:bg-nordic-gold hover:text-white text-[10px] font-bold uppercase tracking-[0.3em] px-16 py-10 rounded-none transition-all duration-500 shadow-2xl">
-                {t.ctaSection.book}
-              </Button>
-            </Link>
-            <a href="tel:+4571873367">
-              <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-[0.3em] px-16 py-10 rounded-none transition-all duration-500">
-                {t.ctaSection.call}
-              </Button>
-            </a>
+        {/* Content Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-nordic-navy via-nordic-navy/90 to-transparent z-10" />
+
+        <div className="relative z-20 max-w-7xl mx-auto px-4 lg:px-8 w-full py-32">
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-4xl md:text-6xl mb-10 text-white leading-[1.15]">
+              {t.ctaSection.title}
+            </h2>
+            <p className="text-xl mb-14 text-white/60 font-light leading-relaxed tracking-wide">
+              {t.ctaSection.text}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-6">
+              <Link href="/kontakt">
+                <Button size="lg" className="bg-white text-nordic-navy hover:bg-nordic-gold hover:text-white text-[10px] font-bold uppercase tracking-[0.3em] px-16 py-10 rounded-none transition-all duration-500">
+                  {t.ctaSection.book}
+                </Button>
+              </Link>
+              <a href="tel:+4571873367">
+                <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-[0.3em] px-16 py-10 rounded-none transition-all duration-500">
+                  {t.ctaSection.call}
+                </Button>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -358,7 +422,7 @@ export default function Home() {
 
           <div className="pt-12 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-400 text-xs uppercase tracking-widest">
             <p>© 2026 Nordic Handyman. {t.footer.rights}</p>
-            <p>Hellerup • Strandvejen • København</p>
+            <p>Hellerup • Strandvejen • Nordhavn • København</p>
           </div>
         </div>
       </footer>
