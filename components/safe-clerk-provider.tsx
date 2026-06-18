@@ -29,9 +29,12 @@ export class SafeClerkProvider extends Component<
       return this.props.children;
     }
 
-    return <ClerkProvider>{this.props.children}</ClerkProvider>;
+    const publishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
+    if (!publishableKey) {
+      return <>{this.props.children}</>;
+    }
+
+    return <ClerkProvider publishableKey={publishableKey}>{this.props.children}</ClerkProvider>;
   }
 }
-
-
-export { SafeClerkProvider }

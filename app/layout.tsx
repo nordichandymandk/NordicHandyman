@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Inter, Playfair_Display } from 'next/font/google';
 import { LanguageProvider } from '@/components/language-provider';
 import { Toaster } from 'sonner';
+import { SafeClerkProvider } from '@/components/safe-clerk-provider';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
@@ -28,10 +29,12 @@ export default function RootLayout({
   return (
     <html lang="da" className={`light scroll-smooth ${inter.variable} ${playfair.variable}`}>
       <body className={inter.className}>
-        <LanguageProvider>
-          {children}
-          <Toaster position="top-right" />
-        </LanguageProvider>
+        <SafeClerkProvider>
+          <LanguageProvider>
+            {children}
+            <Toaster position="top-right" />
+          </LanguageProvider>
+        </SafeClerkProvider>
       </body>
     </html>
   );
