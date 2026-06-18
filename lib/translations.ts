@@ -9,7 +9,9 @@ export const translations = {
     },
     hero: {
       headline: 'Kompromisløs ejendomspleje til Danmarks mest eksklusive adresser.',
-      subheadline: 'Vi varetager herskabsejendomme, ambassader og luksusvillaer i Hellerup, Charlottenlund og langs Strandvejen. Altid med absolut diskretion og tårnhøjt fagligt niveau.',
+      subheadlinePrefix: 'Vi varetager herskabsejendomme, ',
+      subheadlineHighlight: 'ambassader og luksusvillaer i Hellerup, Charlottenlund og langs Strandvejen',
+      subheadlineSuffix: '. Altid med absolut diskretion og tårnhøjt fagligt niveau.',
       inputPlaceholder: 'Indtast dit telefonnummer eller e-mail for en fortrolig samtale',
       ctaConcierge: 'Kontakt Vores Concierge',
       ctaExplore: 'Udforsk Vores Services',
@@ -17,7 +19,7 @@ export const translations = {
     banners: {
       pet: 'PET-egnethed & Straffeattest',
       vat: 'Momsfritagede fakturaer til ambassader',
-      insurance: 'Fuld ansvarsforsikring op til 10 mio. DKK',
+      insurance: 'Omfattende ansvarsforsikring for total tryghed',
     },
     values: {
       title: 'Vores Fundament',
@@ -68,7 +70,7 @@ export const translations = {
       benefits: [
         'Sikkerhedsgodkendt personale',
         'Dedikeret Estate Manager',
-        'Forsikret op til 10 mio. DKK',
+        'Omfattende ansvarsforsikring',
         'Momsfri fakturering til ambassader'
       ]
     },
@@ -102,7 +104,9 @@ export const translations = {
     },
     hero: {
       headline: 'Uncompromising property care for Denmark\'s most exclusive addresses.',
-      subheadline: 'We manage manor houses, embassies, and luxury villas in Hellerup, Charlottenlund, and along Strandvejen. Always with absolute discretion and an exceptionally high level of professionalism.',
+      subheadlinePrefix: 'We manage manor houses, ',
+      subheadlineHighlight: 'embassies, and luxury villas in Hellerup, Charlottenlund, and along Strandvejen',
+      subheadlineSuffix: '. Always with absolute discretion and an exceptionally high level of professionalism.',
       inputPlaceholder: 'Enter your phone number or email for a confidential conversation',
       ctaConcierge: 'Contact Our Concierge',
       ctaExplore: 'Explore Our Services',
@@ -110,7 +114,7 @@ export const translations = {
     banners: {
       pet: 'PET-eligibility & Clean Records',
       vat: 'VAT-exempt billing for embassies',
-      insurance: 'Full liability insurance up to 10M DKK',
+      insurance: 'Comprehensive liability insurance for total peace of mind',
     },
     values: {
       title: 'Our Foundation',
@@ -161,7 +165,7 @@ export const translations = {
       benefits: [
         'Security-vetted personnel',
         'Dedicated Estate Manager',
-        'Insured up to 10M DKK',
+        'Comprehensive liability insurance',
         'VAT-exempt billing for embassies'
       ]
     },

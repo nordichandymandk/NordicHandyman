@@ -12,6 +12,7 @@ import {
   Shield,
   Sparkles, UserCheck, Briefcase, Mail, Globe, Loader2
 } from 'lucide-react';
+import { ServiceMap } from '@/components/service-map';
 
 const carouselData = [
   { slug: 'murer', img: '/images/Brick layer.jpg' },
@@ -157,7 +158,11 @@ export default function Home() {
             {t.hero.headline}
           </h1>
           <h2 className="font-inter text-lg md:text-xl lg:text-2xl font-light mb-16 max-w-4xl mx-auto text-white/90 leading-relaxed tracking-wide">
-            {t.hero.subheadline}
+            {t.hero.subheadlinePrefix}
+            <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-white via-nordic-gold to-white bg-[length:200%_auto] animate-glisten font-medium">
+              {t.hero.subheadlineHighlight}
+            </span>
+            {t.hero.subheadlineSuffix}
           </h2>
 
           <div className="flex flex-col items-center gap-10">
@@ -407,6 +412,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ServiceMap />
 
       {/* Footer */}
       <footer className="bg-white text-nordic-navy py-24 px-4 border-t border-slate-100">
