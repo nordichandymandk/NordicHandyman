@@ -2,100 +2,109 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Search, Shield, Clock, FileCheck, Star, MapPin, Leaf, Heart, Wrench, ChevronRight, Phone, Mail, Facebook, Linkedin, Instagram, CircleCheck as CheckCircle2, Users, Building2, TrendingUp, CreditCard, Calculator } from 'lucide-react';
-
-const services = [
-  {
-    category: 'Aging-in-Place',
-    slug: 'aging-in-place',
-    icon: Heart,
-    color: 'bg-rose-50 text-rose-600',
-    description: 'Bathroom safety, stair lifts, doorway widening',
-    items: ['Grab Bar Installation', 'Walk-in Shower Conversion', 'Stair Lifts', 'Doorway Widening'],
-    image: 'https://images.pexels.com/photos/4992834/pexels-photo-4992834.jpeg?auto=compress&cs=tinysrgb&w=600',
-  },
-  {
-    category: 'Eco-Handyman',
-    slug: 'eco-handyman',
-    icon: Leaf,
-    color: 'bg-emerald-50 text-emerald-600',
-    description: 'Heat pump installation, solar panel prep, insulation',
-    items: ['Heat Pump Installation', 'Solar Panel Prep', 'Insulation Upgrade', 'Energy Audit'],
-    image: 'https://images.pexels.com/photos/9832732/pexels-photo-9832732.jpeg?auto=compress&cs=tinysrgb&w=600',
-  },
-  {
-    category: 'Standard Gigs',
-    slug: 'standard-gigs',
-    icon: Wrench,
-    color: 'bg-slate-50 text-slate-600',
-    description: 'IKEA assembly, painting, gardening, appliance repair',
-    items: ['IKEA Assembly', 'Interior Painting', 'Garden Maintenance', 'Appliance Repair'],
-    image: 'https://images.pexels.com/photos/4963477/pexels-photo-4963477.jpeg?auto=compress&cs=tinysrgb&w=600',
-  },
-];
-
-const testimonials = [
-  {
-    name: 'Mette Andersen',
-    role: 'Homeowner, Copenhagen',
-    content: 'The tax deduction was automatically processed. Saved me hours of paperwork and 2,400kr on my bathroom renovation.',
-    rating: 5,
-  },
-  {
-    name: 'Lars Petersen',
-    role: 'Property Manager, Aarhus',
-    content: 'Managing maintenance across 47 apartments has never been easier. The B2B dashboard is exceptional.',
-    rating: 5,
-  },
-  {
-    name: 'Sofie Nielsen',
-    role: 'Senior Care, Odense',
-    content: 'Mom can now safely use her bathroom. The aging-in-place specialist was professional and thorough.',
-    rating: 5,
-  },
-];
-
-const partners = [
-  'Boligselskabet Sjelland', 'Lejerbo Copenhagen', 'AB Andelsbolig', 'KAB', 'FSB',
-];
+import { useLanguage } from '@/components/language-provider';
+import { supabase } from '@/lib/supabase';
+import { toast } from 'sonner';
+import {
+  Shield,
+  Sparkles, UserCheck, Briefcase, Mail, Globe, Loader2
+} from 'lucide-react';
 
 export default function Home() {
-  const [postalCode, setPostalCode] = useState('');
+  const [contactInfo, setContactInfo] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { lang, setLang, t } = useLanguage();
+
+  const luxuryServices = [
+    {
+      slug: 'ejendomspleje',
+      image: '/images/Brick layer.jpg',
+      data: t.services.items.ejendomspleje
+    },
+    {
+      slug: 'havepleje',
+      image: '/images/Gardner.jpg',
+      data: t.services.items.havepleje
+    },
+    {
+      slug: 'bilpleje',
+      image: '/images/Hero section Cover - Nordic handyman .jpg',
+      data: t.services.items.bilpleje
+    },
+    {
+      slug: 'ambassadeservice',
+      image: '/images/Nordic Handyman.jpg',
+      data: t.services.items.ambassadeservice
+    }
+  ];
+
+  const handleLeadCapture = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!contactInfo) return;
+
+    setIsSubmitting(true);
+    try {
+      const { error } = await supabase
+        .from('leads')
+        .insert([{ contact_info: contactInfo, source: 'hero_capture', language: lang }]);
+
+      if (error) throw error;
+
+      toast.success(lang === 'da' ? 'Tak! Vi kontakter dig snarest.' : 'Thank you! We will contact you shortly.');
+      setContactInfo('');
+    } catch (error) {
+      console.error('Error saving lead:', error);
+      toast.error(lang === 'da' ? 'Der opstod en fejl. Prøv venligst igen.' : 'An error occurred. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
-    <div className="min-h-screen">
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+    <div className="min-h-screen bg-white">
+      {/* Redesigned Luxury Header */}
+      <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center gap-8">
-              <Link href="/" className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-lg gradient-amber flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">H</span>
-                </div>
-                <span className="text-xl font-bold text-slate-900">Hilfr</span>
+          <div className="flex justify-between items-center h-24">
+            <div className="flex items-center gap-12">
+              <Link href="/" className="flex items-center">
+                <Image
+                  src="/images/Nordic Handyman Logo.png"
+                  alt="Nordic Handyman"
+                  width={220}
+                  height={50}
+                  className="h-10 w-auto"
+                />
               </Link>
-              <div className="hidden md:flex items-center gap-6">
-                <Link href="/services" className="text-sm font-medium text-slate-600 hover:text-slate-900">Services</Link>
-                <Link href="/b2b" className="text-sm font-medium text-slate-600 hover:text-slate-900">For Businesses</Link>
-                <Link href="/tax-savings" className="text-sm font-medium text-slate-600 hover:text-slate-900">Tax Savings</Link>
-                <Link href="/pricing" className="text-sm font-medium text-slate-600 hover:text-slate-900">Pricing</Link>
+              <div className="hidden lg:flex items-center gap-10">
+                <Link href="#services" className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase">
+                  {t.nav.propertyCare}
+                </Link>
+                <Link href="#services" className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase">
+                  {t.nav.gardenPark}
+                </Link>
+                <Link href="#services" className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase">
+                  {t.nav.detailing}
+                </Link>
+                <Link href="#services" className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase">
+                  {t.nav.diplomatic}
+                </Link>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <Link href="/pro" className="hidden sm:block text-sm font-medium text-slate-600 hover:text-slate-900">
-                Work as a Pro
-              </Link>
-              <Link href="/dashboard">
-                <Button variant="outline" size="sm">Log ind</Button>
-              </Link>
-              <Link href="/post-job">
-                <Button size="sm" className="gradient-amber text-white border-0 hover:opacity-90">
-                  Book Now
+            <div className="flex items-center gap-6">
+              <button
+                onClick={() => setLang(lang === 'da' ? 'en' : 'da')}
+                className="flex items-center gap-2 text-xs font-bold text-nordic-navy/60 hover:text-nordic-navy transition-colors uppercase tracking-widest"
+              >
+                <Globe className="w-4 h-4" />
+                {lang === 'da' ? 'EN' : 'DA'}
+              </button>
+              <Link href="/kontakt">
+                <Button variant="outline" className="hidden sm:flex border-nordic-navy text-nordic-navy hover:bg-nordic-navy hover:text-white rounded-none px-8 h-12 uppercase tracking-widest text-[10px] font-bold transition-all duration-500">
+                  {t.nav.requestConsultation}
                 </Button>
               </Link>
             </div>
@@ -104,534 +113,317 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="gradient-hero pt-32 pb-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="text-white">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="flex items-center gap-1 bg-white/10 rounded-full px-3 py-1">
-                  <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-                  <span className="text-sm font-medium">4.8 on Trustpilot</span>
-                </div>
-                <div className="flex items-center gap-1 bg-white/10 rounded-full px-3 py-1">
-                  <Shield className="w-4 h-4 text-emerald-400" />
-                  <span className="text-sm font-medium">MitID Verified</span>
-                </div>
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                Expert Home Care.<br/>
-                <span className="text-amber-400">Automatic Tax Savings.</span>
-              </h1>
-              <p className="text-lg text-slate-300 mb-8 max-w-lg">
-                Elite, vetted handymen for your home. We automatically report your 26% labor deduction to Skat.dk.
-              </p>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24">
+        {/* Background Overlay */}
+        <div className="absolute inset-0 bg-black/60 z-10" />
 
-              {/* Search Box */}
-              <div className="bg-white rounded-2xl p-2 flex gap-2 max-w-xl">
-                <div className="flex-1 relative">
-                  <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+        {/* Visual Background - YouTube Video */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <iframe
+            className="absolute top-1/2 left-1/2 w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.77vh] -translate-x-1/2 -translate-y-1/2"
+            src="https://www.youtube.com/embed/kkXMd1lIQuM?autoplay=1&mute=1&controls=0&loop=1&playlist=kkXMd1lIQuM&showinfo=0&rel=0&modestbranding=1"
+            title="Nordic Handyman Luxury Background"
+            frameBorder="0"
+            allow="autoplay; fullscreen"
+          />
+        </div>
+
+        <div className="relative z-20 max-w-6xl mx-auto px-4 lg:px-8 text-center text-white py-20">
+          <h1 className="font-playfair text-5xl md:text-6xl lg:text-8xl mb-10 leading-[1.1] tracking-tight">
+            {t.hero.headline}
+          </h1>
+          <p className="font-inter text-lg md:text-xl lg:text-2xl font-light mb-16 max-w-4xl mx-auto text-white/90 leading-relaxed tracking-wide">
+            {t.hero.subheadline}
+          </p>
+
+          <div className="flex flex-col items-center gap-10">
+            <form onSubmit={handleLeadCapture} className="w-full max-w-2xl group">
+              <div className="flex flex-col sm:flex-row gap-0 border border-white/30 backdrop-blur-xl bg-black/30 focus-within:border-nordic-gold transition-all shadow-2xl">
+                <div className="relative flex-1">
+                  <div className="absolute inset-y-0 left-8 flex items-center pointer-events-none">
+                    <Mail className="w-5 h-5 text-nordic-gold" />
+                  </div>
                   <Input
                     type="text"
-                    placeholder="Enter your postal code"
-                    value={postalCode}
-                    onChange={(e) => setPostalCode(e.target.value)}
-                    className="pl-10 border-0 bg-slate-50 h-12 text-slate-900"
+                    required
+                    placeholder={t.hero.inputPlaceholder}
+                    value={contactInfo}
+                    onChange={(e) => setContactInfo(e.target.value)}
+                    className="w-full pl-16 h-24 bg-transparent border-none text-white placeholder:text-white/50 text-base md:text-lg rounded-none focus-visible:ring-0 focus-visible:ring-offset-0 font-inter"
                   />
                 </div>
-                <Button size="lg" className="gradient-amber text-white border-0 h-12 px-8 hover:opacity-90">
-                  <Search className="w-5 h-5 mr-2" />
-                  Find a Pro
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="h-24 sm:w-72 bg-white text-nordic-navy hover:bg-nordic-gold hover:text-white text-[10px] font-bold uppercase tracking-[0.3em] rounded-none transition-all duration-700 disabled:opacity-70"
+                >
+                  {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : t.hero.ctaConcierge}
                 </Button>
               </div>
+            </form>
 
-              <div className="mt-6 flex items-center gap-4 text-sm text-slate-400">
-                <div className="flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Background-checked pros</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Transparent pricing</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative hidden lg:block">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src="https://images.pexels.com/photos/4963477/pexels-photo-4963477.jpeg?auto=compress&cs=tinysrgb&w=800"
-                  alt="Professional handyman at work"
-                  className="w-full h-[500px] object-cover"
-                />
-                <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-xl p-4">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src="https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=100"
-                      alt="Pro avatar"
-                      className="w-12 h-12 rounded-full object-cover"
-                    />
-                    <div className="flex-1">
-                      <p className="font-semibold text-slate-900">Anders M., Eco-Hilfr Pro</p>
-                      <div className="flex items-center gap-2 text-sm text-slate-600">
-                        <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
-                        <span>4.9 (247 jobs)</span>
-                      </div>
-                    </div>
-                    <Badge className="bg-emerald-100 text-emerald-700">Available</Badge>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Service Categories */}
-      <section className="py-20 px-4 bg-slate-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Specialized Home Services</h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              From green energy transitions to aging-in-place modifications, our pros specialize in the future of the home.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {services.map((service) => (
-              <Link key={service.slug} href={`/services/${service.slug}`}>
-                <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-0">
-                  <div className="relative h-48">
-                    <img
-                      src={service.image}
-                      alt={service.category}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute bottom-4 left-4">
-                      <div className={`w-12 h-12 rounded-xl ${service.color} flex items-center justify-center mb-2`}>
-                        <service.icon className="w-6 h-6" />
-                      </div>
-                      <h3 className="text-xl font-bold text-white">{service.category}</h3>
-                    </div>
-                  </div>
-                  <CardContent className="p-6">
-                    <p className="text-slate-600 mb-4">{service.description}</p>
-                    <ul className="space-y-2">
-                      {service.items.map((item) => (
-                        <li key={item} className="flex items-center gap-2 text-sm text-slate-700">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-4 flex items-center text-amber-600 font-medium text-sm group-hover:gap-3 transition-all">
-                      <span>Explore services</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* High-Margin Highlights */}
-      <section className="py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-8">
-            <Card className="overflow-hidden group">
-              <div className="relative h-80">
-                <img
-                  src="https://images.pexels.com/photos/5864157/pexels-photo-5864157.jpeg?auto=compress&cs=tinysrgb&w=800"
-                  alt="Heat pump installation"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <CardContent className="p-8">
-                <Badge className="mb-4 bg-emerald-100 text-emerald-700">Eco-Handyman</Badge>
-                <h3 className="text-2xl font-bold text-slate-900 mb-2">Heat Pump Installation</h3>
-                <p className="text-slate-600 mb-4">
-                  Professional air-to-water and air-to-air heat pump systems. Reduce your energy bills by up to 40%.
-                </p>
-                <div className="flex items-center justify-between">
-                  <div className="text-sm text-slate-500">From 1,100 kr/hour</div>
-                  <Button className="gradient-amber text-white border-0">Book Now</Button>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="overflow-hidden group">
-              <div className="relative h-80">
-                <img
-                  src="https://images.pexels.com/photos/4992834/pexels-photo-4992834.jpeg?auto=compress&cs=tinysrgb&w=800"
-                  alt="Senior bathroom modification"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <CardContent className="p-8">
-                <Badge className="mb-4 bg-rose-100 text-rose-700">Aging-in-Place</Badge>
-                <h3 className="text-2xl font-bold text-slate-900 mb-2">Senior Bathroom Safety</h3>
-                <p className="text-slate-600 mb-4">
-                  Walk-in showers, grab bars, non-slip flooring. Safe and stylish modifications for independent living.
-                </p>
-                <div className="flex items-center justify-between">
-                  <div className="text-sm text-slate-500">From 850 kr/hour</div>
-                  <Button className="gradient-amber text-white border-0">Book Now</Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section className="py-20 px-4 bg-slate-900 text-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold mb-4">How It Works</h2>
-            <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-              Book in seconds. Get matched with verified pros. Pay with automatic tax reporting.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-20 h-20 rounded-full bg-amber-500/10 flex items-center justify-center mx-auto mb-6">
-                <Clock className="w-10 h-10 text-amber-400" />
-              </div>
-              <div className="text-amber-400 font-bold text-5xl mb-2">1</div>
-              <h3 className="text-xl font-bold mb-3">Book in Seconds</h3>
-              <p className="text-slate-400">
-                Describe your task and get a standardized, value-based price. No bidding wars, no surprises.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-20 h-20 rounded-full bg-amber-500/10 flex items-center justify-center mx-auto mb-6">
-                <Users className="w-10 h-10 text-amber-400" />
-              </div>
-              <div className="text-amber-400 font-bold text-5xl mb-2">2</div>
-              <h3 className="text-xl font-bold mb-3">Top-Tier Talent</h3>
-              <p className="text-slate-400">
-                We match you with a background-checked, MitID-verified "Super Hilfr" professional.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-20 h-20 rounded-full bg-amber-500/10 flex items-center justify-center mx-auto mb-6">
-                <FileCheck className="w-10 h-10 text-amber-400" />
-              </div>
-              <div className="text-amber-400 font-bold text-5xl mb-2">3</div>
-              <h3 className="text-xl font-bold mb-3">Hands-Free Tax Credit</h3>
-              <p className="text-slate-400">
-                Pay via MobilePay/Card. We handle the Skat.dk reporting automatically. Save 26% on labor.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link href="/post-job">
-              <Button size="lg" className="gradient-amber text-white border-0 hover:opacity-90">
-                Get Started Today
-                <ChevronRight className="w-5 h-5 ml-2" />
-              </Button>
+            <Link href="#services" className="group flex flex-col items-center gap-4 text-white/50 hover:text-white transition-colors duration-500">
+              <span className="text-[10px] uppercase tracking-[0.4em] font-bold">{t.hero.ctaExplore}</span>
+              <div className="w-px h-16 bg-gradient-to-b from-nordic-gold to-transparent group-hover:h-24 transition-all duration-700" />
             </Link>
           </div>
         </div>
+
+        {/* Bottom Scroll Indicator */}
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+          <div className="w-px h-12 bg-gradient-to-b from-white to-transparent" />
+        </div>
       </section>
 
-      {/* Tax Savings Hub Teaser */}
-      <section className="py-20 px-4 bg-amber-50">
+      {/* Trust & Security Banner */}
+      <section className="bg-nordic-navy py-12 px-4 border-y border-white/10 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/images/pattern.png')] opacity-5 pointer-events-none" />
+        <div className="max-w-7xl mx-auto flex flex-wrap justify-center gap-16 lg:justify-between items-center text-white/90 uppercase tracking-[0.3em] text-[10px] font-bold">
+          <div className="flex items-center gap-4 group">
+            <Shield className="w-5 h-5 text-nordic-gold group-hover:scale-110 transition-transform" />
+            <span className="border-b border-transparent group-hover:border-nordic-gold/30 pb-1 transition-all">{t.banners.pet}</span>
+          </div>
+          <div className="flex items-center gap-4 group">
+            <Briefcase className="w-5 h-5 text-nordic-gold group-hover:scale-110 transition-transform" />
+            <span className="border-b border-transparent group-hover:border-nordic-gold/30 pb-1 transition-all">{t.banners.vat}</span>
+          </div>
+          <div className="flex items-center gap-4 group">
+            <UserCheck className="w-5 h-5 text-nordic-gold group-hover:scale-110 transition-transform" />
+            <span className="border-b border-transparent group-hover:border-nordic-gold/30 pb-1 transition-all">{t.banners.insurance}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* The Golden Standards */}
+      <section className="py-48 px-4 bg-[#fcfcfc] relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-nordic-navy/10 to-transparent" />
+
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <Badge className="mb-4 bg-amber-200 text-amber-800">Servicefradrag</Badge>
-              <h2 className="text-3xl font-bold text-slate-900 mb-4">
-                Save 26% Automatically on All Home Services
+          <div className="flex flex-col items-center text-center mb-32">
+            <h2 className="text-[10px] uppercase tracking-[0.6em] text-nordic-gold font-bold mb-10">
+              {t.values.title}
+            </h2>
+            <h3 className="font-playfair text-4xl md:text-7xl text-nordic-navy max-w-4xl leading-tight">
+              {t.values.subtitle}
+            </h3>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-32">
+            <div className="group">
+              <div className="mb-12 relative">
+                <Shield className="w-12 h-12 text-nordic-gold/30 group-hover:text-nordic-gold transition-all duration-700 transform group-hover:scale-110" />
+                <span className="absolute -top-6 -left-6 text-6xl font-playfair text-nordic-navy/5 group-hover:text-nordic-navy/[0.08] transition-colors">01</span>
+              </div>
+              <h4 className="font-playfair text-3xl text-nordic-navy mb-8">
+                {t.values.discretion.title}
+              </h4>
+              <p className="font-inter text-slate-500 leading-relaxed font-light text-lg tracking-wide">
+                {t.values.discretion.text}
+              </p>
+            </div>
+
+            <div className="group">
+              <div className="mb-12 relative">
+                <Sparkles className="w-12 h-12 text-nordic-gold/30 group-hover:text-nordic-gold transition-all duration-700 transform group-hover:scale-110" />
+                <span className="absolute -top-6 -left-6 text-6xl font-playfair text-nordic-navy/5 group-hover:text-nordic-navy/[0.08] transition-colors">02</span>
+              </div>
+              <h4 className="font-playfair text-3xl text-nordic-navy mb-8">
+                {t.values.quality.title}
+              </h4>
+              <p className="font-inter text-slate-500 leading-relaxed font-light text-lg tracking-wide">
+                {t.values.quality.text}
+              </p>
+            </div>
+
+            <div className="group">
+              <div className="mb-12 relative">
+                <UserCheck className="w-12 h-12 text-nordic-gold/30 group-hover:text-nordic-gold transition-all duration-700 transform group-hover:scale-110" />
+                <span className="absolute -top-6 -left-6 text-6xl font-playfair text-nordic-navy/5 group-hover:text-nordic-navy/[0.08] transition-colors">03</span>
+              </div>
+              <h4 className="font-playfair text-3xl text-nordic-navy mb-8">
+                {t.values.contact.title}
+              </h4>
+              <p className="font-inter text-slate-500 leading-relaxed font-light text-lg tracking-wide">
+                {t.values.contact.text}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Showcase */}
+      <section id="services" className="py-32 px-4 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+            <div className="max-w-2xl">
+              <h2 className="text-xs uppercase tracking-[0.4em] text-nordic-gold font-bold mb-6">
+                {t.services.title}
               </h2>
-              <p className="text-lg text-slate-600 mb-6">
-                Danish homeowners can deduct 26% of labor costs from their taxes. Hilfr automatically separates labor from materials and reports directly to Skat.dk.
-              </p>
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-start gap-3">
-                  <Calculator className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-slate-900">Automatic Calculation</p>
-                    <p className="text-slate-600">Invoices clearly separate labor costs for maximum deduction.</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <FileCheck className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-slate-900">Direct Skat Reporting</p>
-                    <p className="text-slate-600">System-to-system API integration with Skat.dk. Zero paperwork.</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CreditCard className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-slate-900">Save Thousands</p>
-                    <p className="text-slate-600">Average homeowner saves 3,200kr per year in deductions.</p>
-                  </div>
-                </li>
-              </ul>
-              <Link href="/tax-savings">
-                <Button variant="outline" className="border-amber-600 text-amber-600 hover:bg-amber-100">
-                  Learn About Tax Savings
-                  <ChevronRight className="w-4 h-4 ml-2" />
-                </Button>
+              <h3 className="font-serif text-4xl md:text-6xl text-nordic-navy">
+                {t.services.subtitle}
+              </h3>
+            </div>
+            <Link href="/kontakt" className="text-[10px] font-bold uppercase tracking-[0.3em] text-nordic-navy border-b border-nordic-gold/40 pb-2 hover:border-nordic-gold transition-all duration-500">
+              {t.services.viewAll}
+            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {luxuryServices.map((service) => (
+              <Link key={service.slug} href={`/services/${service.slug}`} className="group relative block overflow-hidden bg-slate-950 aspect-[3/4] shadow-2xl">
+                <Image
+                  src={service.image}
+                  alt={service.data.name}
+                  fill
+                  className="object-cover grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-[1500ms] ease-out opacity-70 group-hover:opacity-100"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-nordic-navy via-nordic-navy/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-1000" />
+
+                <div className="absolute inset-0 p-10 flex flex-col justify-end transform translate-y-4 group-hover:translate-y-0 transition-transform duration-1000 ease-out">
+                  <div className="w-10 h-px bg-nordic-gold mb-8 group-hover:w-20 transition-all duration-1000" />
+                  <h4 className="font-playfair text-2xl md:text-3xl text-white mb-6 leading-tight">{service.data.name}</h4>
+                  <p className="text-white/0 group-hover:text-white/90 font-inter font-light leading-relaxed text-xs uppercase tracking-[0.2em] transition-all duration-1000 delay-100 max-h-0 group-hover:max-h-32 overflow-hidden">
+                    {service.data.text}
+                  </p>
+                </div>
               </Link>
-            </div>
-            <div className="bg-white rounded-2xl p-8 shadow-xl">
-              <h3 className="text-xl font-bold text-slate-900 mb-6">Your Savings Example</h3>
-              <div className="space-y-4">
-                <div className="flex justify-between py-3 border-b border-slate-100">
-                  <span className="text-slate-600">Total Job Cost</span>
-                  <span className="font-semibold text-slate-900">15,000 kr</span>
-                </div>
-                <div className="flex justify-between py-3 border-b border-slate-100">
-                  <span className="text-slate-600">Labor Portion</span>
-                  <span className="font-semibold text-slate-900">10,000 kr</span>
-                </div>
-                <div className="flex justify-between py-3 border-b border-slate-100">
-                  <span className="text-slate-600">Tax Deduction (26%)</span>
-                  <span className="font-semibold text-emerald-600">-2,600 kr</span>
-                </div>
-                <div className="flex justify-between py-4 bg-amber-100 rounded-lg px-4 -mx-4">
-                  <span className="font-bold text-slate-900">Your Actual Cost</span>
-                  <span className="font-bold text-xl text-emerald-600">12,400 kr</span>
-                </div>
-              </div>
-              <p className="text-sm text-slate-500 mt-4">
-                Based on Danish Servicefradrag regulations for home services.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* B2B Section */}
-      <section className="py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <Badge className="mb-4 bg-slate-200 text-slate-700">For Property Managers</Badge>
-              <h2 className="text-3xl font-bold text-slate-900 mb-4">
-                Enterprise Solutions for Property Portfolios
-              </h2>
-              <p className="text-lg text-slate-600 mb-6">
-                Managed SLAs for property managers, REITs, and institutional landlords. Track maintenance across dozens of properties from a single dashboard.
-              </p>
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-center gap-2 text-slate-700">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                  Multi-property dashboard view
-                </li>
-                <li className="flex items-center gap-2 text-slate-700">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                  Guaranteed SLAs with priority scheduling
-                </li>
-                <li className="flex items-center gap-2 text-slate-700">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                  Bulk tax deduction reporting
-                </li>
-                <li className="flex items-center gap-2 text-slate-700">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                  Fixed monthly billing and invoicing
-                </li>
-              </ul>
-              <Link href="/b2b">
-                <Button className="gradient-amber text-white border-0 hover:opacity-90">
-                  <Building2 className="w-5 h-5 mr-2" />
-                  Request Enterprise Demo
-                </Button>
-              </Link>
-            </div>
-            <div className="bg-slate-100 rounded-2xl p-6">
-              <div className="bg-white rounded-xl p-6 shadow-sm">
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="font-semibold text-slate-900">Portfolio Overview</h4>
-                  <Badge className="bg-emerald-100 text-emerald-700">47 Properties</Badge>
-                </div>
-                <div className="grid grid-cols-3 gap-4 mb-6">
-                  <div className="text-center p-3 bg-slate-50 rounded-lg">
-                    <div className="text-2xl font-bold text-slate-900">12</div>
-                    <div className="text-xs text-slate-500">Active Jobs</div>
-                  </div>
-                  <div className="text-center p-3 bg-emerald-50 rounded-lg">
-                    <div className="text-2xl font-bold text-emerald-600">98%</div>
-                    <div className="text-xs text-slate-500">SLA Met</div>
-                  </div>
-                  <div className="text-center p-3 bg-amber-50 rounded-lg">
-                    <div className="text-2xl font-bold text-amber-600">24h</div>
-                    <div className="text-xs text-slate-500">Avg Response</div>
-                  </div>
-                </div>
-                <div className="space-y-3">
-                  {[
-                    { name: 'Strandvejen 45', status: 'In Progress', color: 'bg-blue-100 text-blue-700' },
-                    { name: 'Nybrogade 12', status: 'Scheduled', color: 'bg-amber-100 text-amber-700' },
-                    { name: 'Kongens Nytorv 8', status: 'Pending', color: 'bg-slate-100 text-slate-700' },
-                  ].map((prop) => (
-                    <div key={prop.name} className="flex items-center justify-between py-2">
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-4 h-4 text-slate-400" />
-                        <span className="text-sm font-medium text-slate-700">{prop.name}</span>
-                      </div>
-                      <Badge className={prop.color}>{prop.status}</Badge>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-20 px-4 bg-slate-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Trusted by Danish Homeowners</h2>
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <div className="flex">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <Star key={i} className="w-5 h-5 text-amber-500 fill-amber-500" />
-                ))}
-              </div>
-              <span className="text-slate-600">4.8 on Trustpilot</span>
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, idx) => (
-              <Card key={idx} className="border-0 shadow-sm">
-                <CardContent className="p-6">
-                  <div className="flex mb-4">
-                    {Array.from({ length: testimonial.rating }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 text-amber-500 fill-amber-500" />
-                    ))}
-                  </div>
-                  <p className="text-slate-700 mb-6">&ldquo;{testimonial.content}&rdquo;</p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center">
-                      <span className="font-semibold text-slate-600">{testimonial.name[0]}</span>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-slate-900 text-sm">{testimonial.name}</p>
-                      <p className="text-xs text-slate-500">{testimonial.role}</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Partner Logos */}
-      <section className="py-16 px-4 border-y border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <p className="text-center text-sm text-slate-500 mb-8">Trusted by Denmark&apos;s leading property managers</p>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
-            {partners.map((partner) => (
-              <div key={partner} className="text-slate-400 font-semibold text-lg hover:text-slate-600 transition-colors">
-                {partner}
+      {/* Call to Action: The Concierge Experience */}
+      <section className="relative min-h-[800px] flex items-center bg-nordic-navy overflow-hidden">
+        {/* Background Animated Carousel */}
+        <div className="absolute inset-0 z-0 opacity-20 flex gap-4 px-4 overflow-hidden pointer-events-none">
+          {/* Column 1 */}
+          <div className="flex-1 flex flex-col gap-4 animate-scroll-up">
+            {[
+              '/images/Brick layer.jpg',
+              '/images/Gardner.jpg',
+              '/images/Hero section Cover - Nordic handyman .jpg',
+              '/images/Nordic Handyman.jpg',
+              '/images/Painter.jpg',
+              '/images/Brick layer.jpg',
+              '/images/Gardner.jpg',
+              '/images/Hero section Cover - Nordic handyman .jpg',
+              '/images/Nordic Handyman.jpg',
+              '/images/Painter.jpg',
+            ].map((src, i) => (
+              <div key={i} className="relative aspect-[3/4] w-full overflow-hidden border border-white/10">
+                <Image src={src} alt="Property Care" fill className="object-cover grayscale" />
+              </div>
+            ))}
+          </div>
+
+          {/* Column 2 */}
+          <div className="flex-1 hidden md:flex flex-col gap-4 animate-scroll-down">
+            {[
+              '/images/VVS.jpg',
+              '/images/Electrician.jpg',
+              '/images/Carpenter.jpg',
+              '/images/Window cleaner.jpg',
+              '/images/Plastering.jpg',
+              '/images/VVS.jpg',
+              '/images/Electrician.jpg',
+              '/images/Carpenter.jpg',
+              '/images/Window cleaner.jpg',
+              '/images/Plastering.jpg',
+            ].map((src, i) => (
+              <div key={i} className="relative aspect-[3/4] w-full overflow-hidden border border-white/10">
+                <Image src={src} alt="Estate Maintenance" fill className="object-cover grayscale" />
+              </div>
+            ))}
+          </div>
+
+          {/* Column 3 */}
+          <div className="flex-1 hidden lg:flex flex-col gap-4 animate-scroll-up">
+            {[
+              '/images/Brick layer (2).jpg',
+              '/images/Electrician (2).jpg',
+              '/images/Cleaner.jpg',
+              '/images/funiture assemby.jpg',
+              '/images/movers.jpg',
+              '/images/Brick layer (2).jpg',
+              '/images/Electrician (2).jpg',
+              '/images/Cleaner.jpg',
+              '/images/funiture assemby.jpg',
+              '/images/movers.jpg',
+            ].map((src, i) => (
+              <div key={i} className="relative aspect-[3/4] w-full overflow-hidden border border-white/10">
+                <Image src={src} alt="Concierge Services" fill className="object-cover grayscale" />
               </div>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-20 px-4 gradient-hero text-white">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to get started?</h2>
-          <p className="text-lg text-slate-300 mb-8">
-            Book your first home service today and enjoy automatic tax savings.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/post-job">
-              <Button size="lg" className="gradient-amber text-white border-0 hover:opacity-90">
-                Book a Service
-              </Button>
-            </Link>
-            <Link href="/pro">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-slate-900">
-                Work as a Pro
-              </Button>
-            </Link>
+        {/* Content Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-nordic-navy via-nordic-navy/90 to-transparent z-10" />
+
+        <div className="relative z-20 max-w-7xl mx-auto px-4 lg:px-8 w-full py-32">
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-4xl md:text-6xl mb-10 text-white leading-[1.15]">
+              {t.ctaSection.title}
+            </h2>
+            <p className="text-xl mb-14 text-white/60 font-light leading-relaxed tracking-wide">
+              {t.ctaSection.text}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-6">
+              <Link href="/kontakt">
+                <Button size="lg" className="bg-white text-nordic-navy hover:bg-nordic-gold hover:text-white text-[10px] font-bold uppercase tracking-[0.3em] px-16 py-10 rounded-none transition-all duration-500">
+                  {t.ctaSection.book}
+                </Button>
+              </Link>
+              <a href="tel:+4571873367">
+                <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-[0.3em] px-16 py-10 rounded-none transition-all duration-500">
+                  {t.ctaSection.call}
+                </Button>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-white py-16 px-4">
+      <footer className="bg-white text-nordic-navy py-24 px-4 border-t border-slate-100">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-12 mb-12">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-9 h-9 rounded-lg gradient-amber flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">H</span>
-                </div>
-                <span className="text-xl font-bold">Hilfr</span>
-              </div>
-              <p className="text-slate-400 text-sm mb-4">
-                Expert home care with automatic tax savings. Serving Danish homeowners since 2024.
+          <div className="grid md:grid-cols-4 gap-16 mb-20">
+            <div className="col-span-2">
+              <Image
+                src="/images/Nordic Handyman Logo.png"
+                alt="Nordic Handyman"
+                width={200}
+                height={45}
+                className="mb-10"
+              />
+              <p className="text-slate-500 font-light text-lg max-w-md mb-10 leading-relaxed">
+                {t.footer.about}
               </p>
-              <div className="text-sm text-slate-400">
-                <p>Hilfr ApS</p>
-                <p>CVR: 12 34 56 78</p>
-                <p>Sortedam Dossering 55</p>
-                <p>2100 Copenhagen</p>
-              </div>
             </div>
 
             <div>
-              <h4 className="font-semibold mb-4">Services</h4>
-              <ul className="space-y-2 text-sm text-slate-400">
-                <li><Link href="/services/aging-in-place" className="hover:text-white">Aging-in-Place</Link></li>
-                <li><Link href="/services/eco-handyman" className="hover:text-white">Eco-Handyman</Link></li>
-                <li><Link href="/services/standard-gigs" className="hover:text-white">Standard Gigs</Link></li>
-                <li><Link href="/pricing" className="hover:text-white">Pricing Guide</Link></li>
+              <h4 className="font-bold text-sm uppercase tracking-widest mb-8 text-nordic-gold">Services</h4>
+              <ul className="space-y-4 text-slate-600 font-light">
+                <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.propertyCare}</Link></li>
+                <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.gardenPark}</Link></li>
+                <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.detailing}</Link></li>
+                <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.diplomatic}</Link></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="font-semibold mb-4">Company</h4>
-              <ul className="space-y-2 text-sm text-slate-400">
-                <li><Link href="/b2b" className="hover:text-white">For Businesses</Link></li>
-                <li><Link href="/tax-savings" className="hover:text-white">Tax Savings Hub</Link></li>
-                <li><Link href="/pro" className="hover:text-white">Work as a Pro</Link></li>
-                <li><Link href="/about" className="hover:text-white">About Us</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-semibold mb-4">Legal</h4>
-              <ul className="space-y-2 text-sm text-slate-400">
-                <li><Link href="/terms" className="hover:text-white">Terms of Service</Link></li>
-                <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
-                <li><Link href="/cookies" className="hover:text-white">Cookie Policy</Link></li>
-                <li><Link href="/gdpr" className="hover:text-white">GDPR Compliance</Link></li>
+              <h4 className="font-bold text-sm uppercase tracking-widest mb-8 text-nordic-gold">Information</h4>
+              <ul className="space-y-4 text-slate-600 font-light">
+                <li><Link href="/om-os" className="hover:text-nordic-navy transition-colors">{lang === 'da' ? 'Vores Vision' : 'Our Vision'}</Link></li>
+                <li><Link href="/kontakt" className="hover:text-nordic-navy transition-colors">{lang === 'da' ? 'Privatlivspolitik' : 'Privacy Policy'}</Link></li>
+                <li><Link href="/kontakt" className="hover:text-nordic-navy transition-colors">{lang === 'da' ? 'Kontakt' : 'Contact'}</Link></li>
               </ul>
             </div>
           </div>
 
-          <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-slate-400">2024 Hilfr ApS. All rights reserved.</p>
-            <div className="flex items-center gap-4">
-              <a href="https://facebook.com" className="text-slate-400 hover:text-white" aria-label="Facebook">
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a href="https://linkedin.com" className="text-slate-400 hover:text-white" aria-label="LinkedIn">
-                <Linkedin className="w-5 h-5" />
-              </a>
-              <a href="https://instagram.com" className="text-slate-400 hover:text-white" aria-label="Instagram">
-                <Instagram className="w-5 h-5" />
-              </a>
-            </div>
+          <div className="pt-12 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-400 text-xs uppercase tracking-widest">
+            <p>© 2026 Nordic Handyman. {t.footer.rights}</p>
+            <p>Hellerup • Strandvejen • Nordhavn • København</p>
           </div>
         </div>
       </footer>
