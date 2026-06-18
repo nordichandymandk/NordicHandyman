@@ -23,13 +23,13 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   };
 
   const images: Record<string, string> = {
-    'ejendomspleje': '/images/Brick layer.jpg',
-    'havepleje': '/images/Gardner.jpg',
-    'bilpleje': '/images/Hero section Cover - Nordic handyman .jpg',
-    'ambassadeservice': '/images/Nordic Handyman.jpg'
+    'ejendomspleje': '/images/ejendomspleje-new.jpg',
+    'havepleje': '/images/havepleje-new.jpg',
+    'bilpleje': '/images/bilpleje-new.jpg',
+    'ambassadeservice': '/images/ambassadeservice-new.jpg'
   };
 
-  const currentImage = images[params.slug] || '/images/Nordic Handyman.jpg';
+  const currentImage = images[params.slug] || '/images/nordic-handyman.jpg';
 
   return (
     <div className="min-h-screen bg-white">
