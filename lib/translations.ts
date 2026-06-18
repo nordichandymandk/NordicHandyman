@@ -70,7 +70,7 @@ export const translations = {
       benefits: [
         'Sikkerhedsgodkendt personale',
         'Dedikeret Estate Manager',
-        'Omfattende ansvarsforsikring',
+        'Omfattende ansvarsforsikring for total tryghed',
         'Momsfri fakturering til ambassader'
       ]
     },
@@ -92,6 +92,14 @@ export const translations = {
     footer: {
       about: 'Eksklusiv ejendomspleje og concierge-service til private hjem, ambassader og internationale organisationer i Storkøbenhavn og Nordsjælland.',
       rights: 'Alle rettigheder forbeholdes. CVR: 45009769',
+    },
+    serviceMap: {
+      title: 'Vores Område',
+      subtitle: 'Eksklusive Adresser Vi Varetager',
+      description: 'Vi opererer primært langs den nordsjællandske guldkyst og i Københavns mest eftertragtede kvarterer.',
+      badge: 'Luxury Service Available',
+      legendTitle: 'Aktiv Servicezone',
+      legendText: 'Dækker hele kyststrækningen\nfra København til Rungsted',
     }
   },
   en: {
@@ -165,7 +173,7 @@ export const translations = {
       benefits: [
         'Security-vetted personnel',
         'Dedicated Estate Manager',
-        'Comprehensive liability insurance',
+        'Comprehensive liability insurance for total peace of mind',
         'VAT-exempt billing for embassies'
       ]
     },
@@ -187,6 +195,14 @@ export const translations = {
     footer: {
       about: 'Exclusive property care and concierge service for private homes, embassies, and international organizations in Greater Copenhagen and North Zealand.',
       rights: 'All rights reserved. CVR: 45009769',
+    },
+    serviceMap: {
+      title: 'Our Territory',
+      subtitle: 'Exclusive Addresses We Service',
+      description: 'We operate primarily along the North Zealand "Gold Coast" and in Copenhagen\'s most coveted neighborhoods.',
+      badge: 'Luxury Service Available',
+      legendTitle: 'Active Service Zone',
+      legendText: 'Covers the entire coastline\nfrom Copenhagen to Rungsted',
     }
   }
 };

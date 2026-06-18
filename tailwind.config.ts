@@ -98,9 +98,9 @@ const config: Config = {
           "0%": { transform: "translateY(-50%)" },
           "100%": { transform: "translateY(0)" },
         },
-        "glisten": {
-          "0%": { "background-position": "-200% center" },
-          "100%": { "background-position": "200% center" },
+        "shimmer": {
+          "0%, 100%": { opacity: "0.9", color: "inherit" },
+          "50%": { opacity: "1", color: "#ffffff", "text-shadow": "0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255,255,255,0.5)" },
         },
       },
       animation: {
@@ -108,7 +108,7 @@ const config: Config = {
         'accordion-up': 'accordion-up 0.2s ease-out',
         "scroll-up": "scroll-up 40s linear infinite",
         "scroll-down": "scroll-down 40s linear infinite",
-        "glisten": "glisten 4s linear infinite",
+        "shimmer": "shimmer 2s infinite",
       },
     },
   },

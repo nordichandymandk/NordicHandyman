@@ -159,8 +159,16 @@ export default function Home() {
           </h1>
           <h2 className="font-inter text-lg md:text-xl lg:text-2xl font-light mb-16 max-w-4xl mx-auto text-white/90 leading-relaxed tracking-wide">
             {t.hero.subheadlinePrefix}
-            <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-white via-nordic-gold to-white bg-[length:200%_auto] animate-glisten font-medium">
-              {t.hero.subheadlineHighlight}
+            <span className="inline font-medium">
+              {t.hero.subheadlineHighlight.split('').map((char, index) => (
+                <span
+                  key={index}
+                  className="inline animate-shimmer"
+                  style={{ animationDelay: `${index * 0.05}s` }}
+                >
+                  {char}
+                </span>
+              ))}
             </span>
             {t.hero.subheadlineSuffix}
           </h2>
