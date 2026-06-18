@@ -98,12 +98,17 @@ const config: Config = {
           "0%": { transform: "translateY(-50%)" },
           "100%": { transform: "translateY(0)" },
         },
+        "shimmer": {
+          "0%, 100%": { opacity: "0.9", color: "inherit" },
+          "50%": { opacity: "1", color: "#ffffff", "text-shadow": "0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255,255,255,0.5)" },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         "scroll-up": "scroll-up 40s linear infinite",
         "scroll-down": "scroll-down 40s linear infinite",
+        "shimmer": "shimmer 2s infinite",
       },
     },
   },
