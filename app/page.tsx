@@ -13,9 +13,28 @@ import {
   Sparkles, UserCheck, Briefcase, Mail, Globe, Loader2
 } from 'lucide-react';
 
+const carouselData = [
+  { slug: 'murer', img: '/images/Brick layer.jpg' },
+  { slug: 'toemrer', img: '/images/Carpenter.jpg' },
+  { slug: 'elektriker', img: '/images/Electrician.jpg' },
+  { slug: 'havepleje', img: '/images/Gardner.jpg' },
+  { slug: 'maler', img: '/images/Painter.jpg' },
+  { slug: 'vvs', img: '/images/VVS.jpg' },
+  { slug: 'vinduespudsning', img: '/images/Window cleaner.jpg' },
+  { slug: 'moebelsamling', img: '/images/funiture assemby.jpg' },
+  { slug: 'flytning', img: '/images/movers.jpg' },
+  { slug: 'ejendomspleje', img: '/images/ejendomspleje-new.jpg' },
+];
+
+const col1Data = [...carouselData.slice(0, 6), ...carouselData.slice(0, 6)];
+const col2Data = [...carouselData.slice(4, 10), ...carouselData.slice(4, 10)];
+const col3Data = [...carouselData.slice(7), ...carouselData.slice(0, 3), ...carouselData.slice(7), ...carouselData.slice(0, 3)];
+
 export default function Home() {
   const [contactInfo, setContactInfo] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [ctaContactInfo, setCtaContactInfo] = useState('');
+  const [isCtaSubmitting, setIsCtaSubmitting] = useState(false);
   const { lang, setLang, t } = useLanguage();
 
   const luxuryServices = [
@@ -41,25 +60,30 @@ export default function Home() {
     }
   ];
 
-  const handleLeadCapture = async (e: React.FormEvent) => {
+  const handleLeadCapture = async (e: React.FormEvent, source: string = 'hero_capture') => {
     e.preventDefault();
-    if (!contactInfo) return;
+    const info = source === 'hero_capture' ? contactInfo : ctaContactInfo;
+    if (!info) return;
 
-    setIsSubmitting(true);
+    if (source === 'hero_capture') setIsSubmitting(true);
+    else setIsCtaSubmitting(true);
+
     try {
       const { error } = await supabase
         .from('leads')
-        .insert([{ contact_info: contactInfo, source: 'hero_capture', language: lang }]);
+        .insert([{ contact_info: info, source: source, language: lang }]);
 
       if (error) throw error;
 
       toast.success(lang === 'da' ? 'Tak! Vi kontakter dig snarest.' : 'Thank you! We will contact you shortly.');
-      setContactInfo('');
+      if (source === 'hero_capture') setContactInfo('');
+      else setCtaContactInfo('');
     } catch (error) {
       console.error('Error saving lead:', error);
       toast.error(lang === 'da' ? 'Der opstod en fejl. Prøv venligst igen.' : 'An error occurred. Please try again.');
     } finally {
-      setIsSubmitting(false);
+      if (source === 'hero_capture') setIsSubmitting(false);
+      else setIsCtaSubmitting(false);
     }
   };
 
@@ -292,93 +316,93 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Call to Action: The Concierge Experience */}
-      <section className="relative min-h-[800px] flex items-center bg-nordic-navy overflow-hidden">
-        {/* Background Animated Carousel */}
-        <div className="absolute inset-0 z-0 opacity-20 flex gap-4 px-4 overflow-hidden pointer-events-none">
-          {/* Column 1 */}
-          <div className="flex-1 flex flex-col gap-4 animate-scroll-up">
-            {[
-              '/images/ejendomspleje-new.jpg',
-              '/images/havepleje-new.jpg',
-              '/images/bilpleje-new.jpg',
-              '/images/ambassadeservice-new.jpg',
-              '/images/Painter.jpg',
-              '/images/ejendomspleje-new.jpg',
-              '/images/havepleje-new.jpg',
-              '/images/bilpleje-new.jpg',
-              '/images/ambassadeservice-new.jpg',
-              '/images/Painter.jpg',
-            ].map((src, i) => (
-              <div key={i} className="relative aspect-[3/4] w-full overflow-hidden border border-white/10">
-                <Image src={src} alt="Property Care" fill className="object-cover grayscale" />
-              </div>
-            ))}
-          </div>
+      {/* Restored Handyman Section (Previous Hero Layout) */}
+      <section className="bg-[#E9F1F8] py-24 px-4 overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left Column: Content */}
+            <div className="order-2 lg:order-1">
+              <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl text-nordic-navy mb-6 leading-tight">
+                {t.ctaSection.title}
+              </h2>
+              <p className="font-inter text-lg text-slate-600 mb-10 leading-relaxed">
+                {t.ctaSection.subtitle}
+              </p>
 
-          {/* Column 2 */}
-          <div className="flex-1 hidden md:flex flex-col gap-4 animate-scroll-down">
-            {[
-              '/images/VVS.jpg',
-              '/images/Electrician.jpg',
-              '/images/Carpenter.jpg',
-              '/images/Window cleaner.jpg',
-              '/images/Plastering.jpg',
-              '/images/VVS.jpg',
-              '/images/Electrician.jpg',
-              '/images/Carpenter.jpg',
-              '/images/Window cleaner.jpg',
-              '/images/Plastering.jpg',
-            ].map((src, i) => (
-              <div key={i} className="relative aspect-[3/4] w-full overflow-hidden border border-white/10">
-                <Image src={src} alt="Estate Maintenance" fill className="object-cover grayscale" />
-              </div>
-            ))}
-          </div>
-
-          {/* Column 3 */}
-          <div className="flex-1 hidden lg:flex flex-col gap-4 animate-scroll-up">
-            {[
-              '/images/Brick layer (2).jpg',
-              '/images/Electrician (2).jpg',
-              '/images/Cleaner.jpg',
-              '/images/funiture assemby.jpg',
-              '/images/movers.jpg',
-              '/images/Brick layer (2).jpg',
-              '/images/Electrician (2).jpg',
-              '/images/Cleaner.jpg',
-              '/images/funiture assemby.jpg',
-              '/images/movers.jpg',
-            ].map((src, i) => (
-              <div key={i} className="relative aspect-[3/4] w-full overflow-hidden border border-white/10">
-                <Image src={src} alt="Concierge Services" fill className="object-cover grayscale" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Content Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-nordic-navy via-nordic-navy/90 to-transparent z-10" />
-
-        <div className="relative z-20 max-w-7xl mx-auto px-4 lg:px-8 w-full py-32">
-          <div className="max-w-2xl">
-            <h2 className="font-serif text-4xl md:text-6xl mb-10 text-white leading-[1.15]">
-              {t.ctaSection.title}
-            </h2>
-            <p className="text-xl mb-14 text-white/60 font-light leading-relaxed tracking-wide">
-              {t.ctaSection.text}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-6">
-              <Link href="/kontakt">
-                <Button size="lg" className="bg-white text-nordic-navy hover:bg-nordic-gold hover:text-white text-[10px] font-bold uppercase tracking-[0.3em] px-16 py-10 rounded-none transition-all duration-500">
-                  {t.ctaSection.book}
+              {/* Lead Capture Form */}
+              <form onSubmit={(e) => handleLeadCapture(e, 'cta_capture')} className="flex flex-col sm:flex-row gap-4 mb-12">
+                <Input
+                  type="text"
+                  required
+                  placeholder={t.ctaSection.inputPlaceholder}
+                  value={ctaContactInfo}
+                  onChange={(e) => setCtaContactInfo(e.target.value)}
+                  className="h-14 bg-white border-slate-200 text-nordic-navy rounded-none focus-visible:ring-nordic-gold font-inter flex-1"
+                />
+                <Button
+                  type="submit"
+                  disabled={isCtaSubmitting}
+                  className="h-14 px-8 bg-nordic-navy text-white hover:bg-nordic-gold rounded-none text-[10px] font-bold uppercase tracking-widest transition-all duration-500 disabled:opacity-70"
+                >
+                  {isCtaSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : t.ctaSection.submit}
                 </Button>
-              </Link>
-              <a href="tel:+4571873367">
-                <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-[0.3em] px-16 py-10 rounded-none transition-all duration-500">
-                  {t.ctaSection.call}
-                </Button>
-              </a>
+              </form>
+
+              {/* Benefits List */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
+                {t.ctaSection.benefits.map((benefit: string, index: number) => (
+                  <div key={index} className="flex items-center gap-3">
+                    <div className="w-5 h-5 rounded-full bg-nordic-gold/20 flex items-center justify-center">
+                      <Sparkles className="w-3 h-3 text-nordic-gold" />
+                    </div>
+                    <span className="text-sm font-bold uppercase tracking-wider text-nordic-navy/70">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Column: Vertical Carousel */}
+            <div className="order-1 lg:order-2 relative h-[700px] hidden lg:flex gap-4 overflow-hidden">
+              {/* Column 1: Scrolling Down */}
+              <div className="flex-1 space-y-4 animate-scroll-down py-4">
+                {col1Data.map((item, i) => (
+                  <Link key={`col1-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl group">
+                    <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
+                  </Link>
+                ))}
+              </div>
+
+              {/* Column 2: Scrolling Up */}
+              <div className="flex-1 space-y-4 animate-scroll-up py-4 mt-[-200px]">
+                {col2Data.map((item, i) => (
+                  <Link key={`col2-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl border-4 border-white group">
+                    <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                  </Link>
+                ))}
+              </div>
+
+              {/* Column 3: Scrolling Down */}
+              <div className="flex-1 space-y-4 animate-scroll-down py-4">
+                {col3Data.map((item, i) => (
+                  <Link key={`col3-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl group">
+                    <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                  </Link>
+                ))}
+              </div>
+
+              {/* Soft gradient overlay at top and bottom to fade images in/out */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#E9F1F8] via-transparent to-[#E9F1F8] pointer-events-none z-20" />
+            </div>
+
+            {/* Mobile Fallback Image */}
+            <div className="lg:hidden order-1 relative aspect-square overflow-hidden shadow-xl">
+               <Image
+                  src="/images/Hero section Cover - Nordic handyman .jpg"
+                  alt="Nordic Handyman Service"
+                  fill
+                  className="object-cover"
+                />
             </div>
           </div>
         </div>
