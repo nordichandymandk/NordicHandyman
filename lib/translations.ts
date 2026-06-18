@@ -8,8 +8,8 @@ export const translations = {
       requestConsultation: 'Anmod om Konsultation',
     },
     hero: {
-      headline: 'Kompromisløs ejendomsservice til Danmarks mest eksklusive adresser.',
-      subheadline: 'Fra diskret ambassadevedligeholdelse i Hellerup til finpudset parkpleje og premium bilpleje på Strandvejen. Vi varetager dine værdier med absolut diskretion og tårnhøjt fagligt niveau.',
+      headline: 'Kompromisløs ejendomspleje til Danmarks mest eksklusive adresser.',
+      subheadline: 'Vi varetager herskabsejendomme, ambassader og luksusvillaer i Hellerup, Charlottenlund og langs Strandvejen. Altid med absolut diskretion og tårnhøjt fagligt niveau.',
       inputPlaceholder: 'Indtast dit telefonnummer eller e-mail for en fortrolig samtale',
       ctaConcierge: 'Kontakt Vores Concierge',
       ctaExplore: 'Udforsk Vores Services',
@@ -101,8 +101,8 @@ export const translations = {
       requestConsultation: 'Request Consultation',
     },
     hero: {
-      headline: 'Uncompromising property service for Denmark\'s most exclusive addresses.',
-      subheadline: 'From discreet embassy maintenance in Hellerup to pristine park care and premium car care on Strandvejen. We protect your assets with absolute discretion and an exceptionally high level of professionalism.',
+      headline: 'Uncompromising property care for Denmark\'s most exclusive addresses.',
+      subheadline: 'We manage manor houses, embassies, and luxury villas in Hellerup, Charlottenlund, and along Strandvejen. Always with absolute discretion and an exceptionally high level of professionalism.',
       inputPlaceholder: 'Enter your phone number or email for a confidential conversation',
       ctaConcierge: 'Contact Our Concierge',
       ctaExplore: 'Explore Our Services',

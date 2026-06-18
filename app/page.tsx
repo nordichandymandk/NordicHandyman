@@ -156,9 +156,9 @@ export default function Home() {
           <h1 className="font-playfair text-4xl md:text-5xl lg:text-7xl mb-10 leading-[1.1] tracking-tight">
             {t.hero.headline}
           </h1>
-          <p className="font-inter text-lg md:text-xl lg:text-2xl font-light mb-16 max-w-4xl mx-auto text-white/90 leading-relaxed tracking-wide">
+          <h2 className="font-inter text-lg md:text-xl lg:text-2xl font-light mb-16 max-w-4xl mx-auto text-white/90 leading-relaxed tracking-wide">
             {t.hero.subheadline}
-          </p>
+          </h2>
 
           <div className="flex flex-col items-center gap-10">
             <form onSubmit={handleLeadCapture} className="w-full max-w-2xl group">
@@ -218,6 +218,47 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Services Showcase */}
+      <section id="services" className="py-32 px-4 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+            <div className="max-w-2xl">
+              <h2 className="text-xs uppercase tracking-[0.4em] text-nordic-gold font-bold mb-6">
+                {t.services.title}
+              </h2>
+              <h3 className="font-serif text-4xl md:text-6xl text-nordic-navy">
+                {t.services.subtitle}
+              </h3>
+            </div>
+            <Link href="/kontakt" className="text-[10px] font-bold uppercase tracking-[0.3em] text-nordic-navy border-b border-nordic-gold/40 pb-2 hover:border-nordic-gold transition-all duration-500">
+              {t.services.viewAll}
+            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {luxuryServices.map((service) => (
+              <Link key={service.slug} href={`/services/${service.slug}`} className="group relative block overflow-hidden bg-slate-950 aspect-[3/4] shadow-2xl">
+                <Image
+                  src={service.image}
+                  alt={service.data.name}
+                  fill
+                  className="object-cover grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-[1500ms] ease-out opacity-70 group-hover:opacity-100"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-nordic-navy via-nordic-navy/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-1000" />
+
+                <div className="absolute inset-0 p-10 flex flex-col justify-end transform translate-y-4 group-hover:translate-y-0 transition-transform duration-1000 ease-out">
+                  <div className="w-10 h-px bg-nordic-gold mb-8 group-hover:w-20 transition-all duration-1000" />
+                  <h4 className="font-playfair text-2xl md:text-3xl text-white mb-6 leading-tight">{service.data.name}</h4>
+                  <p className="text-white/0 group-hover:text-white/90 font-inter font-light leading-relaxed text-xs uppercase tracking-[0.2em] transition-all duration-1000 delay-100 max-h-0 group-hover:max-h-32 overflow-hidden">
+                    {service.data.text}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* The Golden Standards */}
       <section className="py-48 px-4 bg-[#fcfcfc] relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-nordic-navy/10 to-transparent" />
@@ -271,47 +312,6 @@ export default function Home() {
                 {t.values.contact.text}
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Showcase */}
-      <section id="services" className="py-32 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
-            <div className="max-w-2xl">
-              <h2 className="text-xs uppercase tracking-[0.4em] text-nordic-gold font-bold mb-6">
-                {t.services.title}
-              </h2>
-              <h3 className="font-serif text-4xl md:text-6xl text-nordic-navy">
-                {t.services.subtitle}
-              </h3>
-            </div>
-            <Link href="/kontakt" className="text-[10px] font-bold uppercase tracking-[0.3em] text-nordic-navy border-b border-nordic-gold/40 pb-2 hover:border-nordic-gold transition-all duration-500">
-              {t.services.viewAll}
-            </Link>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {luxuryServices.map((service) => (
-              <Link key={service.slug} href={`/services/${service.slug}`} className="group relative block overflow-hidden bg-slate-950 aspect-[3/4] shadow-2xl">
-                <Image
-                  src={service.image}
-                  alt={service.data.name}
-                  fill
-                  className="object-cover grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-[1500ms] ease-out opacity-70 group-hover:opacity-100"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-nordic-navy via-nordic-navy/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-1000" />
-
-                <div className="absolute inset-0 p-10 flex flex-col justify-end transform translate-y-4 group-hover:translate-y-0 transition-transform duration-1000 ease-out">
-                  <div className="w-10 h-px bg-nordic-gold mb-8 group-hover:w-20 transition-all duration-1000" />
-                  <h4 className="font-playfair text-2xl md:text-3xl text-white mb-6 leading-tight">{service.data.name}</h4>
-                  <p className="text-white/0 group-hover:text-white/90 font-inter font-light leading-relaxed text-xs uppercase tracking-[0.2em] transition-all duration-1000 delay-100 max-h-0 group-hover:max-h-32 overflow-hidden">
-                    {service.data.text}
-                  </p>
-                </div>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
