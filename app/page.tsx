@@ -13,6 +13,23 @@ import {
   Sparkles, UserCheck, Briefcase, Mail, Globe, Loader2
 } from 'lucide-react';
 
+const carouselData = [
+  { slug: 'murer', img: '/images/Brick layer.jpg' },
+  { slug: 'toemrer', img: '/images/Carpenter.jpg' },
+  { slug: 'elektriker', img: '/images/Electrician.jpg' },
+  { slug: 'havepleje', img: '/images/Gardner.jpg' },
+  { slug: 'maler', img: '/images/Painter.jpg' },
+  { slug: 'vvs', img: '/images/VVS.jpg' },
+  { slug: 'vinduespudsning', img: '/images/Window cleaner.jpg' },
+  { slug: 'moebelsamling', img: '/images/funiture assemby.jpg' },
+  { slug: 'flytning', img: '/images/movers.jpg' },
+  { slug: 'ejendomspleje', img: '/images/ejendomspleje-new.jpg' },
+];
+
+const col1Data = [...carouselData.slice(0, 6), ...carouselData.slice(0, 6)];
+const col2Data = [...carouselData.slice(4, 10), ...carouselData.slice(4, 10)];
+const col3Data = [...carouselData.slice(7), ...carouselData.slice(0, 3), ...carouselData.slice(7), ...carouselData.slice(0, 3)];
+
 export default function Home() {
   const [contactInfo, setContactInfo] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -344,17 +361,48 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Column: Image */}
-            <div className="order-1 lg:order-2 relative aspect-[4/3] lg:aspect-square group">
-              <div className="absolute -inset-4 border border-nordic-navy/5 translate-x-8 translate-y-8 group-hover:translate-x-6 group-hover:translate-y-6 transition-transform duration-700" />
-              <div className="relative h-full w-full overflow-hidden shadow-2xl border-8 border-white">
-                <Image
+            {/* Right Column: Vertical Carousel */}
+            <div className="order-1 lg:order-2 relative h-[700px] hidden lg:flex gap-4 overflow-hidden">
+              {/* Column 1: Scrolling Down */}
+              <div className="flex-1 space-y-4 animate-scroll-down py-4">
+                {col1Data.map((item, i) => (
+                  <Link key={`col1-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl group">
+                    <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
+                  </Link>
+                ))}
+              </div>
+
+              {/* Column 2: Scrolling Up */}
+              <div className="flex-1 space-y-4 animate-scroll-up py-4 mt-[-200px]">
+                {col2Data.map((item, i) => (
+                  <Link key={`col2-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl border-4 border-white group">
+                    <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                  </Link>
+                ))}
+              </div>
+
+              {/* Column 3: Scrolling Down */}
+              <div className="flex-1 space-y-4 animate-scroll-down py-4">
+                {col3Data.map((item, i) => (
+                  <Link key={`col3-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl group">
+                    <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                  </Link>
+                ))}
+              </div>
+
+              {/* Soft gradient overlay at top and bottom to fade images in/out */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#E9F1F8] via-transparent to-[#E9F1F8] pointer-events-none z-20" />
+            </div>
+
+            {/* Mobile Fallback Image */}
+            <div className="lg:hidden order-1 relative aspect-square overflow-hidden shadow-xl">
+               <Image
                   src="/images/Hero section Cover - Nordic handyman .jpg"
                   alt="Nordic Handyman Service"
                   fill
                   className="object-cover"
                 />
-              </div>
             </div>
           </div>
         </div>
