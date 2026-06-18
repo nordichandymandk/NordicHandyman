@@ -1,0 +1,172 @@
+export const translations = {
+  da: {
+    nav: {
+      propertyCare: 'Ejendomspleje',
+      gardenPark: 'Park & Have',
+      detailing: 'Premium Detailing',
+      diplomatic: 'Diplomatiske Tjenester',
+      requestConsultation: 'Anmod om Konsultation',
+    },
+    hero: {
+      headline: 'Kompromisløs ejendomsservice til Danmarks mest eksklusive adresser.',
+      subheadline: 'Fra diskret ambassadevedligeholdelse i Hellerup til finpudset parkpleje og premium bilpleje på Strandvejen. Vi varetager dine værdier med absolut diskretion og tårnhøjt fagligt niveau.',
+      inputPlaceholder: 'Indtast dit telefonnummer eller e-mail for en fortrolig samtale',
+      ctaConcierge: 'Kontakt Vores Concierge',
+      ctaExplore: 'Udforsk Vores Services',
+    },
+    banners: {
+      pet: 'PET-egnethed & Straffeattest',
+      vat: 'Momsfritagede fakturaer til ambassader',
+      insurance: 'Fuld ansvarsforsikring op til 10 mio. DKK',
+    },
+    values: {
+      title: 'Vores Fundament',
+      subtitle: 'Værdier Der Forpligter',
+      discretion: {
+        title: 'Absolut Diskretion',
+        text: 'Vores personale er sikkerhedsgodkendt og opererer under strenge fortrolighedsaftaler. Vi væbner os med tavshed og diskretion.',
+      },
+      quality: {
+        title: 'Skræddersyet Kvalitet',
+        text: 'Vi tror ikke på standardløsninger. Hver opgave udføres til en pletfri standard med minutiøs sans for detaljen.',
+      },
+      contact: {
+        title: 'Én Fast Kontaktperson',
+        text: 'Du får tilknyttet en dedikeret estate manager, som koordinerer alle håndværkere, gartnere og detailere for dig.',
+      },
+    },
+    services: {
+      title: 'Ekspertise',
+      subtitle: 'Vores Eksklusive Tjenester',
+      viewAll: 'Se alle ydelser',
+      items: {
+        ejendomspleje: {
+          name: 'Ejendomspleje & Villa Service',
+          text: 'Strukturel vedligeholdelse, high-end tømrerarbejde, præcisionsmaling og præventive eftersyn for luksusejendomme og diplomatiske boliger.',
+        },
+        havepleje: {
+          name: 'Park & Havepleje',
+          text: 'Omfattende pleje af godser og parker. Vi holder dine haver, indkørsler og udendørs opholdsrum i upåklagelig stand året rundt.',
+        },
+        bilpleje: {
+          name: 'Bilpleje af Særlig Karakter',
+          text: 'On-site bilpleje på museumsniveau, lakkorrektion og interiørrestaurering for luksusbiler og diplomatiske flåder.',
+        },
+        ambassadeservice: {
+          name: 'Ambassadeservice',
+          text: 'Komplette facilitetsløsninger til udenlandske missioner og førsteklasses kontorer, inklusive momsfritaget fakturering.',
+        },
+      }
+    },
+    ctaSection: {
+      title: 'Oplev forskellen ved en personlig ejendomsforvalter.',
+      text: 'Vi inviterer til en uforpligtende samtale om jeres behov for vedligeholdelse og diskret pleje af ejendommen.',
+      book: 'Book en Konsultation',
+      call: 'Ring direkte',
+    },
+    contact: {
+      title: 'Kontakt os',
+      subtitle: 'Har du spørgsmål til vores tjenester eller brug for et uforpligtende tilbud? Vi sidder klar til at hjælpe dig.',
+      phone: 'Ring til os',
+      email: 'Send en mail',
+      visit: 'Besøg os',
+      form: {
+        name: 'Navn',
+        namePlaceholder: 'Dit navn',
+        emailPlaceholder: 'din@email.dk',
+        message: 'Besked',
+        messagePlaceholder: 'Hvordan kan vi hjælpe?',
+        send: 'Send besked',
+      }
+    },
+    footer: {
+      about: 'Eksklusiv ejendomspleje og concierge-service til private hjem, ambassader og internationale organisationer i Storkøbenhavn og Nordsjælland.',
+      rights: 'Alle rettigheder forbeholdes. CVR: 45009769',
+    }
+  },
+  en: {
+    nav: {
+      propertyCare: 'Property Care',
+      gardenPark: 'Garden & Park',
+      detailing: 'Premium Detailing',
+      diplomatic: 'Diplomatic Services',
+      requestConsultation: 'Request Consultation',
+    },
+    hero: {
+      headline: 'Uncompromising property service for Denmark\'s most exclusive addresses.',
+      subheadline: 'From discreet embassy maintenance in Hellerup to pristine park care and premium car care on Strandvejen. We protect your assets with absolute discretion and an exceptionally high level of professionalism.',
+      inputPlaceholder: 'Enter your phone number or email for a confidential conversation',
+      ctaConcierge: 'Contact Our Concierge',
+      ctaExplore: 'Explore Our Services',
+    },
+    banners: {
+      pet: 'PET-eligibility & Clean Records',
+      vat: 'VAT-exempt billing for embassies',
+      insurance: 'Full liability insurance up to 10M DKK',
+    },
+    values: {
+      title: 'Our Foundation',
+      subtitle: 'Values That Commit',
+      discretion: {
+        title: 'Absolute Discretion',
+        text: 'Our staff are security-vetted and operate under strict non-disclosure agreements. We arm ourselves with silence and discretion.',
+      },
+      quality: {
+        title: 'Bespoke Quality',
+        text: 'We do not believe in standard solutions. Every task is executed to a spotless standard with meticulous attention to detail.',
+      },
+      contact: {
+        title: 'Single Point of Contact',
+        text: 'You will be assigned a dedicated estate manager who coordinates all craftsmen, gardeners, and detailers for you.',
+      },
+    },
+    services: {
+      title: 'Expertise',
+      subtitle: 'Our Exclusive Services',
+      viewAll: 'View all services',
+      items: {
+        ejendomspleje: {
+          name: 'Estate & Villa Care',
+          text: 'Structural maintenance, high-end carpentry, precision painting, and preventative inspections for luxury properties and diplomatic residences.',
+        },
+        havepleje: {
+          name: 'Pristine Grounds & Landscaping',
+          text: 'Comprehensive estate landscaping. We keep your gardens, driveways, and outdoor living spaces in pristine condition year-round.',
+        },
+        bilpleje: {
+          name: 'Premium Detailing & Vehicle Care',
+          text: 'On-site, museum-grade detailing, paint correction, ceramic coatings, and interior restoration for luxury cars and diplomat vehicle fleets.',
+        },
+        ambassadeservice: {
+          name: 'Diplomatic & Corporate Solutions',
+          text: 'Complete facility solutions for foreign missions and premium offices, including VAT-exempt invoicing and compliance with secure facility protocols.',
+        },
+      }
+    },
+    ctaSection: {
+      title: 'Experience the difference of a personal estate manager.',
+      text: 'We invite you to a non-binding conversation about your needs for maintenance and discreet care of the property.',
+      book: 'Book a Consultation',
+      call: 'Call directly',
+    },
+    contact: {
+      title: 'Contact us',
+      subtitle: 'Do you have questions about our services or need a non-binding offer? We are ready to help you.',
+      phone: 'Call us',
+      email: 'Send an email',
+      visit: 'Visit us',
+      form: {
+        name: 'Name',
+        namePlaceholder: 'Your name',
+        emailPlaceholder: 'your@email.com',
+        message: 'Message',
+        messagePlaceholder: 'How can we help?',
+        send: 'Send message',
+      }
+    },
+    footer: {
+      about: 'Exclusive property care and concierge service for private homes, embassies, and international organizations in Greater Copenhagen and North Zealand.',
+      rights: 'All rights reserved. CVR: 45009769',
+    }
+  }
+};
