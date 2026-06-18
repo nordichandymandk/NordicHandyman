@@ -1,16 +1,22 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Playfair_Display } from 'next/font/google';
+import { LanguageProvider } from '@/components/language-provider';
+import { Toaster } from 'sonner';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
 
 export const metadata: Metadata = {
-  title: 'Hilfr - Expert Home Care with Automatic Tax Savings',
-  description: 'Elite, vetted handymen for your home. We automatically report your 26% labor deduction to Skat.dk.',
+  title: 'Nordic Handyman - Kompromisløs ejendomsservice til Danmarks mest eksklusive adresser',
+  description: 'Diskret ambassadevedligeholdelse, parkpleje og premium bilpleje i Hellerup og på Strandvejen.',
+  icons: {
+    icon: '/images/Nordic Logo.png',
+  },
   openGraph: {
-    title: 'Hilfr - Expert Home Care with Automatic Tax Savings',
-    description: 'Elite, vetted handymen for your home. We automatically report your 26% labor deduction to Skat.dk.',
-    images: [{ url: 'https://images.pexels.com/photos/4963477/pexels-photo-4963477.jpeg?auto=compress&cs=tinysrgb&w=1200' }],
+    title: 'Nordic Handyman - Eksklusiv Ejendomsservice',
+    description: 'Vi varetager dine værdier med absolut diskretion og tårnhøjt fagligt niveau.',
+    images: [{ url: '/images/Hero section Cover - Nordic handyman .jpg' }],
   },
 };
 
@@ -20,8 +26,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="da" className="light">
-      <body className={inter.className}>{children}</body>
+    <html lang="da" className={`light scroll-smooth ${inter.variable} ${playfair.variable}`}>
+      <body className={inter.className}>
+        <LanguageProvider>
+          {children}
+          <Toaster position="top-right" />
+        </LanguageProvider>
+      </body>
     </html>
   );
 }
