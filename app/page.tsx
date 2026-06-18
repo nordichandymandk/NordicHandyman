@@ -61,10 +61,24 @@ export default function Home() {
     }
   ];
 
+  const validateContactInfo = (info: string) => {
+    // Basic validation for email or phone (at least 8 digits for phone or @ for email)
+    const isEmail = info.includes('@');
+    const isPhone = info.replace(/\s/g, '').length >= 8 && /^\+?[\d\s]+$/.test(info);
+    return isEmail || isPhone;
+  };
+
   const handleLeadCapture = async (e: React.FormEvent, source: string = 'hero_capture') => {
     e.preventDefault();
     const info = source === 'hero_capture' ? contactInfo : ctaContactInfo;
     if (!info) return;
+
+    if (!validateContactInfo(info)) {
+      toast.error(lang === 'da'
+        ? 'Indtast venligst en gyldig e-mail eller et telefonnummer.'
+        : 'Please enter a valid email or phone number.');
+      return;
+    }
 
     if (source === 'hero_capture') setIsSubmitting(true);
     else setIsCtaSubmitting(true);

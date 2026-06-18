@@ -87,6 +87,9 @@ export const translations = {
         message: 'Besked',
         messagePlaceholder: 'Hvordan kan vi hjælpe?',
         send: 'Send besked',
+        serviceLabel: 'Interesseret i',
+        servicePlaceholder: 'Vælg service (valgfri)',
+        other: 'Andet',
       }
     },
     footer: {
@@ -190,6 +193,9 @@ export const translations = {
         message: 'Message',
         messagePlaceholder: 'How can we help?',
         send: 'Send message',
+        serviceLabel: 'Interested in',
+        servicePlaceholder: 'Select service (optional)',
+        other: 'Other',
       }
     },
     footer: {
