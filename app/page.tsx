@@ -21,22 +21,22 @@ export default function Home() {
   const luxuryServices = [
     {
       slug: 'ejendomspleje',
-      image: '/images/Brick layer.jpg',
+      image: '/images/ejendomspleje-new.jpg',
       data: t.services.items.ejendomspleje
     },
     {
       slug: 'havepleje',
-      image: '/images/Gardner.jpg',
+      image: '/images/havepleje-new.jpg',
       data: t.services.items.havepleje
     },
     {
       slug: 'bilpleje',
-      image: '/images/Hero section Cover - Nordic handyman .jpg',
+      image: '/images/bilpleje-new.jpg',
       data: t.services.items.bilpleje
     },
     {
       slug: 'ambassadeservice',
-      image: '/images/Nordic Handyman.jpg',
+      image: '/images/ambassadeservice-new.jpg',
       data: t.services.items.ambassadeservice
     }
   ];
@@ -121,7 +121,7 @@ export default function Home() {
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <iframe
             className="absolute top-1/2 left-1/2 w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.77vh] -translate-x-1/2 -translate-y-1/2"
-            src="https://www.youtube.com/embed/kkXMd1lIQuM?autoplay=1&mute=1&controls=0&loop=1&playlist=kkXMd1lIQuM&showinfo=0&rel=0&modestbranding=1"
+            src="https://www.youtube.com/embed/M0SsJd06db0?autoplay=1&mute=1&controls=0&loop=1&playlist=M0SsJd06db0&showinfo=0&rel=0&modestbranding=1"
             title="Nordic Handyman Luxury Background"
             frameBorder="0"
             allow="autoplay; fullscreen"
@@ -129,7 +129,7 @@ export default function Home() {
         </div>
 
         <div className="relative z-20 max-w-6xl mx-auto px-4 lg:px-8 text-center text-white py-20">
-          <h1 className="font-playfair text-5xl md:text-6xl lg:text-8xl mb-10 leading-[1.1] tracking-tight">
+          <h1 className="font-playfair text-4xl md:text-5xl lg:text-7xl mb-10 leading-[1.1] tracking-tight">
             {t.hero.headline}
           </h1>
           <p className="font-inter text-lg md:text-xl lg:text-2xl font-light mb-16 max-w-4xl mx-auto text-white/90 leading-relaxed tracking-wide">
@@ -299,15 +299,15 @@ export default function Home() {
           {/* Column 1 */}
           <div className="flex-1 flex flex-col gap-4 animate-scroll-up">
             {[
-              '/images/Brick layer.jpg',
-              '/images/Gardner.jpg',
-              '/images/Hero section Cover - Nordic handyman .jpg',
-              '/images/Nordic Handyman.jpg',
+              '/images/ejendomspleje-new.jpg',
+              '/images/havepleje-new.jpg',
+              '/images/bilpleje-new.jpg',
+              '/images/ambassadeservice-new.jpg',
               '/images/Painter.jpg',
-              '/images/Brick layer.jpg',
-              '/images/Gardner.jpg',
-              '/images/Hero section Cover - Nordic handyman .jpg',
-              '/images/Nordic Handyman.jpg',
+              '/images/ejendomspleje-new.jpg',
+              '/images/havepleje-new.jpg',
+              '/images/bilpleje-new.jpg',
+              '/images/ambassadeservice-new.jpg',
               '/images/Painter.jpg',
             ].map((src, i) => (
               <div key={i} className="relative aspect-[3/4] w-full overflow-hidden border border-white/10">
