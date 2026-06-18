@@ -59,10 +59,18 @@ export const translations = {
       }
     },
     ctaSection: {
-      title: 'Oplev forskellen ved en personlig ejendomsforvalter.',
-      text: 'Vi inviterer til en uforpligtende samtale om jeres behov for vedligeholdelse og diskret pleje af ejendommen.',
-      book: 'Book en Konsultation',
+      title: 'Din Personlige Estate Manager & Concierge',
+      subtitle: 'Fra diskret vedligeholdelse til omfattende ejendomspleje. Vi varetager alle jeres praktiske behov med professionalisme og diskretion.',
+      inputPlaceholder: 'Indtast dit telefonnummer eller e-mail',
+      submit: 'Anmod om opringning',
       call: 'Ring direkte',
+      book: 'Book en Konsultation',
+      benefits: [
+        'Sikkerhedsgodkendt personale',
+        'Dedikeret Estate Manager',
+        'Forsikret op til 10 mio. DKK',
+        'Momsfri fakturering til ambassader'
+      ]
     },
     contact: {
       title: 'Kontakt os',
@@ -144,10 +152,18 @@ export const translations = {
       }
     },
     ctaSection: {
-      title: 'Experience the difference of a personal estate manager.',
-      text: 'We invite you to a non-binding conversation about your needs for maintenance and discreet care of the property.',
-      book: 'Book a Consultation',
+      title: 'Your Personal Estate Manager & Concierge',
+      subtitle: 'From discreet maintenance to comprehensive property care. We handle all your practical needs with professionalism and discretion.',
+      inputPlaceholder: 'Enter your phone number or email',
+      submit: 'Request a call',
       call: 'Call directly',
+      book: 'Book a Consultation',
+      benefits: [
+        'Security-vetted personnel',
+        'Dedicated Estate Manager',
+        'Insured up to 10M DKK',
+        'VAT-exempt billing for embassies'
+      ]
     },
     contact: {
       title: 'Contact us',

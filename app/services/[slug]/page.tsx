@@ -171,7 +171,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         <section className="py-24 bg-nordic-navy text-white text-center px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-bold mb-8">{t.ctaSection.title}</h2>
-            <p className="text-xl text-white/70 font-light mb-12">{t.ctaSection.text}</p>
+            <p className="text-xl text-white/70 font-light mb-12">{t.ctaSection.subtitle}</p>
             <Link href="/kontakt">
               <Button size="lg" className="bg-nordic-gold text-white hover:bg-nordic-navy hover:text-white rounded-none uppercase tracking-widest px-12 py-8 transition-all">
                 {t.nav.requestConsultation}
