@@ -70,7 +70,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
                 <Globe className="w-4 h-4" />
                 {lang === 'da' ? 'EN' : 'DA'}
               </button>
-              <Link href="/kontakt">
+              <Link href={`/kontakt?service=${params.slug}`}>
                 <Button variant="outline" className="hidden sm:flex border-nordic-navy/20 text-nordic-navy hover:bg-nordic-navy hover:text-white rounded-none px-8 h-12 uppercase tracking-widest text-xs transition-all">
                   {t.nav.requestConsultation}
                 </Button>
@@ -143,7 +143,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
                   : 'Contact our concierge for a confidential conversation about how we can best manage your property or fleet.'}
               </p>
               <div className="space-y-4">
-                <Link href="/kontakt" className="block">
+                <Link href={`/kontakt?service=${params.slug}`} className="block">
                   <Button className="w-full h-16 bg-nordic-navy text-white hover:bg-nordic-gold rounded-none uppercase tracking-widest text-xs font-bold transition-all">
                     {t.nav.requestConsultation}
                   </Button>
@@ -172,7 +172,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-bold mb-8">{t.ctaSection.title}</h2>
             <p className="text-xl text-white/70 font-light mb-12">{t.ctaSection.subtitle}</p>
-            <Link href="/kontakt">
+            <Link href={`/kontakt?service=${params.slug}`}>
               <Button size="lg" className="bg-nordic-gold text-white hover:bg-nordic-navy hover:text-white rounded-none uppercase tracking-widest px-12 py-8 transition-all">
                 {t.nav.requestConsultation}
               </Button>

@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Mail, Phone, MapPin, Globe, Loader2, ArrowLeft } from 'lucide-react';
@@ -12,12 +13,21 @@ import Image from 'next/image';
 
 export default function Kontakt() {
   const { lang, setLang, t } = useLanguage();
+  const searchParams = useSearchParams();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    message: ''
+    message: '',
+    service: ''
   });
+
+  useEffect(() => {
+    const serviceParam = searchParams.get('service');
+    if (serviceParam) {
+      setFormData(prev => ({ ...prev, service: serviceParam }));
+    }
+  }, [searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,13 +40,14 @@ export default function Kontakt() {
           contact_info: `${formData.name} <${formData.email}>`,
           message: formData.message,
           source: 'contact_page',
-          language: lang
+          language: lang,
+          service: formData.service
         }]);
 
       if (error) throw error;
 
       toast.success(lang === 'da' ? 'Besked sendt! Vi kontakter dig snarest.' : 'Message sent! We will contact you shortly.');
-      setFormData({ name: '', email: '', message: '' });
+      setFormData({ name: '', email: '', message: '', service: '' });
     } catch (error) {
       console.error('Error sending message:', error);
       toast.error(lang === 'da' ? 'Der opstod en fejl. Prøv venligst igen.' : 'An error occurred. Please try again.');
@@ -153,6 +164,25 @@ export default function Kontakt() {
                     />
                   </div>
                 </div>
+
+                <div className="space-y-3">
+                  <label className="text-[10px] font-bold text-nordic-navy uppercase tracking-widest">
+                    {t.contact.form.serviceLabel}
+                  </label>
+                  <select
+                    value={formData.service}
+                    onChange={(e) => setFormData({...formData, service: e.target.value})}
+                    className="w-full h-16 px-4 rounded-none border border-slate-200 focus:border-nordic-gold focus:outline-none transition-colors bg-slate-50/50 text-sm font-light appearance-none"
+                  >
+                    <option value="">{t.contact.form.servicePlaceholder}</option>
+                    <option value="ejendomspleje">{t.services.items.ejendomspleje.name}</option>
+                    <option value="havepleje">{t.services.items.havepleje.name}</option>
+                    <option value="bilpleje">{t.services.items.bilpleje.name}</option>
+                    <option value="ambassadeservice">{t.services.items.ambassadeservice.name}</option>
+                    <option value="other">{t.contact.form.other}</option>
+                  </select>
+                </div>
+
                 <div className="space-y-3">
                   <label className="text-[10px] font-bold text-nordic-navy uppercase tracking-widest">{t.contact.form.message}</label>
                   <textarea
