@@ -11,7 +11,7 @@ test('homepage loads and displays Nordic Handyman branding', async ({ page }) =>
 
   // Verify YouTube Video ID
   const iframe = page.locator('iframe[title="Nordic Handyman Luxury Background"]');
-  await expect(iframe).toHaveAttribute('src', /.*IbZ48YpLvJQ.*/);
+  await expect(iframe).toHaveAttribute('src', /.*PeQHZZCI8vQ.*/);
 
   // Verify navigation - using first() to handle multiple matches if necessary, or better yet, more specific selectors
   await expect(page.locator('nav').getByRole('link', { name: 'Ejendomspleje' })).toBeVisible();
