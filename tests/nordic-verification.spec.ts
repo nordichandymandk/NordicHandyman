@@ -7,7 +7,11 @@ test('homepage loads and displays Nordic Handyman branding', async ({ page }) =>
   await expect(page.locator('nav').getByAltText('Nordic Handyman')).toBeVisible();
 
   // Verify heading
-  await expect(page.locator('h1')).toContainText('Kompromisløs ejendomsservice');
+  await expect(page.locator('h1')).toContainText('Kompromisløs ejendomspleje');
+
+  // Verify YouTube Video ID
+  const iframe = page.locator('iframe[title="Nordic Handyman Luxury Background"]');
+  await expect(iframe).toHaveAttribute('src', /.*IbZ48YpLvJQ.*/);
 
   // Verify navigation - using first() to handle multiple matches if necessary, or better yet, more specific selectors
   await expect(page.locator('nav').getByRole('link', { name: 'Ejendomspleje' })).toBeVisible();
