@@ -3,7 +3,7 @@ export const translations = {
     nav: {
       propertyCare: 'Ejendomspleje',
       gardenPark: 'Park & Have',
-      detailing: 'Premium Detailing',
+      detailing: 'Flytning & Relocation',
       diplomatic: 'Diplomatiske Tjenester',
       requestConsultation: 'Anmod om Konsultation',
     },
@@ -50,9 +50,9 @@ export const translations = {
           name: 'Park & Havepleje',
           text: 'Omfattende pleje af godser og parker. Vi holder dine haver, indkørsler og udendørs opholdsrum i upåklagelig stand året rundt.',
         },
-        bilpleje: {
-          name: 'Bilpleje af Særlig Karakter',
-          text: 'On-site bilpleje på museumsniveau, lakkorrektion og interiørrestaurering for luksusbiler og diplomatiske flåder.',
+        flytning: {
+          name: 'Flytning & Relocation',
+          text: 'Problemfri flytning og relocation for ambassader, erhverv og private hjem. Vi håndterer alt fra pakning til udpakning med største omhu.',
         },
         ambassadeservice: {
           name: 'Ambassadeservice',
@@ -109,7 +109,7 @@ export const translations = {
     nav: {
       propertyCare: 'Property Care',
       gardenPark: 'Garden & Park',
-      detailing: 'Premium Detailing',
+      detailing: 'Relocation & Moving',
       diplomatic: 'Diplomatic Services',
       requestConsultation: 'Request Consultation',
     },
@@ -156,9 +156,9 @@ export const translations = {
           name: 'Pristine Grounds & Landscaping',
           text: 'Comprehensive estate landscaping. We keep your gardens, driveways, and outdoor living spaces in pristine condition year-round.',
         },
-        bilpleje: {
-          name: 'Premium Detailing & Vehicle Care',
-          text: 'On-site, museum-grade detailing, paint correction, ceramic coatings, and interior restoration for luxury cars and diplomat vehicle fleets.',
+        flytning: {
+          name: 'Bespoke Relocation & Moving',
+          text: 'Seamless relocation and moving services for embassies, businesses, and private residences. We handle everything from packing to unpacking with the utmost care.',
         },
         ambassadeservice: {
           name: 'Diplomatic & Corporate Solutions',

@@ -14,7 +14,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   // Map slugs to translation keys
   const serviceKey = params.slug === 'ejendomspleje' ? 'ejendomspleje' :
                      params.slug === 'havepleje' ? 'havepleje' :
-                     params.slug === 'bilpleje' ? 'bilpleje' :
+                     params.slug === 'flytning' ? 'flytning' :
                      params.slug === 'ambassadeservice' ? 'ambassadeservice' : null;
 
   const service = serviceKey ? t.services.items[serviceKey] : {
@@ -25,7 +25,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   const images: Record<string, string> = {
     'ejendomspleje': '/images/ejendomspleje-new.jpg',
     'havepleje': '/images/havepleje-new.jpg',
-    'bilpleje': '/images/bilpleje-new.jpg',
+    'flytning': '/images/movers.jpg',
     'ambassadeservice': '/images/ambassadeservice-new.jpg'
   };
 

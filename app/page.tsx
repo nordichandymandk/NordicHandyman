@@ -50,9 +50,9 @@ export default function Home() {
       data: t.services.items.havepleje
     },
     {
-      slug: 'bilpleje',
-      image: '/images/bilpleje-new.jpg',
-      data: t.services.items.bilpleje
+      slug: 'flytning',
+      image: '/images/movers.jpg',
+      data: t.services.items.flytning
     },
     {
       slug: 'ambassadeservice',

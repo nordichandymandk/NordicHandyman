@@ -65,8 +65,8 @@ function MarkerWithHover({ loc, badgeText }: { loc: typeof locations[0], badgeTe
         <div className="flex flex-col gap-1 p-0">
           <div className="flex flex-col items-center gap-2">
             <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-nordic-navy/40">{loc.name}</span>
-            <div className="bg-nordic-gold px-3 py-1.5 shadow-lg">
-              <span className="text-[10px] font-bold text-white uppercase tracking-wider whitespace-nowrap">{badgeText}</span>
+            <div className="bg-nordic-gold px-14 py-8 shadow-lg flex items-center justify-center">
+              <span className="text-[11px] font-bold text-white uppercase tracking-[0.3em] whitespace-nowrap leading-none">{badgeText}</span>
             </div>
           </div>
         </div>
