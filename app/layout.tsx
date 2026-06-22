@@ -10,7 +10,7 @@ const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfa
 
 export const metadata: Metadata = {
   title: 'Nordic Handyman - Kompromisløs ejendomsservice til Danmarks mest eksklusive adresser',
-  description: 'Diskret ambassadevedligeholdelse, parkpleje og premium bilpleje i Hellerup og på Strandvejen.',
+  description: 'Diskret ambassadevedligeholdelse, parkpleje og eksklusiv flytning i Hellerup og på Strandvejen.',
   icons: {
     icon: '/images/Nordic Logo.png',
   },

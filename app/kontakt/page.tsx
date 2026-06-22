@@ -177,7 +177,7 @@ export default function Kontakt() {
                     <option value="">{t.contact.form.servicePlaceholder}</option>
                     <option value="ejendomspleje">{t.services.items.ejendomspleje.name}</option>
                     <option value="havepleje">{t.services.items.havepleje.name}</option>
-                    <option value="bilpleje">{t.services.items.bilpleje.name}</option>
+                    <option value="flytning">{t.services.items.flytning.name}</option>
                     <option value="ambassadeservice">{t.services.items.ambassadeservice.name}</option>
                     <option value="other">{t.contact.form.other}</option>
                   </select>
