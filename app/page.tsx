@@ -422,14 +422,27 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#E9F1F8] via-transparent to-[#E9F1F8] pointer-events-none z-20" />
             </div>
 
-            {/* Mobile Fallback Image */}
-            <div className="lg:hidden order-1 relative aspect-square overflow-hidden shadow-xl">
-               <Image
-                  src="/images/Hero section Cover - Nordic handyman .jpg"
-                  alt="Nordic Handyman Service"
-                  fill
-                  className="object-cover"
-                />
+            {/* Mobile Horizontal Carousel */}
+            <div className="lg:hidden order-1 -mx-4 overflow-x-auto no-scrollbar flex snap-x snap-mandatory gap-4 px-4 pb-12">
+              {carouselData.map((item, i) => (
+                <Link
+                  key={`mobile-carousel-${i}`}
+                  href={`/services/${item.slug}`}
+                  className="min-w-[280px] aspect-[3/4] relative overflow-hidden shadow-xl snap-center flex-shrink-0 group"
+                >
+                  <Image
+                    src={item.img}
+                    alt="Service"
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-nordic-navy/90 via-nordic-navy/20 to-transparent opacity-80" />
+                  <div className="absolute bottom-8 left-8 right-8">
+                    <div className="w-8 h-px bg-nordic-gold mb-4" />
+                    <h4 className="text-white font-playfair text-2xl capitalize leading-tight">{item.slug.replace('-', ' ')}</h4>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
