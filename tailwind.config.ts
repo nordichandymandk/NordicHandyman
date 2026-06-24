@@ -102,6 +102,10 @@ const config: Config = {
           "0%, 100%": { opacity: "0.9", color: "inherit" },
           "50%": { opacity: "1", color: "#ffffff", "text-shadow": "0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255,255,255,0.5)" },
         },
+        "slow-zoom": {
+          "from": { transform: "scale(1)" },
+          "to": { transform: "scale(1.1)" },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -109,6 +113,7 @@ const config: Config = {
         "scroll-up": "scroll-up 40s linear infinite",
         "scroll-down": "scroll-down 40s linear infinite",
         "shimmer": "shimmer 2s infinite",
+        "slow-zoom": "slow-zoom 20s ease-out forwards",
       },
     },
   },

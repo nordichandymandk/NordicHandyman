@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 
   if (!serviceKey) return { title: 'Service - Nordic Handyman' };
 
-  const serviceDa = (translations.da.services.items as any)[serviceKey];
+  const serviceDa = translations.da.services.items[serviceKey as keyof typeof translations.da.services.items];
 
   return {
     title: `${serviceDa.name} | Nordic Handyman`,
