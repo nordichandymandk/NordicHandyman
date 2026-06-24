@@ -42,7 +42,7 @@ export const translations = {
       subtitle: 'Vores Eksklusive Tjenester',
       viewAll: 'Se alle ydelser',
       items: {
-        ejendomspleje: {
+        propertyCare: {
           name: 'Ejendomspleje & Villa Service',
           text: 'Strukturel vedligeholdelse, high-end tømrerarbejde, præcisionsmaling og præventive eftersyn for luksusejendomme og diplomatiske boliger.',
           subServices: [
@@ -65,10 +65,35 @@ export const translations = {
               title: 'Præventiv Vedligeholdelse',
               description: 'Systematiske gennemgange af ejendommen for at sikre værdien og undgå uforudsete skader.',
               image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Smart Home & AV Installation',
+              description: 'Diskret integration af avanceret teknologi, fra belysningsstyring til high-end lydsystemer.',
+              image: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Pool & Spa Service',
+              description: 'Komplet vedligeholdelse af wellness-faciliteter, der sikrer krystalklart vand og teknisk drift.',
+              image: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Murerarbejde & Naturstenspleje',
+              description: 'Specialiseret pleje af marmor, granit og historisk murværk for at bevare ejendommens sjæl.',
+              image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Sikring & Adgangskontrol',
+              description: 'Installation og vedligeholdelse af de mest avancerede sikkerhedssystemer med fuld diskretion.',
+              image: 'https://images.unsplash.com/photo-1521110604736-7443bded92c4?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Akut Ejendomsservice',
+              description: 'Døgnåben hotline for kontraktklienter til håndtering af uforudsete tekniske udfordringer.',
+              image: 'https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&q=80'
             }
           ]
         },
-        havepleje: {
+        gardenPark: {
           name: 'Park & Havepleje',
           text: 'Omfattende pleje af godser og parker. Vi holder dine haver, indkørsler og udendørs opholdsrum i upåklagelig stand året rundt.',
           subServices: [
@@ -91,10 +116,35 @@ export const translations = {
               title: 'Sæsonplantning',
               description: 'Farverige og stilfulde beplantninger, der skifter med årstidernes gang.',
               image: 'https://images.unsplash.com/photo-1416874334776-3597996543ff?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Automatisk Vandingsservice',
+              description: 'Installation og optimering af intelligente vandingssystemer for en frodig have.',
+              image: 'https://images.unsplash.com/photo-1584473457406-623028edf597?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Eksklusiv Havebelysning',
+              description: 'Design af stemningsfuld belysning, der fremhæver havens smukkeste elementer efter mørkets frembrud.',
+              image: 'https://images.unsplash.com/photo-1563298723-dcfebaa392e3?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Belægning & Terrasser',
+              description: 'Præcis lægning af natursten og træterrasser, der udvider boligens leverum.',
+              image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Træpleje & Beskæring',
+              description: 'Specialiseret pleje af gamle træer og sikring af deres sundhed og form.',
+              image: 'https://images.unsplash.com/photo-1598901861713-54ad16a7e70e?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Vinterservice & Snerydning',
+              description: 'Sikker adgang til ejendommen hele vinteren med diskret og effektiv snerydning.',
+              image: 'https://images.unsplash.com/photo-1483344331441-267929870711?auto=format&fit=crop&q=80'
             }
           ]
         },
-        flytning: {
+        moving: {
           name: 'Flytning & Relocation',
           text: 'Problemfri flytning og relocation for ambassader, erhverv og private hjem. Vi håndterer alt fra pakning til udpakning med største omhu.',
           subServices: [
@@ -145,7 +195,7 @@ export const translations = {
             }
           ]
         },
-        ambassadeservice: {
+        diplomatic: {
           name: 'Ambassadeservice',
           text: 'Komplette facilitetsløsninger til udenlandske missioner og førsteklasses kontorer, inklusive momsfritaget fakturering.',
           subServices: [
@@ -168,6 +218,26 @@ export const translations = {
               title: 'Kontoroptimering',
               description: 'Skræddersyede løsninger til moderne og effektive diplomatiske arbejdsmiljøer.',
               image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Momsfri Indkøb & Logistik',
+              description: 'Håndtering af indkøb og logistik under gældende momsfritagelsesregler for diplomater.',
+              image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Diskret Makulering',
+              description: 'Sikker bortskaffelse af fortrolige dokumenter efter højeste sikkerhedsstandarder.',
+              image: 'https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Diplomatisk Flytteservice',
+              description: 'Specialiseret relocation med fokus på sikkerhed og diplomatisk immunitet.',
+              image: 'https://images.unsplash.com/photo-1520038410233-7141be7e6f97?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Protokol & Vedligeholdelse',
+              description: 'Vedligeholdelse af officielle emblemer, flagstænger og ceremonielle områder.',
+              image: 'https://images.unsplash.com/photo-1526948531399-320e7e40f0ca?auto=format&fit=crop&q=80'
             }
           ]
         },
@@ -287,14 +357,14 @@ export const translations = {
       subtitle: 'Our Exclusive Services',
       viewAll: 'View all services',
       items: {
-        ejendomspleje: {
+        propertyCare: {
           name: 'Estate & Villa Care',
           text: 'Structural maintenance, high-end carpentry, precision painting, and preventative inspections for luxury properties and diplomatic residences.',
           subServices: [
             {
               title: 'Luxury Renovation',
               description: 'Transforming exclusive residences with focus on historical integrity and modern comfort.',
-              image: 'https://images.unsplash.com/photo-1503387762-592dea58ef21?auto=format&fit=crop&q=80'
+              image: 'https://images.unsplash.com/photo-1503387762-592dea58ef22?auto=format&fit=crop&q=80'
             },
             {
               title: 'High-end Carpentry',
@@ -310,10 +380,35 @@ export const translations = {
               title: 'Preventative Maintenance',
               description: 'Systematic property inspections to ensure value and avoid unforeseen damages.',
               image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Smart Home & AV Integration',
+              description: 'Discreet integration of advanced technology, from lighting control to high-end audio systems.',
+              image: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Pool & Spa Service',
+              description: 'Complete maintenance of wellness facilities, ensuring crystal clear water and technical operation.',
+              image: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Masonry & Stone Care',
+              description: 'Specialized care of marble, granite, and historical masonry to preserve the estate\'s soul.',
+              image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Security & Access Control',
+              description: 'Installation and maintenance of the most advanced security systems with full discretion.',
+              image: 'https://images.unsplash.com/photo-1521110604736-7443bded92c4?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Exclusive Emergency Service',
+              description: '24/7 hotline for contract clients to handle unforeseen technical challenges.',
+              image: 'https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&q=80'
             }
           ]
         },
-        havepleje: {
+        gardenPark: {
           name: 'Pristine Grounds & Landscaping',
           text: 'Comprehensive estate landscaping. We keep your gardens, driveways, and outdoor living spaces in pristine condition year-round.',
           subServices: [
@@ -336,10 +431,35 @@ export const translations = {
               title: 'Seasonal Planting',
               description: 'Colorful and stylish plantings that change with the passing seasons.',
               image: 'https://images.unsplash.com/photo-1416874334776-3597996543ff?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Automatic Irrigation Service',
+              description: 'Installation and optimization of intelligent irrigation systems for a lush garden.',
+              image: 'https://images.unsplash.com/photo-1584473457406-623028edf597?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Exclusive Garden Lighting',
+              description: 'Design of atmospheric lighting that highlights the garden\'s most beautiful elements after dark.',
+              image: 'https://images.unsplash.com/photo-1563298723-dcfebaa392e3?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Patios & Hardscaping',
+              description: 'Precise laying of natural stone and wooden decks that expand the home\'s living space.',
+              image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Arboriculture & Tree Care',
+              description: 'Specialized care of mature trees, ensuring their health and form.',
+              image: 'https://images.unsplash.com/photo-1598901861713-54ad16a7e70e?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Winter Service & Snow Removal',
+              description: 'Safe access to the property throughout winter with discreet and efficient snow removal.',
+              image: 'https://images.unsplash.com/photo-1483344331441-267929870711?auto=format&fit=crop&q=80'
             }
           ]
         },
-        flytning: {
+        moving: {
           name: 'Bespoke Relocation & Moving',
           text: 'Seamless relocation and moving services for embassies, businesses, and private residences. We handle everything from packing to unpacking with the utmost care.',
           subServices: [
@@ -390,7 +510,7 @@ export const translations = {
             }
           ]
         },
-        ambassadeservice: {
+        diplomatic: {
           name: 'Diplomatic & Corporate Solutions',
           text: 'Complete facility solutions for foreign missions and premium offices, including VAT-exempt invoicing and compliance with secure facility protocols.',
           subServices: [
@@ -413,6 +533,26 @@ export const translations = {
               title: 'Office Optimization',
               description: 'Bespoke solutions for modern and efficient diplomatic work environments.',
               image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'VAT-Exempt Procurement',
+              description: 'Handling procurement and logistics under applicable VAT exemption rules for diplomats.',
+              image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Secure Shredding',
+              description: 'Secure disposal of confidential documents following the highest security standards.',
+              image: 'https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Diplomatic Moving',
+              description: 'Specialized relocation with focus on security and diplomatic immunity.',
+              image: 'https://images.unsplash.com/photo-1520038410233-7141be7e6f97?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Protocol Maintenance',
+              description: 'Maintenance of official emblems, flagpoles, and ceremonial areas.',
+              image: 'https://images.unsplash.com/photo-1526948531399-320e7e40f0ca?auto=format&fit=crop&q=80'
             }
           ]
         },

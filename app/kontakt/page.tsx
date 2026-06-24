@@ -12,7 +12,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 export default function Kontakt() {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, t } = useLanguage();
   const searchParams = useSearchParams();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -58,36 +58,6 @@ export default function Kontakt() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      {/* Minimal Header */}
-      <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-24">
-            <Link href="/" className="flex items-center gap-2 text-nordic-navy hover:text-nordic-gold transition-colors group">
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              <span className="text-[10px] font-bold uppercase tracking-widest">{lang === 'da' ? 'Tilbage' : 'Back'}</span>
-            </Link>
-
-            <Link href="/">
-              <Image
-                src="/images/Nordic Handyman Logo.png"
-                alt="Nordic Handyman"
-                width={180}
-                height={40}
-                className="h-8 w-auto"
-              />
-            </Link>
-
-            <button
-              onClick={() => setLang(lang === 'da' ? 'en' : 'da')}
-              className="flex items-center gap-2 text-xs font-bold text-nordic-navy/60 hover:text-nordic-navy transition-colors uppercase tracking-widest"
-            >
-              <Globe className="w-4 h-4" />
-              {lang === 'da' ? 'EN' : 'DA'}
-            </button>
-          </div>
-        </div>
-      </nav>
-
       <div className="pt-48 pb-32">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-24 items-start">
@@ -175,10 +145,10 @@ export default function Kontakt() {
                     className="w-full h-16 px-4 rounded-none border border-slate-200 focus:border-nordic-gold focus:outline-none transition-colors bg-slate-50/50 text-sm font-light appearance-none"
                   >
                     <option value="">{t.contact.form.servicePlaceholder}</option>
-                    <option value="ejendomspleje">{t.services.items.ejendomspleje.name}</option>
-                    <option value="havepleje">{t.services.items.havepleje.name}</option>
-                    <option value="flytning">{t.services.items.flytning.name}</option>
-                    <option value="ambassadeservice">{t.services.items.ambassadeservice.name}</option>
+                    <option value="ejendomspleje">{t.services.items.propertyCare.name}</option>
+                    <option value="havepleje">{t.services.items.gardenPark.name}</option>
+                    <option value="flytning">{t.services.items.moving.name}</option>
+                    <option value="ambassadeservice">{t.services.items.diplomatic.name}</option>
                     <option value="other">{t.contact.form.other}</option>
                   </select>
                 </div>
@@ -205,11 +175,6 @@ export default function Kontakt() {
         </div>
       </div>
 
-      <footer className="py-12 border-t border-slate-200 text-center">
-        <p className="text-[10px] uppercase tracking-widest text-slate-400 font-medium">
-          Nordic Handyman © 2026 • Hellerup • Strandvejen • Nordhavn
-        </p>
-      </footer>
     </div>
   );
 }

@@ -43,55 +43,6 @@ export default function ServiceClient({ slug }: { slug: string }) {
 
   return (
     <div className="min-h-screen bg-white font-sans selection:bg-nordic-gold selection:text-white">
-      {/* Luxury Navigation Bar */}
-      <nav className="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="flex justify-between items-center h-24">
-            <div className="flex items-center gap-16">
-              <Link href="/" className="flex items-center group transition-transform duration-500 hover:scale-[1.02]">
-                <Image
-                  src="/images/Nordic Handyman Logo.png"
-                  alt="Nordic Handyman"
-                  width={200}
-                  height={45}
-                  className="h-9 w-auto"
-                />
-              </Link>
-              <div className="hidden xl:flex items-center gap-10">
-                {[
-                  { name: t.nav.propertyCare, href: '/services/ejendomspleje' },
-                  { name: t.nav.gardenPark, href: '/services/havepleje' },
-                  { name: t.nav.moving, href: '/services/flytning' },
-                  { name: t.nav.diplomatic, href: '/services/ambassadeservice' }
-                ].map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`text-[10px] font-bold tracking-[0.25em] transition-all duration-500 uppercase hover:text-nordic-gold ${slug === item.href.split('/').pop() ? 'text-nordic-gold' : 'text-nordic-navy/70'}`}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <div className="flex items-center gap-8">
-              <button
-                onClick={() => setLang(lang === 'da' ? 'en' : 'da')}
-                className="flex items-center gap-2 text-[10px] font-bold text-nordic-navy/40 hover:text-nordic-gold transition-colors uppercase tracking-[0.3em]"
-              >
-                <Globe className="w-3 h-3" />
-                {lang === 'da' ? 'English' : 'Dansk'}
-              </button>
-              <Link href={`/kontakt?service=${slug}`}>
-                <Button className="hidden sm:flex bg-nordic-navy hover:bg-nordic-gold text-white rounded-none px-10 h-14 uppercase tracking-[0.3em] text-[10px] font-bold transition-all duration-700 shadow-xl shadow-nordic-navy/10">
-                  {t.nav.requestConsultation}
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
-
       <main>
         {/* Cinematic Hero Section */}
         <section className="relative h-screen flex items-center justify-center overflow-hidden">
@@ -370,68 +321,6 @@ export default function ServiceClient({ slug }: { slug: string }) {
           </div>
         </section>
       </main>
-
-      {/* Luxury Editorial Footer */}
-      <footer className="bg-white text-nordic-navy py-40 px-6 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-12 gap-20 mb-40">
-            <div className="md:col-span-5">
-              <Link href="/" className="inline-block mb-16">
-                <Image
-                  src="/images/Nordic Handyman Logo.png"
-                  alt="Nordic Handyman"
-                  width={220}
-                  height={50}
-                />
-              </Link>
-              <p className="text-slate-400 font-light text-xl max-w-md leading-relaxed font-serif italic mb-12">
-                {t.footer.about}
-              </p>
-              <div className="flex gap-8">
-                <div className="w-12 h-12 border border-slate-100 flex items-center justify-center text-slate-300 hover:text-nordic-gold hover:border-nordic-gold transition-all duration-500 cursor-pointer">
-                   <Globe className="w-4 h-4" />
-                </div>
-                <div className="w-12 h-12 border border-slate-100 flex items-center justify-center text-slate-300 hover:text-nordic-gold hover:border-nordic-gold transition-all duration-500 cursor-pointer">
-                   <Shield className="w-4 h-4" />
-                </div>
-              </div>
-            </div>
-
-            <div className="md:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-12">
-              <div className="space-y-10">
-                <h5 className="text-[11px] uppercase tracking-[0.4em] font-bold text-nordic-gold">Navigation</h5>
-                <ul className="space-y-6 text-xs font-bold uppercase tracking-[0.2em] text-nordic-navy/40">
-                  <li className="hover:text-nordic-gold transition-colors cursor-pointer">Services</li>
-                  <li className="hover:text-nordic-gold transition-colors cursor-pointer">Om os</li>
-                  <li className="hover:text-nordic-gold transition-colors cursor-pointer">Kontakt</li>
-                  <li className="hover:text-nordic-gold transition-colors cursor-pointer">FAQ</li>
-                </ul>
-              </div>
-              <div className="space-y-10">
-                <h5 className="text-[11px] uppercase tracking-[0.4em] font-bold text-nordic-gold">Office</h5>
-                <p className="text-slate-400 text-sm font-light leading-loose font-sans">
-                  Strandvejen 100<br/>2900 Hellerup<br/>Danmark
-                </p>
-              </div>
-              <div className="space-y-10 col-span-2 md:col-span-1">
-                <h5 className="text-[11px] uppercase tracking-[0.4em] font-bold text-nordic-gold">Concierge</h5>
-                <p className="text-slate-400 text-sm font-light leading-loose font-sans">
-                  +45 71 87 33 67<br/>nordichandymandk@gmail.com
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-16 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-12 text-slate-300 text-[10px] font-bold uppercase tracking-[0.5em]">
-            <p>© 2026 Nordic Handyman. {t.footer.rights}</p>
-            <div className="flex gap-16">
-              <span className="hover:text-nordic-gold cursor-pointer transition-colors">Privatliv</span>
-              <span className="hover:text-nordic-gold cursor-pointer transition-colors">Cookies</span>
-              <span className="hover:text-nordic-gold cursor-pointer transition-colors">Legal</span>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -1,9 +1,9 @@
 export const getServiceKey = (slug: string) => {
   const mapping: Record<string, string> = {
-    'ejendomspleje': 'ejendomspleje',
-    'havepleje': 'havepleje',
-    'flytning': 'flytning',
-    'ambassadeservice': 'ambassadeservice'
+    'ejendomspleje': 'propertyCare',
+    'havepleje': 'gardenPark',
+    'flytning': 'moving',
+    'ambassadeservice': 'diplomatic'
   };
   return mapping[slug] || null;
 };

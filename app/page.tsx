@@ -34,30 +34,28 @@ const col3Data = [...carouselData.slice(7), ...carouselData.slice(0, 3), ...caro
 export default function Home() {
   const [contactInfo, setContactInfo] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [ctaContactInfo, setCtaContactInfo] = useState('');
-  const [isCtaSubmitting, setIsCtaSubmitting] = useState(false);
-  const { lang, setLang, t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   const luxuryServices = [
     {
       slug: 'ejendomspleje',
       image: '/images/ejendomspleje-new.jpg',
-      data: t.services.items.ejendomspleje
+      data: t.services.items.propertyCare
     },
     {
       slug: 'havepleje',
       image: '/images/havepleje-new.jpg',
-      data: t.services.items.havepleje
+      data: t.services.items.gardenPark
     },
     {
       slug: 'flytning',
       image: '/images/movers.jpg',
-      data: t.services.items.flytning
+      data: t.services.items.moving
     },
     {
       slug: 'ambassadeservice',
       image: '/images/ambassadeservice-new.jpg',
-      data: t.services.items.ambassadeservice
+      data: t.services.items.diplomatic
     }
   ];
 
@@ -70,7 +68,7 @@ export default function Home() {
 
   const handleLeadCapture = async (e: React.FormEvent, source: string = 'hero_capture') => {
     e.preventDefault();
-    const info = source === 'hero_capture' ? contactInfo : ctaContactInfo;
+    const info = contactInfo;
     if (!info) return;
 
     if (!validateContactInfo(info)) {
@@ -80,8 +78,7 @@ export default function Home() {
       return;
     }
 
-    if (source === 'hero_capture') setIsSubmitting(true);
-    else setIsCtaSubmitting(true);
+    setIsSubmitting(true);
 
     try {
       const { error } = await supabase
@@ -91,66 +88,17 @@ export default function Home() {
       if (error) throw error;
 
       toast.success(lang === 'da' ? 'Tak! Vi kontakter dig snarest.' : 'Thank you! We will contact you shortly.');
-      if (source === 'hero_capture') setContactInfo('');
-      else setCtaContactInfo('');
+      setContactInfo('');
     } catch (error) {
       console.error('Error saving lead:', error);
       toast.error(lang === 'da' ? 'Der opstod en fejl. Prøv venligst igen.' : 'An error occurred. Please try again.');
     } finally {
-      if (source === 'hero_capture') setIsSubmitting(false);
-      else setIsCtaSubmitting(false);
+      setIsSubmitting(false);
     }
   };
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Redesigned Luxury Header */}
-      <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-24">
-            <div className="flex items-center gap-12">
-              <Link href="/" className="flex items-center">
-                <Image
-                  src="/images/Nordic Handyman Logo.png"
-                  alt="Nordic Handyman"
-                  width={220}
-                  height={50}
-                  className="h-10 w-auto"
-                />
-              </Link>
-              <div className="hidden lg:flex items-center gap-10">
-                <Link href="#services" className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase">
-                  {t.nav.propertyCare}
-                </Link>
-                <Link href="#services" className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase">
-                  {t.nav.gardenPark}
-                </Link>
-                <Link href="#services" className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase">
-                  {t.nav.moving}
-                </Link>
-                <Link href="#services" className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase">
-                  {t.nav.diplomatic}
-                </Link>
-              </div>
-            </div>
-            <div className="flex items-center gap-6">
-              <button
-                onClick={() => setLang(lang === 'da' ? 'en' : 'da')}
-                className="flex items-center gap-2 text-xs font-bold text-nordic-navy/60 hover:text-nordic-navy transition-colors uppercase tracking-widest"
-              >
-                <Globe className="w-4 h-4" />
-                {lang === 'da' ? 'EN' : 'DA'}
-              </button>
-              <Link href="/kontakt">
-                <Button variant="outline" className="hidden sm:flex border-nordic-navy text-nordic-navy hover:bg-nordic-navy hover:text-white rounded-none px-8 h-12 uppercase tracking-widest text-[10px] font-bold transition-all duration-500">
-                  {t.nav.requestConsultation}
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
-
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24">
         {/* Background Overlay */}
@@ -343,156 +291,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Restored Handyman Section (Previous Hero Layout) */}
-      <section className="bg-[#E9F1F8] py-24 px-4 overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left Column: Content */}
-            <div className="order-2 lg:order-1">
-              <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl text-nordic-navy mb-6 leading-tight">
-                {t.ctaSection.title}
-              </h2>
-              <p className="font-inter text-lg text-slate-600 mb-10 leading-relaxed">
-                {t.ctaSection.subtitle}
-              </p>
-
-              {/* Lead Capture Form */}
-              <form onSubmit={(e) => handleLeadCapture(e, 'cta_capture')} className="flex flex-col sm:flex-row gap-4 mb-12">
-                <Input
-                  type="text"
-                  required
-                  placeholder={t.ctaSection.inputPlaceholder}
-                  value={ctaContactInfo}
-                  onChange={(e) => setCtaContactInfo(e.target.value)}
-                  className="h-14 bg-white border-slate-200 text-nordic-navy rounded-none focus-visible:ring-nordic-gold font-inter flex-1"
-                />
-                <Button
-                  type="submit"
-                  disabled={isCtaSubmitting}
-                  className="h-14 px-8 bg-nordic-navy text-white hover:bg-nordic-gold rounded-none text-[10px] font-bold uppercase tracking-widest transition-all duration-500 disabled:opacity-70"
-                >
-                  {isCtaSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : t.ctaSection.submit}
-                </Button>
-              </form>
-
-              {/* Benefits List */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
-                {t.ctaSection.benefits.map((benefit: string, index: number) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <div className="w-5 h-5 rounded-full bg-nordic-gold/20 flex items-center justify-center">
-                      <Sparkles className="w-3 h-3 text-nordic-gold" />
-                    </div>
-                    <span className="text-sm font-bold uppercase tracking-wider text-nordic-navy/70">{benefit}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Right Column: Vertical Carousel */}
-            <div className="order-1 lg:order-2 relative h-[700px] hidden lg:flex gap-4 overflow-hidden">
-              {/* Column 1: Scrolling Down */}
-              <div className="flex-1 space-y-4 animate-scroll-down py-4">
-                {col1Data.map((item, i) => (
-                  <Link key={`col1-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl group">
-                    <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
-                  </Link>
-                ))}
-              </div>
-
-              {/* Column 2: Scrolling Up */}
-              <div className="flex-1 space-y-4 animate-scroll-up py-4 mt-[-200px]">
-                {col2Data.map((item, i) => (
-                  <Link key={`col2-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl border-4 border-white group">
-                    <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                  </Link>
-                ))}
-              </div>
-
-              {/* Column 3: Scrolling Down */}
-              <div className="flex-1 space-y-4 animate-scroll-down py-4">
-                {col3Data.map((item, i) => (
-                  <Link key={`col3-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl group">
-                    <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                  </Link>
-                ))}
-              </div>
-
-              {/* Soft gradient overlay at top and bottom to fade images in/out */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#E9F1F8] via-transparent to-[#E9F1F8] pointer-events-none z-20" />
-            </div>
-
-            {/* Mobile Horizontal Carousel */}
-            <div className="lg:hidden order-1 -mx-4 overflow-x-auto no-scrollbar flex snap-x snap-mandatory gap-4 px-4 pb-12">
-              {carouselData.map((item, i) => (
-                <Link
-                  key={`mobile-carousel-${i}`}
-                  href={`/services/${item.slug}`}
-                  className="min-w-[280px] aspect-[3/4] relative overflow-hidden shadow-xl snap-center flex-shrink-0 group"
-                >
-                  <Image
-                    src={item.img}
-                    alt="Service"
-                    fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-nordic-navy/90 via-nordic-navy/20 to-transparent opacity-80" />
-                  <div className="absolute bottom-8 left-8 right-8">
-                    <div className="w-8 h-px bg-nordic-gold mb-4" />
-                    <h4 className="text-white font-playfair text-2xl capitalize leading-tight">{item.slug.replace('-', ' ')}</h4>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <ServiceMap />
-
-      {/* Footer */}
-      <footer className="bg-white text-nordic-navy py-24 px-4 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-16 mb-20">
-            <div className="col-span-2">
-              <Image
-                src="/images/Nordic Handyman Logo.png"
-                alt="Nordic Handyman"
-                width={200}
-                height={45}
-                className="mb-10"
-              />
-              <p className="text-slate-500 font-light text-lg max-w-md mb-10 leading-relaxed">
-                {t.footer.about}
-              </p>
-            </div>
-
-            <div>
-              <h4 className="font-bold text-sm uppercase tracking-widest mb-8 text-nordic-gold">Services</h4>
-              <ul className="space-y-4 text-slate-600 font-light">
-                <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.propertyCare}</Link></li>
-                <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.gardenPark}</Link></li>
-                <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.moving}</Link></li>
-                <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.diplomatic}</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-bold text-sm uppercase tracking-widest mb-8 text-nordic-gold">Information</h4>
-              <ul className="space-y-4 text-slate-600 font-light">
-                <li><Link href="/om-os" className="hover:text-nordic-navy transition-colors">{lang === 'da' ? 'Vores Vision' : 'Our Vision'}</Link></li>
-                <li><Link href="/kontakt" className="hover:text-nordic-navy transition-colors">{lang === 'da' ? 'Privatlivspolitik' : 'Privacy Policy'}</Link></li>
-                <li><Link href="/kontakt" className="hover:text-nordic-navy transition-colors">{lang === 'da' ? 'Kontakt' : 'Contact'}</Link></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="pt-12 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-400 text-xs uppercase tracking-widest">
-            <p>© 2026 Nordic Handyman. {t.footer.rights}</p>
-            <p>Hellerup • Strandvejen • Nordhavn • København</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
