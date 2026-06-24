@@ -9,6 +9,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://nordichandyman.dk'),
   title: 'Nordic Handyman - Kompromisløs ejendomsservice til Danmarks mest eksklusive adresser',
   description: 'Diskret ambassadevedligeholdelse, parkpleje og eksklusiv flytning i Hellerup og på Strandvejen.',
   icons: {
