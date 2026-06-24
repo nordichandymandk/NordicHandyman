@@ -62,11 +62,22 @@ function MarkerWithHover({ loc, badgeText }: { loc: typeof locations[0], badgeTe
       eventHandlers={eventHandlers}
     >
       <Popup className="luxury-popup" closeButton={false}>
-        <div className="flex flex-col gap-1 p-0">
-          <div className="flex flex-col items-center gap-2">
-            <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-nordic-navy/40">{loc.name}</span>
-            <div className="bg-nordic-gold px-14 py-8 shadow-lg flex items-center justify-center">
-              <span className="text-[11px] font-bold text-white uppercase tracking-[0.3em] whitespace-nowrap leading-none">{badgeText}</span>
+        <div className="relative overflow-hidden group/popup">
+          {/* Animated Gold Border Accent */}
+          <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#C5A059] to-transparent"></div>
+
+          <div className="flex flex-col items-center py-4 px-6 gap-3">
+            <div className="flex flex-col items-center">
+              <span className="text-[8px] font-black uppercase tracking-[0.4em] text-[#C5A059] mb-1">Eksklusiv Service</span>
+              <h3 className="text-white text-sm font-light tracking-[0.1em] uppercase">{loc.name}</h3>
+            </div>
+
+            <div className="h-[1px] w-8 bg-[#C5A059]/30"></div>
+
+            <div className="flex items-center gap-2 bg-[#C5A059] px-4 py-2 shadow-[0_4px_15px_rgba(197,160,89,0.2)]">
+              <span className="text-[10px] font-bold text-white uppercase tracking-[0.2em] whitespace-nowrap">
+                {badgeText}
+              </span>
             </div>
           </div>
         </div>
@@ -119,12 +130,14 @@ export default function LeafletMapInner() {
         .luxury-popup .leaflet-popup-content-wrapper {
           border-radius: 0;
           padding: 0;
-          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-          background: white;
+          box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+          background: rgba(27, 75, 130, 0.9) !important;
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(197, 160, 89, 0.3);
         }
         .luxury-popup .leaflet-popup-content {
-          margin: 12px;
-          min-width: fit-content;
+          margin: 0;
+          min-width: 180px;
         }
         .luxury-popup .leaflet-popup-tip {
           display: none;
