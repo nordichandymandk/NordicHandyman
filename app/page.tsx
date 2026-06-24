@@ -126,7 +126,7 @@ export default function Home() {
                   {t.nav.gardenPark}
                 </Link>
                 <Link href="#services" className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase">
-                  {t.nav.detailing}
+                  {t.nav.moving}
                 </Link>
                 <Link href="#services" className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase">
                   {t.nav.diplomatic}
@@ -472,7 +472,7 @@ export default function Home() {
               <ul className="space-y-4 text-slate-600 font-light">
                 <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.propertyCare}</Link></li>
                 <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.gardenPark}</Link></li>
-                <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.detailing}</Link></li>
+                <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.moving}</Link></li>
                 <li><Link href="#services" className="hover:text-nordic-navy transition-colors">{t.nav.diplomatic}</Link></li>
               </ul>
             </div>

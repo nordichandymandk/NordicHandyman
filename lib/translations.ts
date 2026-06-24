@@ -3,7 +3,7 @@ export const translations = {
     nav: {
       propertyCare: 'Ejendomspleje',
       gardenPark: 'Park & Have',
-      detailing: 'Flytning & Relocation',
+      moving: 'Flytning & Relocation',
       diplomatic: 'Diplomatiske Tjenester',
       requestConsultation: 'Anmod om Konsultation',
     },
@@ -45,10 +45,54 @@ export const translations = {
         ejendomspleje: {
           name: 'Ejendomspleje & Villa Service',
           text: 'Strukturel vedligeholdelse, high-end tømrerarbejde, præcisionsmaling og præventive eftersyn for luksusejendomme og diplomatiske boliger.',
+          subServices: [
+            {
+              title: 'Luksus Renovering',
+              description: 'Vi transformerede eksklusive boliger med fokus på historisk respekt og moderne komfort.',
+              image: 'https://images.unsplash.com/photo-1503387762-592dea58ef21?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'High-end Tømrerarbejde',
+              description: 'Specialfremstillede løsninger, fra snedkerkøkkener til unikke trædetaljer i højeste kvalitet.',
+              image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Præcisionsmaling',
+              description: 'Fejlfri finish med de bedste materialer, der sikrer et holdbart og eksklusivt udtryk.',
+              image: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Præventiv Vedligeholdelse',
+              description: 'Systematiske gennemgange af ejendommen for at sikre værdien og undgå uforudsete skader.',
+              image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80'
+            }
+          ]
         },
         havepleje: {
           name: 'Park & Havepleje',
           text: 'Omfattende pleje af godser og parker. Vi holder dine haver, indkørsler og udendørs opholdsrum i upåklagelig stand året rundt.',
+          subServices: [
+            {
+              title: 'Haveanlæg & Design',
+              description: 'Skabelse af harmoniske uderum, der komplementerer ejendommens arkitektur.',
+              image: 'https://images.unsplash.com/photo-1558904541-efa8c1965f1e?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Præcisionbeskæring',
+              description: 'Faglig korrekt beskæring af træer og buske for optimal vækst og æstetik.',
+              image: 'https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Plænepleje',
+              description: 'Vedligeholdelse af perfekte græsplæner gennem professionel gødskning og pleje.',
+              image: 'https://images.unsplash.com/photo-1533467647142-b46623d21898?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Sæsonplantning',
+              description: 'Farverige og stilfulde beplantninger, der skifter med årstidernes gang.',
+              image: 'https://images.unsplash.com/photo-1416874334776-3597996543ff?auto=format&fit=crop&q=80'
+            }
+          ]
         },
         flytning: {
           name: 'Flytning & Relocation',
@@ -57,53 +101,75 @@ export const translations = {
             {
               title: 'Pakning & Udpakning',
               description: 'Vores professionelle team håndterer alt fra nænsom indpakning af glas til komplet udpakning og organisering i dit nye hjem.',
-              image: '/images/packing-unpacking.png'
+              image: 'https://images.unsplash.com/photo-1520038410233-7141be7e6f97?auto=format&fit=crop&q=80'
             },
             {
               title: 'Eksklusiv Lageropbevaring',
               description: 'Klimakontrollerede og overvågede faciliteter til både kort- og langtidsopbevaring af dine værdigenstande.',
-              image: '/images/designer-warehousing.png'
+              image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80'
             },
             {
               title: 'Crating & Beskyttelse',
               description: 'Skræddersyede trækasser og specialemballage til skrøbelige genstande, antikke møbler og elektronik.',
-              image: '/images/crating-uncrating.png'
+              image: 'https://images.unsplash.com/photo-1622675363201-6c7833f0760a?auto=format&fit=crop&q=80'
             },
             {
               title: 'Biltransport & Opbevaring',
               description: 'Sikker transport og opbevaring af luksusbiler, klassiske køretøjer og motorcykler.',
-              image: '/images/vehicle-transport.png'
+              image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80'
             },
             {
               title: 'Kunstflytning & Reinstallation',
               description: 'Specialiseret håndtering, transport og genopsætning af værdifuld kunst, skulpturer og antikviteter.',
-              image: '/images/fine-art-moving.png'
+              image: 'https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&q=80'
             },
             {
               title: 'Pianoflytning',
               description: 'Ekspertflytning af flygler og pianoer. Vi sikrer korrekt håndtering og beskyttelse af dit instrument.',
-              image: '/images/piano-moving.png'
+              image: 'https://images.unsplash.com/photo-1520527057924-41ecd37ba0bb?auto=format&fit=crop&q=80'
             },
             {
               title: 'Professionelle Flyttematerialer',
               description: 'Vi leverer alt i førsteklasses flyttematerialer, fra forstærkede kasser til specialfolie og bobleplast.',
-              image: '/images/moving-supplies.png'
+              image: 'https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&q=80'
             },
             {
               title: 'Vinflytning (Klimakontrolleret)',
               description: 'Temperaturstyret transport af eksklusive vinsamlinger, der sikrer stabilitet under hele flytningen.',
-              image: '/images/wine-moving.png'
+              image: 'https://images.unsplash.com/photo-1510850402704-743f6a2ad676?auto=format&fit=crop&q=80'
             },
             {
               title: 'FF&E Logistik',
               description: 'Håndtering af inventar, udstyr og installationer for hoteller, ambassader og større erhvervsprojekter.',
-              image: '/images/ffe-logistics.png'
+              image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80'
             }
           ]
         },
         ambassadeservice: {
           name: 'Ambassadeservice',
           text: 'Komplette facilitetsløsninger til udenlandske missioner og førsteklasses kontorer, inklusive momsfritaget fakturering.',
+          subServices: [
+            {
+              title: 'Sikkerhedsvedligeholdelse',
+              description: 'Diskret vedligeholdelse af sikre faciliteter med fuld forståelse for diplomatiske protokoller.',
+              image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Event Logistik',
+              description: 'Professionel assistance ved officielle receptioner, events og diplomatiske sammenkomster.',
+              image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Residens Service',
+              description: 'Omfattende pleje og vedligeholdelse af officielle residenser til højeste standard.',
+              image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Kontoroptimering',
+              description: 'Skræddersyede løsninger til moderne og effektive diplomatiske arbejdsmiljøer.',
+              image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80'
+            }
+          ]
         },
       }
     },
@@ -143,6 +209,32 @@ export const translations = {
       about: 'Eksklusiv ejendomspleje og concierge-service til private hjem, ambassader og internationale organisationer i Storkøbenhavn og Nordsjælland.',
       rights: 'Alle rettigheder forbeholdes. CVR: 45009769',
     },
+    process: {
+      title: 'Vores Proces',
+      subtitle: 'White Glove Service',
+      steps: [
+        {
+          number: '01',
+          title: 'Konsultation',
+          text: 'Et personligt møde for at forstå jeres unikke behov og præferencer.'
+        },
+        {
+          number: '02',
+          title: 'Planlægning',
+          text: 'Skræddersyet logistik og tidsplan lagt med minutiøs præcision.'
+        },
+        {
+          number: '03',
+          title: 'Udførelse',
+          text: 'Vores team eksekverer med absolut diskretion og tårnhøjt fagligt niveau.'
+        },
+        {
+          number: '04',
+          title: 'Overdragelse',
+          text: 'Pletfri aflevering med fokus på hver eneste detalje og personlig opfølgning.'
+        }
+      ]
+    },
     serviceMap: {
       title: 'Vores Område',
       subtitle: 'Eksklusive Adresser Vi Varetager',
@@ -156,7 +248,7 @@ export const translations = {
     nav: {
       propertyCare: 'Property Care',
       gardenPark: 'Garden & Park',
-      detailing: 'Relocation & Moving',
+      moving: 'Relocation & Moving',
       diplomatic: 'Diplomatic Services',
       requestConsultation: 'Request Consultation',
     },
@@ -198,10 +290,54 @@ export const translations = {
         ejendomspleje: {
           name: 'Estate & Villa Care',
           text: 'Structural maintenance, high-end carpentry, precision painting, and preventative inspections for luxury properties and diplomatic residences.',
+          subServices: [
+            {
+              title: 'Luxury Renovation',
+              description: 'Transforming exclusive residences with focus on historical integrity and modern comfort.',
+              image: 'https://images.unsplash.com/photo-1503387762-592dea58ef21?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'High-end Carpentry',
+              description: 'Custom solutions from bespoke kitchens to unique wood detailing in the highest quality.',
+              image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Precision Painting',
+              description: 'Flawless finishes with premium materials ensuring a durable and exclusive aesthetic.',
+              image: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Preventative Maintenance',
+              description: 'Systematic property inspections to ensure value and avoid unforeseen damages.',
+              image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80'
+            }
+          ]
         },
         havepleje: {
           name: 'Pristine Grounds & Landscaping',
           text: 'Comprehensive estate landscaping. We keep your gardens, driveways, and outdoor living spaces in pristine condition year-round.',
+          subServices: [
+            {
+              title: 'Estate Landscaping',
+              description: 'Creating harmonious outdoor spaces that complement the property\'s architecture.',
+              image: 'https://images.unsplash.com/photo-1558904541-efa8c1965f1e?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Precision Pruning',
+              description: 'Professional pruning of trees and shrubs for optimal growth and aesthetics.',
+              image: 'https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Lawn Management',
+              description: 'Maintenance of perfect lawns through professional fertilization and care.',
+              image: 'https://images.unsplash.com/photo-1533467647142-b46623d21898?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Seasonal Planting',
+              description: 'Colorful and stylish plantings that change with the passing seasons.',
+              image: 'https://images.unsplash.com/photo-1416874334776-3597996543ff?auto=format&fit=crop&q=80'
+            }
+          ]
         },
         flytning: {
           name: 'Bespoke Relocation & Moving',
@@ -210,53 +346,75 @@ export const translations = {
             {
               title: 'Packing & Unpacking',
               description: 'Our professional team handles everything from delicate glassware packing to full unpacking and organization in your new home.',
-              image: '/images/packing-unpacking.png'
+              image: 'https://images.unsplash.com/photo-1520038410233-7141be7e6f97?auto=format&fit=crop&q=80'
             },
             {
               title: 'Designer Warehousing',
               description: 'Climate-controlled and secure facilities for both short-term and long-term storage of your valuables.',
-              image: '/images/designer-warehousing.png'
+              image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80'
             },
             {
               title: 'Crating & Uncrating',
               description: 'Custom-built wooden crates and specialized packaging for fragile items, antique furniture, and electronics.',
-              image: '/images/crating-uncrating.png'
+              image: 'https://images.unsplash.com/photo-1622675363201-6c7833f0760a?auto=format&fit=crop&q=80'
             },
             {
               title: 'Vehicle Storage & Shipping',
               description: 'Secure transportation and storage of luxury cars, classic vehicles, and motorcycles.',
-              image: '/images/vehicle-transport.png'
+              image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80'
             },
             {
               title: 'Fine Art Moving & Reinstallation',
               description: 'Specialized handling, transport, and reinstallation of high-value art, sculptures, and antiques.',
-              image: '/images/fine-art-moving.png'
+              image: 'https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&q=80'
             },
             {
               title: 'Piano Moving',
               description: 'Expert moving of grand and upright pianos. We ensure correct handling and protection of your instrument.',
-              image: '/images/piano-moving.png'
+              image: 'https://images.unsplash.com/photo-1520527057924-41ecd37ba0bb?auto=format&fit=crop&q=80'
             },
             {
               title: 'Premium Moving Supplies',
               description: 'We supply professional-grade moving materials, from reinforced boxes to specialized wraps and padding.',
-              image: '/images/moving-supplies.png'
+              image: 'https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&q=80'
             },
             {
               title: 'Wine Moving (Climate-Controlled)',
               description: 'Climate-controlled transport for wine collections, maintaining stable temperatures throughout the move.',
-              image: '/images/wine-moving.png'
+              image: 'https://images.unsplash.com/photo-1510850402704-743f6a2ad676?auto=format&fit=crop&q=80'
             },
             {
               title: 'FF&E Logistics',
               description: 'Managing furniture, fixtures, and equipment installations for hotels, embassies, and large scale projects.',
-              image: '/images/ffe-logistics.png'
+              image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80'
             }
           ]
         },
         ambassadeservice: {
           name: 'Diplomatic & Corporate Solutions',
           text: 'Complete facility solutions for foreign missions and premium offices, including VAT-exempt invoicing and compliance with secure facility protocols.',
+          subServices: [
+            {
+              title: 'Secure Facility Management',
+              description: 'Discreet maintenance of secure facilities with full understanding of diplomatic protocols.',
+              image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Event Logistics',
+              description: 'Professional assistance for official receptions, events, and diplomatic gatherings.',
+              image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Official Residence Support',
+              description: 'Comprehensive care and maintenance of official residences to the highest standard.',
+              image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80'
+            },
+            {
+              title: 'Office Optimization',
+              description: 'Bespoke solutions for modern and efficient diplomatic work environments.',
+              image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80'
+            }
+          ]
         },
       }
     },
@@ -295,6 +453,32 @@ export const translations = {
     footer: {
       about: 'Exclusive property care and concierge service for private homes, embassies, and international organizations in Greater Copenhagen and North Zealand.',
       rights: 'All rights reserved. CVR: 45009769',
+    },
+    process: {
+      title: 'Our Process',
+      subtitle: 'White Glove Service',
+      steps: [
+        {
+          number: '01',
+          title: 'Consultation',
+          text: 'A personal meeting to understand your unique needs and preferences.'
+        },
+        {
+          number: '02',
+          title: 'Planning',
+          text: 'Bespoke logistics and scheduling mapped out with meticulous precision.'
+        },
+        {
+          number: '03',
+          title: 'Execution',
+          text: 'Our team executes with absolute discretion and an exceptional level of craft.'
+        },
+        {
+          number: '04',
+          title: 'Handover',
+          text: 'Flawless completion with focus on every detail and personal follow-up.'
+        }
+      ]
     },
     serviceMap: {
       title: 'Our Territory',
