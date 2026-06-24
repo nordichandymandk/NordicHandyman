@@ -49,7 +49,7 @@ export default function Home() {
     },
     {
       slug: 'flytning',
-      image: '/images/movers.jpg',
+      image: '/images/moving.webp',
       data: t.services.items.moving
     },
     {
