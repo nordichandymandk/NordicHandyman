@@ -53,6 +53,53 @@ export const translations = {
         flytning: {
           name: 'Flytning & Relocation',
           text: 'Problemfri flytning og relocation for ambassader, erhverv og private hjem. Vi håndterer alt fra pakning til udpakning med største omhu.',
+          subServices: [
+            {
+              title: 'Pakning & Udpakning',
+              description: 'Vores professionelle team håndterer alt fra nænsom indpakning af glas til komplet udpakning og organisering i dit nye hjem.',
+              image: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Sikker Opbevaring',
+              description: 'Klimakontrollerede og overvågede faciliteter til både kort- og langtidsopbevaring af dine værdigenstande.',
+              image: 'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Crating & Beskyttelse',
+              description: 'Skræddersyede trækasser og specialemballage til skrøbelige genstande, antikke møbler og elektronik.',
+              image: 'https://images.unsplash.com/photo-1530124566582-a618bc2615ad?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Biltransport',
+              description: 'Sikker transport af luksusbiler, klassiske køretøjer og motorcykler i lukkede trailere.',
+              image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Kunstflytning',
+              description: 'Specialiseret håndtering og transport af værdifuld kunst, skulpturer og antikviteter med fuld forsikring.',
+              image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Pianoflytning',
+              description: 'Ekspertflytning af flygler og pianoer. Vi sikrer korrekt håndtering og beskyttelse af dit instrument.',
+              image: 'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Flyttematerialer',
+              description: 'Vi leverer alt i professionelle flyttematerialer, fra forstærkede kasser til specialfolie og bobleplast.',
+              image: 'https://images.unsplash.com/photo-1524140351052-19e917d5904d?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Vinflytning',
+              description: 'Klimakontrolleret transport af vinsamlinger, der sikrer stabile temperaturer under hele flytningen.',
+              image: 'https://images.unsplash.com/photo-1510850431481-7a2ba2d326a2?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'FF&E Logistik',
+              description: 'Håndtering af inventar, udstyr og installationer for hoteller, restauranter og større erhvervsprojekter.',
+              image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800'
+            }
+          ]
         },
         ambassadeservice: {
           name: 'Ambassadeservice',
@@ -159,6 +206,53 @@ export const translations = {
         flytning: {
           name: 'Bespoke Relocation & Moving',
           text: 'Seamless relocation and moving services for embassies, businesses, and private residences. We handle everything from packing to unpacking with the utmost care.',
+          subServices: [
+            {
+              title: 'Packing & Unpacking',
+              description: 'Our professional team handles everything from delicate glassware packing to full unpacking and organization in your new home.',
+              image: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Luxury Storage',
+              description: 'Climate-controlled and secure facilities for both short-term and long-term storage of your valuables.',
+              image: 'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Crating & Protection',
+              description: 'Custom-built wooden crates and specialized packaging for fragile items, antique furniture, and electronics.',
+              image: 'https://images.unsplash.com/photo-1530124566582-a618bc2615ad?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Vehicle Moving',
+              description: 'Secure transportation of luxury cars, classic vehicles, and motorcycles in enclosed trailers.',
+              image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Fine Art Moving',
+              description: 'Specialized handling and transport of high-value art, sculptures, and antiques with comprehensive insurance.',
+              image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Piano Moving',
+              description: 'Expert moving of grand and upright pianos. We ensure correct handling and protection of your instrument.',
+              image: 'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Moving Supplies',
+              description: 'We supply professional-grade moving materials, from reinforced boxes to specialized wraps and padding.',
+              image: 'https://images.unsplash.com/photo-1524140351052-19e917d5904d?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'Wine Relocation',
+              description: 'Climate-controlled transport for wine collections, maintaining stable temperatures throughout the move.',
+              image: 'https://images.unsplash.com/photo-1510850431481-7a2ba2d326a2?auto=format&fit=crop&q=80&w=800'
+            },
+            {
+              title: 'FF&E Logistics',
+              description: 'Managing furniture, fixtures, and equipment installations for hotels, restaurants, and large commercial projects.',
+              image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800'
+            }
+          ]
         },
         ambassadeservice: {
           name: 'Diplomatic & Corporate Solutions',
