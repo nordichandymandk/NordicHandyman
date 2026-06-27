@@ -156,17 +156,17 @@ export const translations = {
             {
               title: 'Eksklusiv Lageropbevaring',
               description: 'Klimakontrollerede og overvågede faciliteter til både kort- og langtidsopbevaring af dine værdigenstande.',
-              image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80'
+              image: '/images/moving-designer-warehousing.jpg'
             },
             {
               title: 'Crating & Beskyttelse',
               description: 'Skræddersyede trækasser og specialemballage til skrøbelige genstande, antikke møbler og elektronik.',
-              image: 'https://images.unsplash.com/photo-1622675363201-6c7833f0760a?auto=format&fit=crop&q=80'
+              image: '/images/moving-crating-uncrating.jpg'
             },
             {
               title: 'Biltransport & Opbevaring',
               description: 'Sikker transport og opbevaring af luksusbiler, klassiske køretøjer og motorcykler.',
-              image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80'
+              image: '/images/moving-vehicle-storage.jpg'
             },
             {
               title: 'Kunstflytning & Reinstallation',
@@ -176,12 +176,12 @@ export const translations = {
             {
               title: 'Pianoflytning',
               description: 'Ekspertflytning af flygler og pianoer. Vi sikrer korrekt håndtering og beskyttelse af dit instrument.',
-              image: 'https://images.unsplash.com/photo-1520527057924-41ecd37ba0bb?auto=format&fit=crop&q=80'
+              image: '/images/moving-piano.jpg'
             },
             {
               title: 'Professionelle Flyttematerialer',
               description: 'Vi leverer alt i førsteklasses flyttematerialer, fra forstærkede kasser til specialfolie og bobleplast.',
-              image: 'https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&q=80'
+              image: '/images/moving-supplies-premium.jpg'
             },
             {
               title: 'Vinflytning (Klimakontrolleret)',
@@ -471,17 +471,17 @@ export const translations = {
             {
               title: 'Designer Warehousing',
               description: 'Climate-controlled and secure facilities for both short-term and long-term storage of your valuables.',
-              image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80'
+              image: '/images/moving-designer-warehousing.jpg'
             },
             {
               title: 'Crating & Uncrating',
               description: 'Custom-built wooden crates and specialized packaging for fragile items, antique furniture, and electronics.',
-              image: 'https://images.unsplash.com/photo-1622675363201-6c7833f0760a?auto=format&fit=crop&q=80'
+              image: '/images/moving-crating-uncrating.jpg'
             },
             {
               title: 'Vehicle Storage & Shipping',
               description: 'Secure transportation and storage of luxury cars, classic vehicles, and motorcycles.',
-              image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80'
+              image: '/images/moving-vehicle-storage.jpg'
             },
             {
               title: 'Fine Art Moving & Reinstallation',
@@ -491,12 +491,12 @@ export const translations = {
             {
               title: 'Piano Moving',
               description: 'Expert moving of grand and upright pianos. We ensure correct handling and protection of your instrument.',
-              image: 'https://images.unsplash.com/photo-1520527057924-41ecd37ba0bb?auto=format&fit=crop&q=80'
+              image: '/images/moving-piano.jpg'
             },
             {
               title: 'Premium Moving Supplies',
               description: 'We supply professional-grade moving materials, from reinforced boxes to specialized wraps and padding.',
-              image: 'https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&q=80'
+              image: '/images/moving-supplies-premium.jpg'
             },
             {
               title: 'Wine Moving (Climate-Controlled)',

@@ -44,7 +44,7 @@ export default function Home() {
     },
     {
       slug: 'havepleje',
-      image: '/images/havepleje-new.jpg',
+      image: '/images/park-havepleje-park.jpg',
       data: t.services.items.gardenPark
     },
     {
