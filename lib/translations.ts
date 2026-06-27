@@ -49,12 +49,12 @@ export const translations = {
             {
               title: 'Luksus Renovering',
               description: 'Vi transformerede eksklusive boliger med fokus på historisk respekt og moderne komfort.',
-              image: 'https://images.unsplash.com/photo-1503387762-592dea58ef21?auto=format&fit=crop&q=80'
+              image: '/images/property-care-renovation.jpg'
             },
             {
               title: 'High-end Tømrerarbejde',
               description: 'Specialfremstillede løsninger, fra snedkerkøkkener til unikke trædetaljer i højeste kvalitet.',
-              image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80'
+              image: '/images/property-care-carpentry.jpg'
             },
             {
               title: 'Præcisionsmaling',
@@ -64,7 +64,7 @@ export const translations = {
             {
               title: 'Præventiv Vedligeholdelse',
               description: 'Systematiske gennemgange af ejendommen for at sikre værdien og undgå uforudsete skader.',
-              image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80'
+              image: '/images/property-care-preventative.jpg'
             },
             {
               title: 'Smart Home & AV Installation',
@@ -74,22 +74,22 @@ export const translations = {
             {
               title: 'Pool & Spa Service',
               description: 'Komplet vedligeholdelse af wellness-faciliteter, der sikrer krystalklart vand og teknisk drift.',
-              image: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&q=80'
+              image: '/images/property-care-pool-spa.jpg'
             },
             {
               title: 'Murerarbejde & Naturstenspleje',
               description: 'Specialiseret pleje af marmor, granit og historisk murværk for at bevare ejendommens sjæl.',
-              image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&q=80'
+              image: '/images/property-care-masonry.jpg'
             },
             {
               title: 'Sikring & Adgangskontrol',
               description: 'Installation og vedligeholdelse af de mest avancerede sikkerhedssystemer med fuld diskretion.',
-              image: 'https://images.unsplash.com/photo-1521110604736-7443bded92c4?auto=format&fit=crop&q=80'
+              image: '/images/property-care-security.jpg'
             },
             {
               title: 'Akut Ejendomsservice',
               description: 'Døgnåben hotline for kontraktklienter til håndtering af uforudsete tekniske udfordringer.',
-              image: 'https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&q=80'
+              image: '/images/property-care-emergency.jpg'
             }
           ]
         },
@@ -364,12 +364,12 @@ export const translations = {
             {
               title: 'Luxury Renovation',
               description: 'Transforming exclusive residences with focus on historical integrity and modern comfort.',
-              image: 'https://images.unsplash.com/photo-1503387762-592dea58ef22?auto=format&fit=crop&q=80'
+              image: '/images/property-care-renovation.jpg'
             },
             {
               title: 'High-end Carpentry',
               description: 'Custom solutions from bespoke kitchens to unique wood detailing in the highest quality.',
-              image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80'
+              image: '/images/property-care-carpentry.jpg'
             },
             {
               title: 'Precision Painting',
@@ -379,7 +379,7 @@ export const translations = {
             {
               title: 'Preventative Maintenance',
               description: 'Systematic property inspections to ensure value and avoid unforeseen damages.',
-              image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80'
+              image: '/images/property-care-preventative.jpg'
             },
             {
               title: 'Smart Home & AV Integration',
@@ -389,22 +389,22 @@ export const translations = {
             {
               title: 'Pool & Spa Service',
               description: 'Complete maintenance of wellness facilities, ensuring crystal clear water and technical operation.',
-              image: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&q=80'
+              image: '/images/property-care-pool-spa.jpg'
             },
             {
               title: 'Masonry & Stone Care',
               description: 'Specialized care of marble, granite, and historical masonry to preserve the estate\'s soul.',
-              image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&q=80'
+              image: '/images/property-care-masonry.jpg'
             },
             {
               title: 'Security & Access Control',
               description: 'Installation and maintenance of the most advanced security systems with full discretion.',
-              image: 'https://images.unsplash.com/photo-1521110604736-7443bded92c4?auto=format&fit=crop&q=80'
+              image: '/images/property-care-security.jpg'
             },
             {
               title: 'Exclusive Emergency Service',
               description: '24/7 hotline for contract clients to handle unforeseen technical challenges.',
-              image: 'https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&q=80'
+              image: '/images/property-care-emergency.jpg'
             }
           ]
         },
