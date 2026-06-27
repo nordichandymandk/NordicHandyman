@@ -34,7 +34,7 @@ export default function ServiceClient({ slug }: { slug: string }) {
 
   const images: Record<string, string> = {
     'ejendomspleje': 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80',
-    'havepleje': 'https://images.unsplash.com/photo-1558904541-efa8c1965f1e?auto=format&fit=crop&q=80',
+    'havepleje': '/images/park-havepleje-park.jpg',
     'flytning': 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&q=80',
     'ambassadeservice': 'https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&q=80'
   };
