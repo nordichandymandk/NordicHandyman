@@ -49,12 +49,12 @@ export const translations = {
             {
               title: 'Luksus Renovering',
               description: 'Vi transformerede eksklusive boliger med fokus på historisk respekt og moderne komfort.',
-              image: 'https://images.unsplash.com/photo-1503387762-592dea58ef21?auto=format&fit=crop&q=80'
+              image: '/images/property-care-renovation.jpg'
             },
             {
               title: 'High-end Tømrerarbejde',
               description: 'Specialfremstillede løsninger, fra snedkerkøkkener til unikke trædetaljer i højeste kvalitet.',
-              image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80'
+              image: '/images/property-care-carpentry.jpg'
             },
             {
               title: 'Præcisionsmaling',
@@ -64,7 +64,7 @@ export const translations = {
             {
               title: 'Præventiv Vedligeholdelse',
               description: 'Systematiske gennemgange af ejendommen for at sikre værdien og undgå uforudsete skader.',
-              image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80'
+              image: '/images/property-care-preventative.jpg'
             },
             {
               title: 'Smart Home & AV Installation',
@@ -74,22 +74,22 @@ export const translations = {
             {
               title: 'Pool & Spa Service',
               description: 'Komplet vedligeholdelse af wellness-faciliteter, der sikrer krystalklart vand og teknisk drift.',
-              image: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&q=80'
+              image: '/images/property-care-pool-spa.jpg'
             },
             {
               title: 'Murerarbejde & Naturstenspleje',
               description: 'Specialiseret pleje af marmor, granit og historisk murværk for at bevare ejendommens sjæl.',
-              image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&q=80'
+              image: '/images/property-care-masonry.jpg'
             },
             {
               title: 'Sikring & Adgangskontrol',
               description: 'Installation og vedligeholdelse af de mest avancerede sikkerhedssystemer med fuld diskretion.',
-              image: 'https://images.unsplash.com/photo-1521110604736-7443bded92c4?auto=format&fit=crop&q=80'
+              image: '/images/property-care-security.jpg'
             },
             {
               title: 'Akut Ejendomsservice',
               description: 'Døgnåben hotline for kontraktklienter til håndtering af uforudsete tekniske udfordringer.',
-              image: 'https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&q=80'
+              image: '/images/property-care-emergency.jpg'
             }
           ]
         },
@@ -100,47 +100,47 @@ export const translations = {
             {
               title: 'Haveanlæg & Design',
               description: 'Skabelse af harmoniske uderum, der komplementerer ejendommens arkitektur.',
-              image: 'https://images.unsplash.com/photo-1558904541-efa8c1965f1e?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-estate-landscaping.jpg'
             },
             {
               title: 'Præcisionbeskæring',
               description: 'Faglig korrekt beskæring af træer og buske for optimal vækst og æstetik.',
-              image: 'https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-pruning.jpg'
             },
             {
               title: 'Plænepleje',
               description: 'Vedligeholdelse af perfekte græsplæner gennem professionel gødskning og pleje.',
-              image: 'https://images.unsplash.com/photo-1533467647142-b46623d21898?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-lawn-management.jpg'
             },
             {
               title: 'Sæsonplantning',
               description: 'Farverige og stilfulde beplantninger, der skifter med årstidernes gang.',
-              image: 'https://images.unsplash.com/photo-1416874334776-3597996543ff?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-seasonal-planting.jpg'
             },
             {
               title: 'Automatisk Vandingsservice',
               description: 'Installation og optimering af intelligente vandingssystemer for en frodig have.',
-              image: 'https://images.unsplash.com/photo-1584473457406-623028edf597?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-irrigation.jpg'
             },
             {
               title: 'Eksklusiv Havebelysning',
               description: 'Design af stemningsfuld belysning, der fremhæver havens smukkeste elementer efter mørkets frembrud.',
-              image: 'https://images.unsplash.com/photo-1563298723-dcfebaa392e3?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-lighting.jpg'
             },
             {
               title: 'Belægning & Terrasser',
               description: 'Præcis lægning af natursten og træterrasser, der udvider boligens leverum.',
-              image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-patios.jpg'
             },
             {
               title: 'Træpleje & Beskæring',
               description: 'Specialiseret pleje af gamle træer og sikring af deres sundhed og form.',
-              image: 'https://images.unsplash.com/photo-1598901861713-54ad16a7e70e?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-arboriculture.jpg'
             },
             {
               title: 'Vinterservice & Snerydning',
               description: 'Sikker adgang til ejendommen hele vinteren med diskret og effektiv snerydning.',
-              image: 'https://images.unsplash.com/photo-1483344331441-267929870711?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-winter-service.jpg'
             }
           ]
         },
@@ -364,12 +364,12 @@ export const translations = {
             {
               title: 'Luxury Renovation',
               description: 'Transforming exclusive residences with focus on historical integrity and modern comfort.',
-              image: 'https://images.unsplash.com/photo-1503387762-592dea58ef22?auto=format&fit=crop&q=80'
+              image: '/images/property-care-renovation.jpg'
             },
             {
               title: 'High-end Carpentry',
               description: 'Custom solutions from bespoke kitchens to unique wood detailing in the highest quality.',
-              image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80'
+              image: '/images/property-care-carpentry.jpg'
             },
             {
               title: 'Precision Painting',
@@ -379,7 +379,7 @@ export const translations = {
             {
               title: 'Preventative Maintenance',
               description: 'Systematic property inspections to ensure value and avoid unforeseen damages.',
-              image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80'
+              image: '/images/property-care-preventative.jpg'
             },
             {
               title: 'Smart Home & AV Integration',
@@ -389,22 +389,22 @@ export const translations = {
             {
               title: 'Pool & Spa Service',
               description: 'Complete maintenance of wellness facilities, ensuring crystal clear water and technical operation.',
-              image: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&q=80'
+              image: '/images/property-care-pool-spa.jpg'
             },
             {
               title: 'Masonry & Stone Care',
               description: 'Specialized care of marble, granite, and historical masonry to preserve the estate\'s soul.',
-              image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&q=80'
+              image: '/images/property-care-masonry.jpg'
             },
             {
               title: 'Security & Access Control',
               description: 'Installation and maintenance of the most advanced security systems with full discretion.',
-              image: 'https://images.unsplash.com/photo-1521110604736-7443bded92c4?auto=format&fit=crop&q=80'
+              image: '/images/property-care-security.jpg'
             },
             {
               title: 'Exclusive Emergency Service',
               description: '24/7 hotline for contract clients to handle unforeseen technical challenges.',
-              image: 'https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&q=80'
+              image: '/images/property-care-emergency.jpg'
             }
           ]
         },
@@ -415,47 +415,47 @@ export const translations = {
             {
               title: 'Estate Landscaping',
               description: 'Creating harmonious outdoor spaces that complement the property\'s architecture.',
-              image: 'https://images.unsplash.com/photo-1558904541-efa8c1965f1e?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-estate-landscaping.jpg'
             },
             {
               title: 'Precision Pruning',
               description: 'Professional pruning of trees and shrubs for optimal growth and aesthetics.',
-              image: 'https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-pruning.jpg'
             },
             {
               title: 'Lawn Management',
               description: 'Maintenance of perfect lawns through professional fertilization and care.',
-              image: 'https://images.unsplash.com/photo-1533467647142-b46623d21898?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-lawn-management.jpg'
             },
             {
               title: 'Seasonal Planting',
               description: 'Colorful and stylish plantings that change with the passing seasons.',
-              image: 'https://images.unsplash.com/photo-1416874334776-3597996543ff?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-seasonal-planting.jpg'
             },
             {
               title: 'Automatic Irrigation Service',
               description: 'Installation and optimization of intelligent irrigation systems for a lush garden.',
-              image: 'https://images.unsplash.com/photo-1584473457406-623028edf597?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-irrigation.jpg'
             },
             {
               title: 'Exclusive Garden Lighting',
               description: 'Design of atmospheric lighting that highlights the garden\'s most beautiful elements after dark.',
-              image: 'https://images.unsplash.com/photo-1563298723-dcfebaa392e3?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-lighting.jpg'
             },
             {
               title: 'Patios & Hardscaping',
               description: 'Precise laying of natural stone and wooden decks that expand the home\'s living space.',
-              image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-patios.jpg'
             },
             {
               title: 'Arboriculture & Tree Care',
               description: 'Specialized care of mature trees, ensuring their health and form.',
-              image: 'https://images.unsplash.com/photo-1598901861713-54ad16a7e70e?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-arboriculture.jpg'
             },
             {
               title: 'Winter Service & Snow Removal',
               description: 'Safe access to the property throughout winter with discreet and efficient snow removal.',
-              image: 'https://images.unsplash.com/photo-1483344331441-267929870711?auto=format&fit=crop&q=80'
+              image: '/images/garden-park-winter-service.jpg'
             }
           ]
         },
