@@ -7,6 +7,7 @@ import { SafeClerkProvider } from '@/components/safe-clerk-provider';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { LayoutWrapper } from '@/components/layout-wrapper';
+import { Analytics } from '@vercel/analytics/next';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
@@ -43,6 +44,7 @@ export default function RootLayout({
             <Toaster position="top-right" />
           </LanguageProvider>
         </SafeClerkProvider>
+        <Analytics />
       </body>
     </html>
   );
