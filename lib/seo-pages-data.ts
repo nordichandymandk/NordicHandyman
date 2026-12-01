@@ -396,6 +396,39 @@ export const INTENT_PAGES: Record<string, SeoIntentPageSpec> = {
       { href: '/guides/concrete-walls-ceiling-lamps-copenhagen', label: 'Guide: Concrete Walls & Ceiling Lamps' },
       { href: '/areas/frederiksberg-indre-by', label: 'Area: Frederiksberg & Indre By' },
     ],
+    daVariant: {
+      eyebrow: 'Lokalguide · 2150 Nordhavn & 2100 Østerbro',
+      h1: 'Handyman & Flyttesyn i Nordhavn (2150) & Østerbro (2100).',
+      subcopy:
+        'Hurtig tosproget montering, indflytning og istandsættelse før flyttesyn — tilpasset Nordhavns hårde betonvægge ved UN City & Århusgadekvarteret samt klassiske Østerbro-lejligheder.',
+      sections: [
+        {
+          heading: 'Bygget til boliger i 2150 Nordhavn & 2100 Østerbro',
+          body: [
+            'Nybyggeri i Nordhavn (Århusgadekvarteret, Sundkaj, Kronløbsøen) har armerede betonvægge og betonlofter, som kræver professionel SDS-borehammer og kraftige rawlplugs til TV-beslag, PAX-sikring og lamper.',
+            'I 2100 Østerbro finder man klassiske murstensejendomme med høje lofter og pudsede skillevægge med strenge krav til fraflytning. Vi medbringer de rigtige beslag til begge bygningstyper i bilen.',
+          ],
+          bullets: [
+            'SDS-slagboring i betonlofter & vægge i 2150 Nordhavn',
+            'Skånsom fastgørelse i mursten & puds i klassiske Østerbro-lejligheder',
+            '48–72 timers planlægning tilpasset relocation & UN City-tilflytninger',
+            'Indflytningsklar fra 3.900 DKK inkl. moms · Flyttesyn fra 6.500 DKK inkl. moms',
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: 'Dækker I lejligheder omkring Marmorvej / UN City og CIS i Nordhavn?',
+          answer:
+            'Ja — 2150 Nordhavn og 2100 Østerbro er vores hyppigste serviceområde med 48–72 timers ekspedition på både indflytning og flyttesyn.',
+        },
+      ],
+      relatedLinks: [
+        { href: '/da/handyman-koebenhavn', label: 'Handyman København (Indflytning)' },
+        { href: '/guides/concrete-walls-ceiling-lamps-copenhagen', label: 'Guide: Betonvægge & Lampeudtag' },
+        { href: '/areas/frederiksberg-indre-by', label: 'Bydel: Frederiksberg & Indre By' },
+      ],
+    },
   },
 
   areaFrederiksberg: {
@@ -443,6 +476,39 @@ export const INTENT_PAGES: Record<string, SeoIntentPageSpec> = {
       { href: '/guides/copenhagen-rental-deposit-flyttesyn-checklist', label: 'Guide: Flyttesyn Deposit Checklist' },
       { href: '/areas/nordhavn-osterbro', label: 'Area: Nordhavn & Østerbro' },
     ],
+    daVariant: {
+      eyebrow: 'Lokalguide · 2000 Frederiksberg & 1000 Indre By',
+      h1: 'Handyman & Flyttesyn på Frederiksberg (2000) & Indre By (1000).',
+      subcopy:
+        'Skånsom montering og istandsættelse i ældre herskabslejligheder med pudsvægge, højt til loftet, trækarme og grundige fraflytningssyn.',
+      sections: [
+        {
+          heading: 'Pudsvægge, høje lofter og klassisk snedkeri',
+          body: [
+            'I modsætning til betonbyggeri har ældre lejligheder på Frederiksberg (2000) og i Indre By (1000–1499) ofte 3,2m+ loftshøjde, kalkpuds på rørvæv (pudsvægge) og massive fyldningsdøre.',
+            'Forkerte rawlplugs får pudsen til at smuldre — vi benytter hulrums- og specialankre, høje stiger til lampeudtag og pæn spartling + pletmaling før flyttesyn.',
+          ],
+          bullets: [
+            'Sikker ophængning på puds- og murstensvægge på Frederiksberg & i Indre By',
+            'Stigearbejde til høje lofter, stuk-skånsomme gardinskinner & pendler',
+            'Pæn udbedring af huller og malerpletter til godkendt flyttesyn',
+            'Serviceaftaler til kontorer & klinikker omkring Strøget & Frederiksberg Allé',
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: 'Medbringer I høje stiger til 3,5m+ lofter i Indre By & Frederiksberg?',
+          answer:
+            'Ja. Nævn blot loftshøjden eller vedhæft et foto i Photo-to-Quote, så medbringer holdet den rette stige ved første besøg.',
+        },
+      ],
+      relatedLinks: [
+        { href: '/da/istandsaettelse-flyttesyn-koebenhavn', label: 'Istandsættelse & Flyttesyn Pakke' },
+        { href: '/guides/copenhagen-rental-deposit-flyttesyn-checklist', label: 'Guide: Flyttesyn & Depositum' },
+        { href: '/areas/nordhavn-osterbro', label: 'Bydel: Nordhavn & Østerbro' },
+      ],
+    },
   },
 
   areaHellerup: {
@@ -490,6 +556,39 @@ export const INTENT_PAGES: Record<string, SeoIntentPageSpec> = {
       { href: '/en/relocation-partners', label: 'Relocation Partner Program' },
       { href: '/areas/valby-carlsberg-byen-vesterbro', label: 'Area: Carlsberg Byen, Vesterbro & Valby' },
     ],
+    daVariant: {
+      eyebrow: 'Lokalguide · 2900 Hellerup, 2820 Gentofte & 2800 Lyngby',
+      h1: 'Handyman & Ejendomsservice i Hellerup, Gentofte & Lyngby.',
+      subcopy:
+        'Fast støtte til villafamilier, private udlejere og virksomheder i biotech/life-science korridoren i 2900 Hellerup, 2820 Gentofte og 2800 Kgs. Lyngby.',
+      sections: [
+        {
+          heading: 'Fra expat-villaer i Hellerup til kontorer omkring Lyngby',
+          body: [
+            'Familier i rækkehuse og villaer i Hellerup, Charlottenlund og Gentofte har typisk brug for komplet ophængning, samling af flere garderobeskabe samt udendørs træ- og havevedligehold (berettiget til Servicefradrag).',
+            'Samtidig benytter mindre kontorer og klinikker langs Strandvejen og Lyngby-korridoren vores faste serviceaftaler (fra 2.900 DKK/md. ekskl. moms) med 48 timers SLA.',
+          ],
+          bullets: [
+            'Samlede indflytningspakker til villaer (skræddersyet fast pris op til 7.500 DKK+ inkl. moms)',
+            'Udendørs træpleje, tagrender & terrassevedligeholdelse',
+            'Månedlige B2B kontor- og udlejeraftaler (2.900–6.900 DKK/md. ekskl. moms)',
+            'Smidig koordinering med autoriseret el- og VVS-partner',
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: 'Hvordan prissætter I større villaer med mange rum og garderobeskabe?',
+          answer:
+            'Upload 1–4 fotos og oplys ca. antal rum/skabe. Vi holder startpakkens 3.900 DKK-grænse gennemsigtig og sender en eksakt samlet fastpris inden for 15 minutter.',
+        },
+      ],
+      relatedLinks: [
+        { href: '/da/ejendomsservice-erhverv-koebenhavn', label: 'Månedlig Kontor- & Udlejeraftale' },
+        { href: '/da/relocation-partnere', label: 'Relocation Partnerprogram' },
+        { href: '/areas/valby-carlsberg-byen-vesterbro', label: 'Bydel: Carlsberg Byen, Vesterbro & Valby' },
+      ],
+    },
   },
 
   areaCarlsberg: {
@@ -536,5 +635,37 @@ export const INTENT_PAGES: Record<string, SeoIntentPageSpec> = {
       { href: '/en/move-out-deposit-copenhagen', label: 'Move-Out Deposit Refresh' },
       { href: '/areas/nordhavn-osterbro', label: 'Area: Nordhavn & Østerbro' },
     ],
+    daVariant: {
+      eyebrow: 'Lokalguide · 1799 Carlsberg Byen, Vesterbro & 2500 Valby',
+      h1: 'Handyman & Flyttesyn i Carlsberg Byen, Vesterbro & Valby.',
+      subcopy:
+        'Hurtig tosproget indflytning og flyttesynsklargøring til højhuse i Carlsberg Byen, klassiske Vesterbro-lejligheder og familieboliger i Valby.',
+      sections: [
+        {
+          heading: 'Højhusbeton i Carlsberg Byen & klassiske lejligheder på Vesterbro',
+          body: [
+            'Tårnene i Carlsberg Byen har de samme hårde betondæk og nøgne lampeudtag som Nordhavn — mens Vesterbro og Valby rummer ældre trægulve, radiatorskjulere og strenge andels-/udlejersyn.',
+            'Vores hold løser begge dele til fast aftalt pris inden for 48–72 timer — på både dansk og engelsk.',
+          ],
+          bullets: [
+            'Betonboring & sikker opsætning af TV og gardiner i Carlsberg Byen',
+            'Spartling af plugs, pletmaling & vådrumssilikone til Vesterbro-flyttesyn',
+            'Indflytningsklar fra 3.900 DKK inkl. moms · Flyttesyn fra 6.500 DKK inkl. moms',
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: 'Indgår parkering og trappeopgang i fastprisen på Vesterbro & i Carlsberg Byen?',
+          answer:
+            'Ja. Kørsel i Storkøbenhavn er indregnet i den faste pris — ingen uventede p- eller etagetillæg bagefter.',
+        },
+      ],
+      relatedLinks: [
+        { href: '/da/handyman-koebenhavn', label: 'Indflytningsklar Pakke' },
+        { href: '/da/istandsaettelse-flyttesyn-koebenhavn', label: 'Flyttesyn & Istandsættelse' },
+        { href: '/areas/nordhavn-osterbro', label: 'Bydel: Nordhavn & Østerbro' },
+      ],
+    },
   },
 };

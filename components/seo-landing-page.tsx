@@ -1,8 +1,11 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, CheckCircle2, MapPin, ShieldCheck } from 'lucide-react';
 import { PhotoQuoteWidget } from '@/components/photo-quote-widget';
 import { JsonLd } from '@/components/json-ld';
+import { useLanguage } from '@/components/language-provider';
 import {
   buildFaqSchema,
   buildServiceOfferSchema,
@@ -10,22 +13,10 @@ import {
 } from '@/lib/seo-schema';
 import { OFFER_CATALOG, type Language, type OfferType } from '@/lib/offers';
 
-export interface SeoIntentPageSpec {
-  lang: Language;
-  canonicalPath: string;
-  alternateDaPath: string;
-  alternateEnPath: string;
-  metaTitle: string;
-  metaDescription: string;
+export interface SeoIntentLocalizedContent {
   eyebrow: string;
   h1: string;
   subcopy: string;
-  heroImage: string;
-  initialOffer: OfferType;
-  initialPostalCode?: string;
-  priceDkkForSchema: string;
-  vatIncludedForSchema: boolean;
-  areaServed?: string[];
   sections: Array<{
     heading: string;
     body: string[];
@@ -35,9 +26,31 @@ export interface SeoIntentPageSpec {
   relatedLinks: Array<{ href: string; label: string }>;
 }
 
+export interface SeoIntentPageSpec extends SeoIntentLocalizedContent {
+  lang: Language;
+  canonicalPath: string;
+  alternateDaPath: string;
+  alternateEnPath: string;
+  metaTitle: string;
+  metaDescription: string;
+  heroImage: string;
+  initialOffer: OfferType;
+  initialPostalCode?: string;
+  priceDkkForSchema: string;
+  vatIncludedForSchema: boolean;
+  areaServed?: string[];
+  daVariant?: SeoIntentLocalizedContent;
+}
+
 export function SeoLandingPage({ spec }: { spec: SeoIntentPageSpec }) {
+  const { lang: contextLang } = useLanguage();
+  const activeLang: Language = spec.daVariant ? contextLang : spec.lang;
+  const content: SeoIntentLocalizedContent =
+    activeLang === 'da' && spec.daVariant ? spec.daVariant : spec;
+
   const offer = OFFER_CATALOG[spec.initialOffer];
-  const offerCopy = offer[spec.lang];
+  const offerCopy = offer[activeLang];
+  const hasSeparateAlternateRoute = spec.alternateDaPath !== spec.alternateEnPath;
 
   const serviceSchema = buildServiceOfferSchema({
     name: spec.h1,
@@ -47,18 +60,18 @@ export function SeoLandingPage({ spec }: { spec: SeoIntentPageSpec }) {
     vatIncluded: spec.vatIncludedForSchema,
     areaServed: spec.areaServed,
   });
-  const faqSchema = buildFaqSchema(spec.faqs);
+  const faqSchema = buildFaqSchema(content.faqs);
 
   return (
     <div className="min-h-screen bg-white">
       <JsonLd data={[serviceSchema, faqSchema]} />
 
-      {/* Server-Rendered Hero with Leaf Interactive Intake */}
+      {/* Hero with Leaf Interactive Intake */}
       <section className="relative pt-28 pb-16 bg-nordic-navy text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src={spec.heroImage}
-            alt={spec.h1}
+            alt={content.h1}
             fill
             priority
             className="object-cover opacity-30"
@@ -69,22 +82,26 @@ export function SeoLandingPage({ spec }: { spec: SeoIntentPageSpec }) {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
             <div className="flex flex-wrap items-center gap-3 text-[10px] font-bold uppercase tracking-[0.28em] text-nordic-gold">
-              <span>{spec.eyebrow}</span>
-              <span className="text-white/30">·</span>
-              <Link
-                href={spec.lang === 'da' ? spec.alternateEnPath : spec.alternateDaPath}
-                className="underline text-white/80 hover:text-nordic-gold"
-              >
-                {spec.lang === 'da' ? 'English version' : 'Dansk version'}
-              </Link>
+              <span>{content.eyebrow}</span>
+              {hasSeparateAlternateRoute && (
+                <>
+                  <span className="text-white/30">·</span>
+                  <Link
+                    href={spec.lang === 'da' ? spec.alternateEnPath : spec.alternateDaPath}
+                    className="underline text-white/80 hover:text-nordic-gold"
+                  >
+                    {spec.lang === 'da' ? 'English version' : 'Dansk version'}
+                  </Link>
+                </>
+              )}
             </div>
 
             <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight">
-              {spec.h1}
+              {content.h1}
             </h1>
 
             <p className="text-base sm:text-lg text-white/85 font-light leading-relaxed">
-              {spec.subcopy}
+              {content.subcopy}
             </p>
 
             <div className="bg-white/10 border border-white/15 p-5 space-y-2 text-xs">
@@ -100,11 +117,11 @@ export function SeoLandingPage({ spec }: { spec: SeoIntentPageSpec }) {
             <div className="flex flex-wrap gap-5 pt-2 text-xs text-white/80">
               <span className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-nordic-gold" />
-                CVR: 45009769 · {spec.lang === 'da' ? 'Erhvervsansvarsforsikring' : 'Liability Insured'}
+                CVR: 45009769 · {activeLang === 'da' ? 'Erhvervsansvarsforsikring' : 'Liability Insured'}
               </span>
               <span className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-nordic-gold" />
-                {spec.lang === 'da'
+                {activeLang === 'da'
                   ? 'København · Nordhavn · Frederiksberg · Hellerup · Lyngby'
                   : 'Copenhagen · Nordhavn · Frederiksberg · Hellerup · Lyngby'}
               </span>
@@ -115,16 +132,16 @@ export function SeoLandingPage({ spec }: { spec: SeoIntentPageSpec }) {
             <PhotoQuoteWidget
               initialOffer={spec.initialOffer}
               initialPostalCode={spec.initialPostalCode}
-              forcedLang={spec.lang}
+              forcedLang={activeLang}
             />
           </div>
         </div>
       </section>
 
-      {/* Server-Rendered Technical & Local Content */}
+      {/* Technical & Local Content */}
       <section className="py-20 px-4 bg-white">
         <div className="max-w-5xl mx-auto space-y-14">
-          {spec.sections.map((section) => (
+          {content.sections.map((section) => (
             <article key={section.heading} className="space-y-4">
               <h2 className="font-serif text-3xl text-nordic-navy">{section.heading}</h2>
               {section.body.map((paragraph, i) => (
@@ -150,14 +167,14 @@ export function SeoLandingPage({ spec }: { spec: SeoIntentPageSpec }) {
         </div>
       </section>
 
-      {/* Server-Rendered FAQ Section */}
+      {/* FAQ Section */}
       <section className="py-16 px-4 bg-[#f8fafc] border-y border-slate-100">
         <div className="max-w-5xl mx-auto">
           <h2 className="font-serif text-3xl text-nordic-navy mb-8">
-            {spec.lang === 'da' ? 'Ofte stillede spørgsmål' : 'Frequently Asked Questions'}
+            {activeLang === 'da' ? 'Ofte stillede spørgsmål' : 'Frequently Asked Questions'}
           </h2>
           <div className="space-y-4">
-            {spec.faqs.map((faq) => (
+            {content.faqs.map((faq) => (
               <div key={faq.question} className="bg-white border border-slate-200 p-6">
                 <h3 className="font-serif text-xl text-nordic-navy mb-2">{faq.question}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
@@ -171,12 +188,12 @@ export function SeoLandingPage({ spec }: { spec: SeoIntentPageSpec }) {
       <section className="py-16 px-4 bg-white">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-[11px] uppercase tracking-[0.35em] font-bold text-nordic-gold mb-6">
-            {spec.lang === 'da'
+            {activeLang === 'da'
               ? 'Relevante sider & lokalguides'
               : 'Related Copenhagen Guides & Local Pages'}
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {spec.relatedLinks.map((link) => (
+            {content.relatedLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

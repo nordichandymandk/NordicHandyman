@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function PartnersPage() {
-  return <PartnersView lang="en" />;
+  return <PartnersView />;
 }

@@ -1,12 +1,17 @@
+'use client';
+
 import Link from 'next/link';
 import { Building2, Camera, Clock, FileCheck2, Globe, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PartnerOnboardingForm } from '@/components/partner-onboarding-form';
 import { JsonLd } from '@/components/json-ld';
+import { useLanguage } from '@/components/language-provider';
 import { buildServiceOfferSchema } from '@/lib/seo-schema';
 import type { Language } from '@/lib/offers';
 
-export function PartnersView({ lang = 'en' }: { lang?: Language }) {
+export function PartnersView({ forcedLang }: { forcedLang?: Language }) {
+  const { lang: contextLang } = useLanguage();
+  const lang = forcedLang ?? contextLang;
   const canonicalPath =
     lang === 'da' ? '/da/relocation-partnere' : '/en/relocation-partners';
   const alternatePath =

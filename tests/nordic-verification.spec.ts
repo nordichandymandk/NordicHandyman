@@ -23,6 +23,8 @@ test('homepage displays search-aligned copy, distinct coverage zones, VAT labels
 
   await page.locator('nav').getByRole('button', { name: 'EN' }).click();
   await expect(page.locator('h1')).toContainText('English & Danish Handyman');
+  await expect(page.getByText('From Photos to Fixed-Price Quote in 15 Minutes')).toBeVisible();
+  await expect(page.getByText('Need Help Today?')).toBeVisible();
   await expect(page.getByText(/Outside these postcodes/i)).toBeVisible();
   await expect(widget.getByText('Move-In Ready')).toBeVisible();
 

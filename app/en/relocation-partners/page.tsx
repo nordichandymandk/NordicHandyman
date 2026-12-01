@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function EnglishRelocationPartnersPage() {
-  return <PartnersView lang="en" />;
+  return <PartnersView forcedLang="en" />;
 }

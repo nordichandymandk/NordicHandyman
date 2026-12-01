@@ -1,11 +1,8 @@
 import type { Metadata } from 'next';
 import type { FaqEntry } from '@/lib/seo-schema';
 
-export interface ExpatGuideSpec {
-  slug: string;
+export interface LocalizedGuideBody {
   title: string;
-  metaTitle: string;
-  metaDescription: string;
   eyebrow: string;
   readingTime: string;
   summary: string;
@@ -17,6 +14,13 @@ export interface ExpatGuideSpec {
   faqs: FaqEntry[];
   ctaHref: string;
   ctaLabel: string;
+}
+
+export interface ExpatGuideSpec extends LocalizedGuideBody {
+  slug: string;
+  metaTitle: string;
+  metaDescription: string;
+  da?: LocalizedGuideBody;
 }
 
 export function buildGuideMetadata(guide: ExpatGuideSpec): Metadata {
@@ -88,6 +92,57 @@ export const EXPAT_GUIDES: Record<string, ExpatGuideSpec> = {
     ],
     ctaHref: '/en/move-out-deposit-copenhagen',
     ctaLabel: 'See Deposit-Back Move-Out Refresh Package (from 6,500 DKK incl. VAT)',
+    da: {
+      title: 'København Flyttesyn-Tjekliste: Sådan beskytter du dit depositum (Lejeloven)',
+      eyebrow: 'Lejerguide · Flyttesyn & Depositumsikring',
+      readingTime: '6 min. læsetid',
+      summary:
+        'I København udgør 3 måneders depositum + forudbetalt leje typisk 30.000–60.000+ DKK. Kendskab til danske tidsfrister, malerkrav og klargøring før flyttesyn sparer dig for dyre regninger.',
+      sections: [
+        {
+          heading: '1. 14-dages reglen i Lejeloven (Fraflytningssyn)',
+          paragraphs: [
+            'Udlejere, der udlejer mere end én beboelseslejlighed, skal efter Lejeloven afholde fraflytningssyn og udlevere en skriftlig fraflytningsrapport senest 14 kalenderdage efter nøgleoverdragelsen. Overholdes 14-dages fristen ikke, bortfalder udlejers istandsættelseskrav som udgangspunkt.',
+            'Husk at mange udlejere kræver fraflytning og nøgler 10–14 dage før lejeperiodens udløb, så håndværkere kan nå at istandsætte før næste lejer.',
+          ],
+        },
+        {
+          heading: '2. "Normal istandsættelse" vs. gammel "Nyistandsættelse" & A/B-ordning',
+          paragraphs: [
+            'For lejekontrakter indgået efter juli 2015 kan udlejer ikke længere kræve nyistandsættelse, hvis vægge og gulve ikke trænger (normal istandsættelse). Udfyldes rawlplug-huller ikke pænt, eller er der mærker/afskalning, fakturerer udlejer dog typisk fuld væg- eller rum-maling til høje håndværkertakster.',
+            'I almene boliger (A-ordning / B-ordning) bør du altid tjekke din lejekontrakt for, hvordan vedligeholdelse afregnes ved fraflytning.',
+          ],
+        },
+        {
+          heading: '3. Tjekliste 48–72 timer før nøgleoverdragelse',
+          paragraphs: [
+            'At få styr på synlige småfejl inden fraflytningssynet reducerer antallet af anmærkninger markant:',
+          ],
+          checklist: [
+            'Træk rawlplugs helt ud i stedet for at banke dem ind — spartel, slib glat og pletmal eller mal hele væggen i samme glans.',
+            'Tjek farvekode og glans (ofte RAL 9010 / Modehvid glans 5–10 på vægge, glans 25–40 på træværk og lister).',
+            'Udskift misfarvet eller revnet silikonefuge i brusekabine, ved vask og køkkenbord.',
+            'Afkalk armaturer, glasvæg og fliser grundigt; tjek batteri i røgalarm og pærer.',
+            'Efterspænd løse dørgreb og skabslåger; sæt originale blænddæksler på loftets lampeudtag igen.',
+            'Tag datostemplede fotos af alle rum, vægge og gulve umiddelbart inden nøglen afleveres.',
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: 'Kan udlejer trække for fuld maling af en væg pga. 4 skruehuller?',
+          answer:
+            'Ofte ja — hvis hullerne står åbne eller er spartlet sjusket i en forkert hvid nuance, kræves ofte fuld ommaling af væggen for ensartet glans.',
+        },
+        {
+          question: 'Hvornår bør man booke Flyttesyn Prep?',
+          answer:
+            'Book 2–4 dage før nøgleaflevering, så spartel, maling og ny vådrumssilikone når at hærde helt før gennemgangen.',
+        },
+      ],
+      ctaHref: '/da/istandsaettelse-flyttesyn-koebenhavn',
+      ctaLabel: 'Se Flyttesyn & Istandsættelse Pakke (fra 6.500 DKK inkl. moms)',
+    },
   },
 
   'concrete-walls-ceiling-lamps-copenhagen': {
@@ -136,6 +191,48 @@ export const EXPAT_GUIDES: Record<string, ExpatGuideSpec> = {
     ],
     ctaHref: '/en/handyman-copenhagen',
     ctaLabel: 'Book Move-In Ready Setup (from 3,900 DKK incl. VAT)',
+    da: {
+      title: 'Indflytning i København: Betonvægge & manglende loftlamper (lampeudtag)',
+      eyebrow: 'Indflytningsguide · Beton & Belysning',
+      readingTime: '5 min. læsetid',
+      summary:
+        'Både nybyggeri i Nordhavn/Ørestad/Carlsberg Byen og ældre lejligheder i København overrasker tilflyttere: stenhårde betonvægge kræver SDS-borehammer, og danske lejeboliger leveres uden faste loftlamper.',
+      sections: [
+        {
+          heading: '1. Armerede betonvægge kræver SDS-slagborehammer',
+          paragraphs: [
+            'I nybyggeri i Nordhavn (2150), Carlsberg Byen (1799), Ørestad (2300) og Sydhavn (2450) er bærende vægge og lofter støbt i jernbeton. En almindelig batteriboremaskine brænder boret af uden at komme igennem.',
+            'Sikker TV-ophængning, vægfastgørelse af IKEA PAX-skabe og gardinskinner kræver SDS-plus borehammer, hårdmetalbor og godkendte Fischer-plugs — samt detektortjek for skjulte elrør over stikkontakter.',
+          ],
+        },
+        {
+          heading: '2. Derfor mangler loftlamperne — sådan fungerer lampeudtag',
+          paragraphs: [
+            'Danske lejeboliger afleveres med tomme loftdåser (LK/Fuga lampeudtag eller DCL-udtag). Lejeren medbringer og tilslutter selv sine lamper.',
+            'Ifølge Sikkerhedsstyrelsen må enhver tilslutte almindelige lamper (op til 250V) i eksisterende lampeudtag eller DCL-stik uden el-autorisation, så længe der ikke ændres i de faste skjulte kabler.',
+          ],
+          checklist: [
+            'Tjek om loftet har klassisk skrueterminal-lampeudtag eller nyt DCL-stik.',
+            'Gem plastikdækslet og krogen sikkert — de skal sættes tilbage ved fraflytning.',
+            'Brug altid trækaflastning i rosetten og tilpas plugs til beton vs. gipsvæg.',
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: 'Må en handyman hænge mine loftlamper op i København?',
+          answer:
+            'Ja, tilslutning i eksisterende lampeudtag og DCL-stik må udføres uden autorisation. Nye faste udtag eller indbygningsspots kræver autoriseret el-installatør.',
+        },
+        {
+          question: 'Hvordan kender jeg forskel på betonvæg og ældre pudsvæg?',
+          answer:
+            'Nyere Nordhavn/Carlsberg Byen-boliger har massiv beton og gipsskillevægge; ældre Frederiksberg- og Indre By-lejligheder har mursten og kalkpuds på rørvæv.',
+        },
+      ],
+      ctaHref: '/da/handyman-koebenhavn',
+      ctaLabel: 'Book Indflytningsklar Pakke (fra 3.900 DKK inkl. moms)',
+    },
   },
 
   'handyman-vs-autoriseret-el-vvs-denmark': {
@@ -190,6 +287,55 @@ export const EXPAT_GUIDES: Record<string, ExpatGuideSpec> = {
     ],
     ctaHref: '/en#quote-intake',
     ctaLabel: 'Upload Photos for a Compliance-Checked Fixed Quote',
+    da: {
+      title: 'Handyman vs. Autoriseret El & VVS i Danmark: Hvad kræver autorisation?',
+      eyebrow: 'Lovgivning & Kvalitet · Sikkerhedsstyrelsen',
+      readingTime: '5 min. læsetid',
+      summary:
+        'Danmark har klare regler under Sikkerhedsstyrelsen for faste el- og VVS-installationer. Her er den præcise grænse, så du beskytter både forsikring og depositum.',
+      sections: [
+        {
+          heading: '1. El-arbejde: Hvad må vi udføre vs. Autoriseret El-Installatør',
+          paragraphs: [
+            'Faste el-installationer i vægge eller i eltavlen må kun udføres af en autoriseret el-installatør. Ulovligt el-arbejde kan medføre erstatningsansvar ved flyttesyn eller bortfald af forsikringsdækning.',
+          ],
+          checklist: [
+            'Tilladt uden autorisation: Montering af lamper i eksisterende lampeudtag, udskiftning af afbryder-/stikkontaktdæksler (uden ledningsændring), møbelsamling og TV-ophængning.',
+            'Kræver autoriseret el-installatør: Etablering af nye stikkontakter, arbejde i eltavle/HPFI, vådrums-el, indbygningsspots og ladeboks.',
+          ],
+        },
+        {
+          heading: '2. VVS & varme: Hvornår kræves Autoriseret VVS-Installatør',
+          paragraphs: [
+            'Tryksatte vandrør, skjulte rør, gas, fjernvarme og afløbsstammer hører under autorisationskravet:',
+          ],
+          checklist: [
+            'Tilladt uden autorisation: Ny silikonefuge i bad/køkken, rensning af vandlås, skift af bruser/slange og udskiftning af eksisterende vandhane ved lokal stophane.',
+            'Kræver autoriseret VVS-installatør: Ændring af skjulte rør, nye afløb, gulvvarme, indgreb i fjernvarmeunit og gasinstallationer.',
+          ],
+        },
+        {
+          heading: '3. Sådan tjekker Nordic Handyman automatisk for autorisationskrav',
+          paragraphs: [
+            'Når du uploader 1–4 fotos i Photo-to-Quote, kontrollerer vores system automatisk for tegn på eltavle, spots, fjernvarme eller skjulte VVS-rør. Kræver opgaven autorisation, koordinerer vi direkte med vores faste autoriserede el- og VVS-partnere.',
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: 'Kræver tilslutning af vaskemaskine eller opvaskemaskine VVS-autorisation?',
+          answer:
+            'Tilslutning til eksisterende godkendt vandtilslutning med aquastop og afløbsstuds er normalt tilladt; nye rør eller afløb kræver autoriseret VVS.',
+        },
+        {
+          question: 'Kan Nordic Handyman koordinere både almindelige handyman-ting og autoriseret el/VVS?',
+          answer:
+            'Ja. Én fast koordinator gennemgår dine fotos, markerer lovpligtig autorisation på forhånd og booker vores autoriserede partner ved behov.',
+        },
+      ],
+      ctaHref: '/#quote-intake',
+      ctaLabel: 'Upload fotos og få lovtjekket fastpristilbud',
+    },
   },
 
   'servicefradrag-denmark-expats': {
@@ -243,5 +389,53 @@ export const EXPAT_GUIDES: Record<string, ExpatGuideSpec> = {
     ],
     ctaHref: '/en#quote-intake',
     ctaLabel: 'Get a Fixed Quote With SKAT-Split Invoice',
+    da: {
+      title: 'Servicefradrag 2026 (18.300 DKK) & Grønt Håndværkerfradrag (9.000 DKK) — Regler & SKAT-Faktura',
+      eyebrow: 'Skat & Faktura · 2026 SKAT-regler',
+      readingTime: '5 min. læsetid',
+      summary:
+        'Både lejere (lejebolig) og boligejere i Danmark kan opnå ca. 26% skatteværdi af udvalgte service- og vedligeholdelsesopgaver — hvis fakturaen tydeligt opdeler arbejdsløn fra materialer og betales digitalt.',
+      sections: [
+        {
+          heading: '1. Beløbsgrænser i 2026–2027 (pr. voksen i husstanden)',
+          paragraphs: [
+            'I 2026 udgør Servicefradraget op til 18.300 DKK pr. voksen (stiger til 18.800 DKK i 2027), og det Grønne Håndværkerfradrag udgør op til 9.000 DKK pr. voksen (stiger til 9.200 DKK i 2027). Fradraget har en skatteværdi på ca. 26% af arbejdslønnen inkl. moms.',
+            'Vigtigt: Også lejere i lejeboliger kan benytte Servicefradrag for godkendt arbejde i egen husstand.',
+          ],
+        },
+        {
+          heading: '2. Ærlig oversigt: Hvad giver fradrag — og hvad er IKKE dækket',
+          paragraphs: [
+            'Vi oplyser altid ærligt, hvad SKAT godkender på TastSelv:',
+          ],
+          checklist: [
+            'DÆKKET (Servicefradrag 2026): Havearbejde, hækklipning, flise-/terrassevedligeholdelse, tagrenderensning, rengøring/vinduespudsning, installation af tyverialarm og reparation af hårde hvidevarer.',
+            'DÆKKET (Grønt Håndværkerfradrag 2026): Udvalgte energiforbedringer i ejerbolig som isolering, tætning af vinduer/døre samt klargøring til varmepumpe/solceller.',
+            'IKKE DÆKKET AF SKAT: Almindelig indendørs maling, spartling af væghuller, IKEA-samling samt ophængning af TV og gardiner. Vi udspecificerer stadig arbejdsløn/materialer pænt til f.eks. relocation-refusion.',
+          ],
+        },
+        {
+          heading: '3. Tre lovpligtige krav fra SKAT på din faktura',
+          paragraphs: [
+            'SKAT afviser fradrag, hvis bare ét af disse punkter mangler: (1) Udført af momsregistreret dansk CVR-firma (Nordic Handyman, CVR: 45009769), (2) Elektronisk betaling (bankoverførsel, MobilePay eller kort — aldrig kontant), og (3) Faktura med klar adskillelse af arbejdsløn (arbejdsløn inkl. moms) fra materialer og kørsel.',
+            'Vores Afleveringsdossier & faktura opdeler altid arbejdsløn, materialer og kørsel automatisk.',
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: 'Kan expats og lejere i København få Servicefradrag?',
+          answer:
+            'Ja. Alle skattepligtige beboere med folkeregisteradresse i boligen kan få Servicefradrag for godkendte opgaver betalt digitalt til et CVR-registreret firma.',
+        },
+        {
+          question: 'Giver IKEA-samling eller indendørs maling før flyttesyn Servicefradrag?',
+          answer:
+            'Nej. Efter SKATs regler giver indendørs møbelsamling, ophængning og almindelig maling ikke Servicefradrag — kun de godkendte kategorier som have/terrasse, tagrender, rengøring, alarm og hvidevarereparation.',
+        },
+      ],
+      ctaHref: '/#quote-intake',
+      ctaLabel: 'Få fastpristilbud med SKAT-opdelt faktura',
+    },
   },
 };

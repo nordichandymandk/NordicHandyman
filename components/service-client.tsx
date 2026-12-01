@@ -152,12 +152,16 @@ export default function ServiceClient({ slug }: { slug: string }) {
                     <div className="mt-16 pt-12 border-t border-white/10 flex items-center justify-between gap-8">
                        <div className="flex items-center gap-4">
                           <CheckCircle2 className="w-5 h-5 text-nordic-gold" />
-                          <span className="text-[10px] uppercase tracking-[0.2em] text-white/60 font-bold">Security Cleared</span>
+                          <span className="text-[10px] uppercase tracking-[0.2em] text-white/60 font-bold">
+                            {lang === 'da' ? 'Sikkerhedsgodkendt Hold' : 'Security Cleared'}
+                          </span>
                        </div>
                        <div className="h-4 w-px bg-white/10" />
                        <div className="flex items-center gap-4">
                           <CheckCircle2 className="w-5 h-5 text-nordic-gold" />
-                          <span className="text-[10px] uppercase tracking-[0.2em] text-white/60 font-bold">VAT-Exempt Billing</span>
+                          <span className="text-[10px] uppercase tracking-[0.2em] text-white/60 font-bold">
+                            {lang === 'da' ? 'Momsfri Diplomatfakturering' : 'VAT-Exempt Billing'}
+                          </span>
                        </div>
                     </div>
                   </div>
@@ -313,7 +317,9 @@ export default function ServiceClient({ slug }: { slug: string }) {
                 </a>
                 <span className="hidden md:block text-white/10">•</span>
                 <span className="text-white/40 flex items-center gap-4">
-                  Available 24/7 for Contract Clients
+                  {lang === 'da'
+                    ? '24/7 Akutlinje til Aftalekunder'
+                    : 'Available 24/7 for Contract Clients'}
                   <span className="w-12 h-px bg-white/10" />
                 </span>
               </div>

@@ -1,10 +1,23 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
 import { usePathname } from 'next/navigation';
+import {
+  getDefaultLangForPath,
+  isExplicitLocalePath,
+} from '@/lib/i18n-routes';
 import { translations } from '@/lib/translations';
 
 type Language = 'da' | 'en';
+
+const STORAGE_KEY = 'nh_lang';
 
 interface LanguageContextType {
   lang: Language;
@@ -16,17 +29,38 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
-  const [lang, setLang] = useState<Language>(() =>
-    pathname?.startsWith('/en') ? 'en' : 'da'
+  const [lang, setLangState] = useState<Language>(() =>
+    getDefaultLangForPath(pathname)
   );
 
   useEffect(() => {
-    if (pathname?.startsWith('/en')) {
-      setLang('en');
-    } else if (pathname?.startsWith('/da')) {
-      setLang('da');
+    const explicit = isExplicitLocalePath(pathname);
+    if (explicit) {
+      setLangState(explicit);
+      return;
     }
+
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved === 'da' || saved === 'en') {
+        setLangState(saved);
+        return;
+      }
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+
+    setLangState(getDefaultLangForPath(pathname));
   }, [pathname]);
+
+  const setLang = useCallback((nextLang: Language) => {
+    setLangState(nextLang);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, nextLang);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }, []);
 
   const t = translations[lang];
 

@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -13,11 +15,13 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { HomeInteractive } from '@/components/home-interactive';
+import { useLanguage } from '@/components/language-provider';
 import type { Language } from '@/lib/offers';
 import { translations } from '@/lib/translations';
 
 export function HomeView({ forcedLang }: { forcedLang?: Language }) {
-  const lang: Language = forcedLang ?? 'da';
+  const { lang: contextLang } = useLanguage();
+  const lang: Language = forcedLang ?? contextLang;
   const t = translations[lang];
 
   const luxuryServices = [

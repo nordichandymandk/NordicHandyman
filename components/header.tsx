@@ -5,11 +5,22 @@ import Image from 'next/image';
 import { Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/components/language-provider';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { getAlternateLocalizedPath } from '@/lib/i18n-routes';
 
 export function Header() {
   const { lang, setLang, t } = useLanguage();
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleToggleLanguage = () => {
+    const nextLang = lang === 'da' ? 'en' : 'da';
+    setLang(nextLang);
+    const alternatePath = getAlternateLocalizedPath(pathname, nextLang);
+    if (alternatePath && alternatePath !== pathname) {
+      router.push(alternatePath);
+    }
+  };
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
@@ -101,7 +112,7 @@ export function Header() {
           <div className="flex items-center gap-4">
             <button
               type="button"
-              onClick={() => setLang(lang === 'da' ? 'en' : 'da')}
+              onClick={handleToggleLanguage}
               className="flex items-center gap-2 text-xs font-bold text-nordic-navy/70 hover:text-nordic-navy transition-colors uppercase tracking-widest"
             >
               <Globe className="w-4 h-4" />

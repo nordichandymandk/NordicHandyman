@@ -49,34 +49,43 @@ export function Footer() {
               </h5>
               <ul className="space-y-3 text-xs font-semibold text-nordic-navy/75">
                 <li>
-                  <Link href="/en/handyman-copenhagen" className="hover:text-nordic-gold">
-                    Handyman Copenhagen
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/da/handyman-koebenhavn" className="hover:text-nordic-gold">
-                    Handyman København
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/en/move-out-deposit-copenhagen" className="hover:text-nordic-gold">
-                    Move-Out Deposit Prep
+                  <Link
+                    href={lang === 'da' ? '/da/handyman-koebenhavn' : '/en/handyman-copenhagen'}
+                    className="hover:text-nordic-gold"
+                  >
+                    {lang === 'da' ? 'Handyman København' : 'Handyman Copenhagen'}
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/da/istandsaettelse-flyttesyn-koebenhavn"
+                    href={
+                      lang === 'da'
+                        ? '/da/istandsaettelse-flyttesyn-koebenhavn'
+                        : '/en/move-out-deposit-copenhagen'
+                    }
                     className="hover:text-nordic-gold"
                   >
-                    Flyttesyn København
+                    {lang === 'da' ? 'Flyttesyn København' : 'Move-Out Deposit Prep'}
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/da/ejendomsservice-erhverv-koebenhavn"
+                    href={
+                      lang === 'da'
+                        ? '/da/ejendomsservice-erhverv-koebenhavn'
+                        : '/en/office-maintenance-copenhagen'
+                    }
                     className="hover:text-nordic-gold"
                   >
-                    Ejendomsservice Erhverv
+                    {lang === 'da' ? 'Ejendomsservice Erhverv' : 'Office & Landlord Retainers'}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={lang === 'da' ? '/da/relocation-partnere' : '/en/relocation-partners'}
+                    className="hover:text-nordic-gold"
+                  >
+                    {lang === 'da' ? 'Relocation-Partnere' : 'Relocation Partners'}
                   </Link>
                 </li>
               </ul>
@@ -104,32 +113,25 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/guides" className="hover:text-nordic-gold">
-                    Copenhagen Expat Guides
+                    {lang === 'da' ? 'København Guides' : 'Copenhagen Expat Guides'}
                   </Link>
                 </li>
                 <li>
                   <Link href="/guides/servicefradrag-denmark-expats" className="hover:text-nordic-gold">
-                    2026 Servicefradrag Guide
+                    {lang === 'da' ? 'Servicefradrag Guide 2026' : '2026 Servicefradrag Guide'}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/en/deposit-check" className="hover:text-nordic-gold">
-                    Deposit-Back Calculator (EN)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/da/depositum-tjek" className="hover:text-nordic-gold">
-                    Depositum-Tjek (DA)
+                  <Link
+                    href={lang === 'da' ? '/da/depositum-tjek' : '/en/deposit-check'}
+                    className="hover:text-nordic-gold"
+                  >
+                    {lang === 'da' ? 'Depositum-Tjek Beregner' : 'Deposit-Back Calculator'}
                   </Link>
                 </li>
                 <li>
                   <Link href="/dossier/sample" className="hover:text-nordic-gold">
-                    Sample Handover Dossier
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/en/relocation-partners" className="hover:text-nordic-gold">
-                    Relocation Partners
+                    {lang === 'da' ? 'Eksempel: Afleveringsdossier' : 'Sample Handover Dossier'}
                   </Link>
                 </li>
               </ul>
