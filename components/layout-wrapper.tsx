@@ -2,17 +2,15 @@
 
 import { usePathname } from 'next/navigation';
 import { CTASection } from '@/components/cta-section';
-import { ServiceMap } from '@/components/service-map';
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isContactPage = pathname === '/kontakt';
+  const hideClosingCta = pathname === '/kontakt' || pathname?.startsWith('/dossier');
 
   return (
     <>
       {children}
-      {!isContactPage && <CTASection />}
-      <ServiceMap />
+      {!hideClosingCta && <CTASection />}
     </>
   );
 }

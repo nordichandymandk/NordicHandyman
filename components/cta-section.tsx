@@ -2,34 +2,16 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ArrowRight, Loader2, Phone } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useLanguage } from '@/components/language-provider';
-import { toast } from 'sonner';
-import { Sparkles, Loader2 } from 'lucide-react';
-
-const carouselData = [
-  { slug: 'ejendomspleje', img: '/images/ejendomspleje-new.jpg' },
-  { slug: 'ejendomspleje', img: '/images/Carpenter.jpg' },
-  { slug: 'ejendomspleje', img: '/images/Electrician.jpg' },
-  { slug: 'havepleje', img: '/images/Gardner.jpg' },
-  { slug: 'flytning', img: '/images/Painter.jpg' },
-  { slug: 'ejendomspleje', img: '/images/VVS.jpg' },
-  { slug: 'havepleje', img: '/images/Window cleaner.jpg' },
-  { slug: 'flytning', img: '/images/funiture assemby.jpg' },
-  { slug: 'flytning', img: '/images/movers.jpg' },
-  { slug: 'ambassadeservice', img: '/images/ambassadeservice-new.jpg' },
-];
-
-const col1Data = [...carouselData.slice(0, 6), ...carouselData.slice(0, 6)];
-const col2Data = [...carouselData.slice(4, 10), ...carouselData.slice(4, 10)];
-const col3Data = [...carouselData.slice(7), ...carouselData.slice(0, 3), ...carouselData.slice(7), ...carouselData.slice(0, 3)];
 
 export function CTASection() {
   const [ctaContactInfo, setCtaContactInfo] = useState('');
   const [isCtaSubmitting, setIsCtaSubmitting] = useState(false);
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
 
   const validateContactInfo = (info: string) => {
     const isEmail = info.includes('@');
@@ -42,14 +24,15 @@ export function CTASection() {
     if (!ctaContactInfo) return;
 
     if (!validateContactInfo(ctaContactInfo)) {
-      toast.error(lang === 'da'
-        ? 'Indtast venligst en gyldig e-mail eller et telefonnummer.'
-        : 'Please enter a valid email or phone number.');
+      toast.error(
+        lang === 'da'
+          ? 'Indtast venligst en gyldig e-mail eller et telefonnummer.'
+          : 'Please enter a valid email or phone number.'
+      );
       return;
     }
 
     setIsCtaSubmitting(true);
-
     try {
       const response = await fetch('/api/leads', {
         method: 'POST',
@@ -66,107 +49,85 @@ export function CTASection() {
         throw new Error(err.error || 'Request failed');
       }
 
-      toast.success(lang === 'da' ? 'Tak! Vi kontakter dig snarest.' : 'Thank you! We will contact you shortly.');
+      toast.success(
+        lang === 'da' ? 'Tak! Vi kontakter dig snarest.' : 'Thank you! We will contact you shortly.'
+      );
       setCtaContactInfo('');
     } catch (error) {
       console.error('Error saving lead:', error);
-      toast.error(lang === 'da' ? 'Der opstod en fejl. Prøv venligst igen.' : 'An error occurred. Please try again.');
+      toast.error(
+        lang === 'da' ? 'Der opstod en fejl. Prøv venligst igen.' : 'An error occurred. Please try again.'
+      );
     } finally {
       setIsCtaSubmitting(false);
     }
   };
 
   return (
-    <section className="bg-[#E9F1F8] py-24 px-4 overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div className="order-2 lg:order-1">
-            <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl text-nordic-navy mb-6 leading-tight">
-              {t.ctaSection.title}
-            </h2>
-            <p className="font-inter text-lg text-slate-600 mb-10 leading-relaxed">
-              {t.ctaSection.subtitle}
-            </p>
-
-            <form onSubmit={handleLeadCapture} className="flex flex-col sm:flex-row gap-4 mb-12">
-              <Input
-                type="text"
-                required
-                placeholder={t.ctaSection.inputPlaceholder}
-                value={ctaContactInfo}
-                onChange={(e) => setCtaContactInfo(e.target.value)}
-                className="h-14 bg-white border-slate-200 text-nordic-navy rounded-none focus-visible:ring-nordic-gold font-inter flex-1"
-              />
-              <Button
-                type="submit"
-                disabled={isCtaSubmitting}
-                className="h-14 px-8 bg-nordic-navy text-white hover:bg-nordic-gold rounded-none text-[10px] font-bold uppercase tracking-widest transition-all duration-500 disabled:opacity-70"
-              >
-                {isCtaSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : t.ctaSection.submit}
-              </Button>
-            </form>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
-              {t.ctaSection.benefits.map((benefit: string, index: number) => (
-                <div key={index} className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-nordic-gold/20 flex items-center justify-center">
-                    <Sparkles className="w-3 h-3 text-nordic-gold" />
-                  </div>
-                  <span className="text-sm font-bold uppercase tracking-wider text-nordic-navy/70">{benefit}</span>
-                </div>
-              ))}
-            </div>
+    <section
+      aria-label={lang === 'da' ? 'Hurtig kontakt' : 'Need Help Today'}
+      className="bg-nordic-navy text-white py-12 px-4 border-t border-nordic-gold/25"
+    >
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-6 space-y-2">
+          <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-nordic-gold">
+            {lang === 'da' ? 'Brug for hjælp i dag?' : 'Need Help Today?'}
           </div>
+          <h2 className="font-serif text-3xl sm:text-4xl text-white leading-tight">
+            {lang === 'da'
+              ? 'Få fast pris på 15 min. eller bliv ringet op.'
+              : 'Get a Fixed Quote in 15 Min or Request a Callback.'}
+          </h2>
+          <p className="text-xs sm:text-sm text-white/75 font-light">
+            {lang === 'da'
+              ? 'Flydende dansk & engelsk koordinering · Direkte linje: +45 71 87 33 67'
+              : 'Fluent English & Danish coordination · Direct line: +45 71 87 33 67'}
+          </p>
+        </div>
 
-          <div className="order-1 lg:order-2 relative h-[700px] hidden lg:flex gap-4 overflow-hidden">
-            <div className="flex-1 space-y-4 animate-scroll-down py-4">
-              {col1Data.map((item, i) => (
-                <Link key={`col1-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl group">
-                  <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
-                </Link>
-              ))}
-            </div>
+        <div className="lg:col-span-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <form onSubmit={handleLeadCapture} className="flex flex-1 gap-2">
+            <Input
+              type="text"
+              required
+              aria-label={lang === 'da' ? 'Telefon eller e-mail' : 'Phone or email'}
+              placeholder={
+                lang === 'da' ? 'Telefonnummer eller e-mail' : 'Phone number or email'
+              }
+              value={ctaContactInfo}
+              onChange={(e) => setCtaContactInfo(e.target.value)}
+              className="h-11 bg-white/10 border-white/25 text-white placeholder:text-white/50 rounded-none focus-visible:ring-nordic-gold text-sm flex-1"
+            />
+            <Button
+              type="submit"
+              disabled={isCtaSubmitting}
+              className="h-11 px-5 bg-nordic-gold text-nordic-navy hover:bg-white rounded-none text-[10px] font-bold uppercase tracking-[0.2em] shrink-0"
+            >
+              {isCtaSubmitting ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : lang === 'da' ? (
+                'Ring mig op'
+              ) : (
+                'Call Me Back'
+              )}
+            </Button>
+          </form>
 
-            <div className="flex-1 space-y-4 animate-scroll-up py-4 mt-[-200px]">
-              {col2Data.map((item, i) => (
-                <Link key={`col2-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl border-4 border-white group">
-                  <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                </Link>
-              ))}
-            </div>
-
-            <div className="flex-1 space-y-4 animate-scroll-down py-4">
-              {col3Data.map((item, i) => (
-                <Link key={`col3-${i}`} href={`/services/${item.slug}`} className="block relative h-64 w-full overflow-hidden shadow-xl group">
-                  <Image src={item.img} alt="Service" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                </Link>
-              ))}
-            </div>
-
-            <div className="absolute inset-0 bg-gradient-to-t from-[#E9F1F8] via-transparent to-[#E9F1F8] pointer-events-none z-20" />
-          </div>
-
-          <div className="lg:hidden order-1 -mx-4 overflow-x-auto no-scrollbar flex snap-x snap-mandatory gap-4 px-4 pb-12">
-            {carouselData.map((item, i) => (
-              <Link
-                key={`mobile-carousel-${i}`}
-                href={`/services/${item.slug}`}
-                className="min-w-[280px] aspect-[3/4] relative overflow-hidden shadow-xl snap-center flex-shrink-0 group"
-              >
-                <Image
-                  src={item.img}
-                  alt="Service"
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-nordic-navy/90 via-nordic-navy/20 to-transparent opacity-80" />
-                <div className="absolute bottom-8 left-8 right-8">
-                  <div className="w-8 h-px bg-nordic-gold mb-4" />
-                  <h4 className="text-white font-playfair text-2xl capitalize leading-tight">{item.slug.replace('-', ' ')}</h4>
-                </div>
-              </Link>
-            ))}
+          <div className="flex gap-2 shrink-0">
+            <Link
+              href="/#quote-intake"
+              className="inline-flex items-center justify-center gap-1.5 h-11 px-5 bg-white text-nordic-navy hover:bg-nordic-gold transition-colors text-[10px] font-bold uppercase tracking-[0.2em]"
+            >
+              {lang === 'da' ? 'Upload Fotos' : 'Photo Quote'}
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <a
+              href="tel:+4571873367"
+              aria-label="Call +45 71 87 33 67"
+              className="inline-flex items-center justify-center h-11 w-11 border border-white/25 text-white hover:border-nordic-gold hover:text-nordic-gold transition-colors"
+            >
+              <Phone className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </div>

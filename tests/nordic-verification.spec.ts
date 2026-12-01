@@ -7,14 +7,16 @@ test('homepage displays search-aligned copy, distinct coverage zones, VAT labels
   await expect(page.locator('nav').getByRole('link', { name: /om os|about/i })).toHaveCount(0);
   await expect(page.locator('footer').getByRole('link', { name: /om os|about/i })).toBeVisible();
   await expect(page.locator('h1')).toContainText('Handyman, Fraflytning & Fast Ejendomsservice');
-  await expect(page.locator('iframe[src*="youtube.com"]')).toHaveCount(0);
+  await expect(page.locator('iframe[src*="youtube.com"], iframe[src*="google.com/maps"]')).toHaveCount(0);
 
   await expect(page.getByText(/inkl\. moms/i).first()).toBeVisible();
   await expect(page.getByText(/ekskl\. moms/i).first()).toBeVisible();
 
-  await expect(page.getByText('1000–1799, 2300–2450')).toBeVisible();
-  await expect(page.getByText('2100, 2150, 1800–2000')).toBeVisible();
-  await expect(page.getByText('2800–2930')).toBeVisible();
+  const coverage = page.locator('#coverage');
+  await expect(coverage.getByText('1000–1799, 2300–2450')).toBeVisible();
+  await expect(coverage.getByText('2100, 2150, 1800–2000')).toBeVisible();
+  await expect(coverage.getByText('2800–2930')).toBeVisible();
+  await expect(coverage.locator('svg')).toBeVisible();
 
   const widget = page.locator('#quote-intake');
   await expect(widget).toBeVisible();

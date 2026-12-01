@@ -35,9 +35,9 @@ export function HomeInteractive({ forcedLang }: { forcedLang?: Language }) {
             }
             fill
             priority
-            className="object-cover opacity-45"
+            className="object-cover opacity-100"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-nordic-navy via-nordic-navy/85 to-nordic-navy/65" />
+          <div className="absolute inset-0 bg-nordic-navy/45 lg:bg-transparent lg:bg-gradient-to-r lg:from-nordic-navy/45 lg:via-nordic-navy/15 lg:to-transparent" />
         </div>
 
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">

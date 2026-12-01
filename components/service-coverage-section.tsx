@@ -1,9 +1,11 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/components/language-provider';
+import { CopenhagenCoverageMap } from '@/components/copenhagen-coverage-map';
 import type { Language, OfferType } from '@/lib/offers';
 
 export interface CoverageZoneCard {
@@ -97,8 +99,10 @@ export function ServiceCoverageSection({
 }) {
   const { lang: contextLang } = useLanguage();
   const lang = forcedLang ?? contextLang;
+  const [activeZoneId, setActiveZoneId] = useState<string>('nordhavn-osterbro-frederiksberg');
 
   const handlePrefill = (zone: CoverageZoneCard) => {
+    setActiveZoneId(zone.id);
     const copy = zone[lang];
     if (onPrefillZone) {
       onPrefillZone({
@@ -119,57 +123,96 @@ export function ServiceCoverageSection({
         <div className="max-w-3xl mb-12">
           <p className="text-[11px] uppercase tracking-[0.4em] text-nordic-gold font-bold mb-3 flex items-center gap-2">
             <MapPin className="w-3.5 h-3.5" />
-            {lang === 'da' ? 'Serviceområde i Storkøbenhavn' : 'Service Coverage · Greater Copenhagen'}
+            {lang === 'da'
+              ? 'Dækningsområde & Bydelskort · Storkøbenhavn'
+              : 'Service Coverage & Districts · Greater Copenhagen'}
           </p>
           <h2 className="font-serif text-3xl md:text-5xl text-nordic-navy leading-tight mb-4">
             {lang === 'da'
-              ? 'Tre tydelige zoner — tilpasset bygningstype & postnummer'
-              : 'Three Distinct Copenhagen Zones With Local Building Know-How'}
+              ? 'Tre faste servicezoner med lokalt bygningskendskab'
+              : 'Three Greater Copenhagen Districts With Local Building Know-How'}
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
             {lang === 'da'
-              ? 'Klik på en zone for at se lokale detaljer eller starte Photo-to-Quote med postnummeret udfyldt.'
-              : 'Select any zone to view local housing notes or jump straight to Photo-to-Quote with that postal zone pre-filled.'}
+              ? 'Vælg et område til venstre eller klik på kortet til højre for at se dækning eller starte Photo-to-Quote med postnummeret udfyldt.'
+              : 'Select a district on the left or tap the custom Greater Copenhagen map on the right to jump straight to Photo-to-Quote with that postal zone pre-filled.'}
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-6">
-          {COVERAGE_ZONES.map((zone) => {
-            const copy = zone[lang];
-            return (
-              <div
-                key={zone.id}
-                className="bg-white border border-slate-200 p-7 flex flex-col justify-between hover:border-nordic-gold transition-colors shadow-sm"
-              >
-                <div>
-                  <span className="inline-block bg-nordic-navy text-nordic-gold text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 mb-4">
-                    {zone.postcodes}
-                  </span>
-                  <h3 className="font-serif text-2xl text-nordic-navy mb-3">{copy.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                    {copy.housingNote}
-                  </p>
-                </div>
+        {/* Merged Two-Column Layout: Districts Left + Cookie-Free SVG Map Right */}
+        <div className="grid lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-6 flex flex-col justify-between gap-4">
+            {COVERAGE_ZONES.map((zone) => {
+              const copy = zone[lang];
+              const isSelected = activeZoneId === zone.id;
+              return (
+                <div
+                  key={zone.id}
+                  onMouseEnter={() => setActiveZoneId(zone.id)}
+                  onClick={() => setActiveZoneId(zone.id)}
+                  className={`bg-white p-6 flex flex-col justify-between transition-all cursor-pointer shadow-sm border ${
+                    isSelected
+                      ? 'border-nordic-gold border-l-4 shadow-md'
+                      : 'border-slate-200 hover:border-nordic-gold/60'
+                  }`}
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <span
+                        className={`inline-block text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-1 ${
+                          isSelected
+                            ? 'bg-nordic-navy text-nordic-gold'
+                            : 'bg-slate-100 text-nordic-navy'
+                        }`}
+                      >
+                        {zone.postcodes}
+                      </span>
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                        {lang === 'da' ? '48–72t SLA' : '48–72h SLA'}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-xl sm:text-2xl text-nordic-navy mb-2">
+                      {copy.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                      {copy.housingNote}
+                    </p>
+                  </div>
 
-                <div className="flex flex-wrap gap-2.5 pt-4 border-t border-slate-100">
-                  <Button
-                    type="button"
-                    onClick={() => handlePrefill(zone)}
-                    className="flex-1 h-10 bg-nordic-navy text-white hover:bg-nordic-gold rounded-none text-[10px] font-bold uppercase tracking-[0.2em]"
-                  >
-                    {lang === 'da' ? 'Vælg zone & fotos' : 'Scope This Zone'}
-                  </Button>
-                  <Link
-                    href={zone.areaHref}
-                    className="inline-flex items-center gap-1.5 h-10 px-4 border border-slate-200 text-[10px] font-bold uppercase tracking-[0.18em] text-nordic-navy hover:border-nordic-gold hover:text-nordic-gold transition-colors"
-                  >
-                    {lang === 'da' ? 'Bydelsguide' : 'Area Guide'}
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <div className="flex flex-wrap gap-2.5 pt-3 border-t border-slate-100">
+                    <Button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handlePrefill(zone);
+                      }}
+                      className="flex-1 h-9 bg-nordic-navy text-white hover:bg-nordic-gold rounded-none text-[10px] font-bold uppercase tracking-[0.2em]"
+                    >
+                      {lang === 'da' ? 'Vælg zone & fotos' : 'Scope This Zone'}
+                    </Button>
+                    <Link
+                      href={zone.areaHref}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 h-9 px-3.5 border border-slate-200 text-[10px] font-bold uppercase tracking-[0.18em] text-nordic-navy hover:border-nordic-gold hover:text-nordic-gold transition-colors"
+                    >
+                      {lang === 'da' ? 'Bydelsguide' : 'Area Guide'}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          <div className="lg:col-span-6">
+            <CopenhagenCoverageMap
+              zones={COVERAGE_ZONES}
+              activeZoneId={activeZoneId}
+              onSelectZone={setActiveZoneId}
+              onPrefillZone={handlePrefill}
+              lang={lang}
+            />
+          </div>
         </div>
 
         <p className="mt-8 text-xs sm:text-sm text-slate-600 text-center">
