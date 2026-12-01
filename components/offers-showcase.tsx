@@ -140,22 +140,31 @@ export function OffersShowcase({
               <span className="flex items-center gap-2">
                 <FileCheck2 className="w-4 h-4 text-nordic-gold" />
                 {lang === 'da'
-                  ? 'Før/efter-fotorapport til flyttesyn'
-                  : 'Photo-verified handover documentation'}
+                  ? 'Før/efter-fotodossier + 2026 Servicefradrag (op til 18.300 DKK/voksen) & SKAT-opdelt arbejdsløn/materialer'
+                  : 'Handover Photo Dossier + 2026 Servicefradrag (up to 18,300 DKK/adult) & SKAT Labor/Materials Split'}
               </span>
               <span className="flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-nordic-gold" />
                 {lang === 'da'
-                  ? '10% partnerhonorar el. prioriteret bookingkode'
-                  : '10% partner referral fee or priority booking code'}
+                  ? '10% partnerhonorar el. prioriteret bookingkode (RELO-CPH)'
+                  : '10% partner referral fee or priority booking code (RELO-CPH)'}
               </span>
             </div>
           </div>
-          <div className="lg:col-span-4 flex lg:justify-end">
+          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch lg:items-end gap-3">
             <Link href="/partners">
-              <Button className="h-12 px-7 bg-white text-nordic-navy hover:bg-nordic-gold hover:text-white rounded-none text-[10px] font-bold uppercase tracking-[0.25em]">
+              <Button className="w-full lg:w-auto h-12 px-7 bg-white text-nordic-navy hover:bg-nordic-gold hover:text-white rounded-none text-[10px] font-bold uppercase tracking-[0.25em]">
                 {lang === 'da' ? 'Se Partnerprogram & SLA' : 'Explore Partner Program'}
                 <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+            <Link href="/dossier/sample">
+              <Button
+                variant="outline"
+                className="w-full lg:w-auto h-11 px-6 bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white rounded-none text-[10px] font-bold uppercase tracking-[0.2em]"
+              >
+                {lang === 'da' ? 'Se Eksempel på Fotodossier' : 'Preview Sample Handover Dossier'}
+                <FileCheck2 className="w-4 h-4 ml-2" />
               </Button>
             </Link>
           </div>

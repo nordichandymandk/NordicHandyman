@@ -18,17 +18,15 @@ const fixLeafletIcon = () => {
 };
 
 const locations = [
-  { name: 'Rungsted', coords: [55.8841, 12.5471] },
-  { name: 'Vedbæk', coords: [55.8519, 12.5649] },
-  { name: 'Klampenborg', coords: [55.7749, 12.5886] },
-  { name: 'Strandvejen', coords: [55.8200, 12.5700] },
-  { name: 'Charlottenlund', coords: [55.7523, 12.5816] },
-  { name: 'Lyngby', coords: [55.7704, 12.5038] },
-  { name: 'Hellerup', coords: [55.7337, 12.5786] },
-  { name: 'Nordhavn', coords: [55.7096, 12.5925] },
-  { name: 'Østerbro', coords: [55.7032, 12.5721] },
-  { name: 'København K', coords: [55.6833, 12.5833] },
-  { name: 'Frederiksberg C', coords: [55.6761, 12.5323] },
+  { name: 'Lyngby (2800)', coords: [55.7704, 12.5038] },
+  { name: 'Gentofte (2820)', coords: [55.7495, 12.5482] },
+  { name: 'Hellerup (2900)', coords: [55.7337, 12.5786] },
+  { name: 'Nordhavn (2150)', coords: [55.7096, 12.5925] },
+  { name: 'Østerbro (2100)', coords: [55.7032, 12.5721] },
+  { name: 'København K (1000)', coords: [55.6833, 12.5833] },
+  { name: 'Frederiksberg (2000)', coords: [55.6761, 12.5323] },
+  { name: 'Vesterbro / Carlsberg (1799)', coords: [55.6673, 12.5359] },
+  { name: 'Amager / Ørestad (2300)', coords: [55.6305, 12.5798] },
 ];
 
 const customIcon = L.divIcon({
@@ -69,7 +67,7 @@ function MarkerWithHover({ loc, badgeText }: { loc: typeof locations[0], badgeTe
 
           <div className="flex flex-col items-center py-4 px-6 gap-3">
             <div className="flex flex-col items-center">
-              <span className="text-[8px] font-black uppercase tracking-[0.4em] text-[#C5A059] mb-1">Eksklusiv Service</span>
+              <span className="text-[8px] font-black uppercase tracking-[0.4em] text-[#C5A059] mb-1">Storkøbenhavn</span>
               <h3 className="text-white text-sm font-light tracking-[0.1em] uppercase">{loc.name}</h3>
             </div>
 

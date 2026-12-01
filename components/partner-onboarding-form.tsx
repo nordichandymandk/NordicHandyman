@@ -87,7 +87,7 @@ export function PartnerOnboardingForm({ forcedLang }: { forcedLang?: Language })
           {assignedCode}
         </div>
         <div className="flex gap-3">
-          <Link href="/#quote-intake" className="flex-1">
+          <Link href={`/?offer=move_in&partner=${encodeURIComponent(assignedCode)}#quote-intake`} className="flex-1">
             <Button className="w-full h-11 bg-nordic-navy text-white hover:bg-nordic-gold rounded-none text-[10px] font-bold uppercase tracking-[0.2em]">
               {lang === 'da' ? 'Book med kode' : 'Book with Code'}
             </Button>

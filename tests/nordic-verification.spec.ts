@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('homepage displays search-aligned copy, VAT labels, and photo-to-quote widget', async ({ page }) => {
+test('homepage displays search-aligned copy, distinct coverage zones, VAT labels, and photo-to-quote widget', async ({ page }) => {
   await page.goto('http://localhost:3000');
 
   await expect(page.locator('nav').getByAltText('Nordic Handyman')).toBeVisible();
@@ -12,11 +12,16 @@ test('homepage displays search-aligned copy, VAT labels, and photo-to-quote widg
   await expect(page.getByText(/inkl\. moms/i).first()).toBeVisible();
   await expect(page.getByText(/ekskl\. moms/i).first()).toBeVisible();
 
+  await expect(page.getByText('1000–1799, 2300–2450')).toBeVisible();
+  await expect(page.getByText('2100, 2150, 1800–2000')).toBeVisible();
+  await expect(page.getByText('2800–2930')).toBeVisible();
+
   const widget = page.locator('#quote-intake');
   await expect(widget).toBeVisible();
 
   await page.locator('nav').getByRole('button', { name: 'EN' }).click();
   await expect(page.locator('h1')).toContainText('English & Danish Handyman');
+  await expect(page.getByText(/Outside these postcodes/i)).toBeVisible();
   await expect(widget.getByText('Move-In Ready')).toBeVisible();
 
   await widget.getByRole('button', { name: /Continue to Photos/i }).click();
@@ -24,7 +29,10 @@ test('homepage displays search-aligned copy, VAT labels, and photo-to-quote widg
   await expect(widget.locator('#intake-description')).toBeVisible();
 });
 
-test('intent pages, areas, and expat guides load cleanly', async ({ page }) => {
+test('intent pages, unique H1s, deposit calculator, dossier sample, areas, and guides load cleanly', async ({ page }) => {
+  await page.goto('http://localhost:3000/en/handyman-copenhagen');
+  await expect(page.locator('h1')).toContainText('IKEA Assembly, Concrete Wall Drilling');
+
   for (const path of [
     '/en',
     '/da',
@@ -35,8 +43,13 @@ test('intent pages, areas, and expat guides load cleanly', async ({ page }) => {
     '/en/office-maintenance-copenhagen',
     '/da/ejendomsservice-erhverv-koebenhavn',
     '/en/relocation-partners',
+    '/da/relocation-partnere',
+    '/en/deposit-check',
+    '/da/depositum-tjek',
+    '/dossier/sample',
     '/areas/nordhavn-osterbro',
     '/guides/copenhagen-rental-deposit-flyttesyn-checklist',
+    '/guides/servicefradrag-denmark-expats',
     '/privacy',
     '/terms',
   ]) {

@@ -108,6 +108,26 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/guides/servicefradrag-denmark-expats" className="hover:text-nordic-gold">
+                    2026 Servicefradrag Guide
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/en/deposit-check" className="hover:text-nordic-gold">
+                    Deposit-Back Calculator (EN)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/da/depositum-tjek" className="hover:text-nordic-gold">
+                    Depositum-Tjek (DA)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/dossier/sample" className="hover:text-nordic-gold">
+                    Sample Handover Dossier
+                  </Link>
+                </li>
+                <li>
                   <Link href="/en/relocation-partners" className="hover:text-nordic-gold">
                     Relocation Partners
                   </Link>

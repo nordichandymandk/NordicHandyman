@@ -191,4 +191,57 @@ export const EXPAT_GUIDES: Record<string, ExpatGuideSpec> = {
     ctaHref: '/en#quote-intake',
     ctaLabel: 'Upload Photos for a Compliance-Checked Fixed Quote',
   },
+
+  'servicefradrag-denmark-expats': {
+    slug: 'servicefradrag-denmark-expats',
+    title: '2026 Danish Servicefradrag & Håndværkerfradrag Guide for Renters and Expats',
+    metaTitle: '2026 Servicefradrag & Håndværkerfradrag Denmark Guide for Expats | Nordic Handyman',
+    metaDescription:
+      'Learn how renters and homeowners in Denmark can claim ~26% tax relief via Servicefradrag (18,300 DKK in 2026) and Green Håndværkerfradrag (9,000 DKK) with SKAT-compliant labor/material invoices.',
+    eyebrow: 'Expat Tax Guide · 2026 SKAT Rules',
+    readingTime: '5 min read',
+    summary:
+      'Many international residents in Copenhagen do not realize that both tenants (lejeboliger) and homeowners can claim roughly 26% tax relief on eligible home maintenance labor—provided your invoice splits labor from materials properly.',
+    sections: [
+      {
+        heading: '1. 2026–2027 Danish Deduction Limits (Per Adult in Household)',
+        paragraphs: [
+          'For 2026, Denmark allows up to 18,300 DKK per adult under Servicefradrag (rising to 18,800 DKK in 2027) and up to 9,000 DKK per adult under the Green Håndværkerfradrag (rising to 9,200 DKK in 2027). The tax deduction reduces your taxable income by roughly 26% of the eligible labor portion.',
+          'Crucially, tenants in Danish rental apartments (lejeboliger) qualify for Servicefradrag on eligible work they pay for personally—you do not have to own the property.',
+        ],
+      },
+      {
+        heading: '2. Honest Guide: What Is Covered vs. What SKAT Excludes',
+        paragraphs: [
+          'We believe in 100% transparency so you never face rejected claims on TastSelv (skat.dk):',
+        ],
+        checklist: [
+          'COVERED (Servicefradrag 2026): Garden & lawn care, hedge trimming, terrace/paving maintenance, gutter cleaning, home cleaning/window cleaning, burglar alarm installation, and appliance repair.',
+          'COVERED (Green Håndværkerfradrag 2026): Qualifying energy/climate upgrades such as insulation, window sealing/energy glazing, or solar/heat-pump prep performed on owner-occupied homes.',
+          'NOT COVERED BY SKAT: General indoor painting, spackling/wall patching, IKEA/wardrobe assembly, and hanging curtains or TVs. Those items cannot be claimed under Servicefradrag—even though we still give you a clean itemized invoice.',
+        ],
+      },
+      {
+        heading: '3. The Three Mandatory SKAT Invoice Requirements',
+        paragraphs: [
+          'SKAT strictly rejects deductions if any of these three conditions are missing: (1) Work must be performed by a VAT-registered Danish business (such as Nordic Handyman, CVR: 45009769), (2) Payment must be made digitally (bank transfer, MobilePay, card—never cash), and (3) The invoice must explicitly separate labor cost (arbejdsløn inkl. moms) from materials and transport (materialer & kørsel).',
+          'Every Nordic Handyman Handover-Ready Dossier and invoice automatically splits Labor, Materials, and Transport so eligible outdoor, appliance, and alarm jobs are ready for skat.dk TastSelv.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can expats renting an apartment in Copenhagen claim Servicefradrag?',
+        answer:
+          'Yes. Renters paying Danish income tax who live at the address qualify for Servicefradrag on eligible labor costs (e.g., garden/terrace work, cleaning, alarm setup, appliance repair) paid digitally to a CVR company.',
+      },
+      {
+        question: 'Does IKEA wardrobe assembly or indoor move-out painting qualify for Servicefradrag?',
+        answer:
+          'No. Under current SKAT rules, indoor furniture assembly, wall mounting, and routine interior painting are not eligible for Servicefradrag. Only qualifying categories (such as garden/terrace care, gutter cleaning, alarm installation, or appliance repair) qualify.',
+      },
+    ],
+    ctaHref: '/en#quote-intake',
+    ctaLabel: 'Get a Fixed Quote With SKAT-Split Invoice',
+  },
 };

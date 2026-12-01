@@ -39,6 +39,10 @@ export const aiScopingOutputSchema = z.object({
 
 export interface PrivateScopingBrief extends z.infer<typeof aiScopingOutputSchema> {
   provider: 'anthropic' | 'gemini' | 'deterministic';
+  estimatedLaborDkk: number;
+  estimatedTransportDkk: number;
+  servicefradragEligible: boolean;
+  servicefradragNote: string;
   targetSubcontractorPayoutDkk: number;
   estimatedGrossMarginDkk: number;
   estimatedGrossMarginPct: number;
@@ -97,15 +101,38 @@ const LARGE_VOLUME_PATTERNS: RegExp[] = [
   /\bentire\s*(apartment|house|villa)\b/i,
 ];
 
+const SERVICEFRADRAG_PATTERNS: RegExp[] = [
+  /\bhave(arbejde|pleje)?\b/i,
+  /\bgarden(ing)?\b/i,
+  /\blawn\b/i,
+  /\bgræs/i,
+  /\bhæk\b/i,
+  /\bhedge\b/i,
+  /\bterrasse\b/i,
+  /\bterrace\b/i,
+  /\bpaving\b/i,
+  /\bbelægning\b/i,
+  /\btagrende\b/i,
+  /\bgutter\b/i,
+  /\btyveri?alarm\b/i,
+  /\bburglar\s*alarm\b/i,
+  /\bhvidevare/i,
+  /\bappliance\s*repair/i,
+  /\bvaskemaskine\b/i,
+  /\bopvaskemaskine\b/i,
+];
+
 export function detectComplianceGuardrails(text: string): {
   requiresAuthorizedEl: boolean;
   requiresAuthorizedVvs: boolean;
   exceedsBaseTierCap: boolean;
+  servicefradragEligible: boolean;
   complianceFlags: string[];
 } {
   const requiresAuthorizedEl = ELECTRICAL_PATTERNS.some((rx) => rx.test(text));
   const requiresAuthorizedVvs = VVS_PATTERNS.some((rx) => rx.test(text));
   const exceedsBaseTierCap = LARGE_VOLUME_PATTERNS.some((rx) => rx.test(text));
+  const servicefradragEligible = SERVICEFRADRAG_PATTERNS.some((rx) => rx.test(text));
   const complianceFlags: string[] = [];
 
   if (requiresAuthorizedEl) {
@@ -124,7 +151,13 @@ export function detectComplianceGuardrails(text: string): {
     );
   }
 
-  return { requiresAuthorizedEl, requiresAuthorizedVvs, exceedsBaseTierCap, complianceFlags };
+  return {
+    requiresAuthorizedEl,
+    requiresAuthorizedVvs,
+    exceedsBaseTierCap,
+    servicefradragEligible,
+    complianceFlags,
+  };
 }
 
 function finalizeBrief(
@@ -145,13 +178,24 @@ function finalizeBrief(
   );
 
   const recommended = Math.round(raw.recommendedFixedPriceDkk / 50) * 50;
+  const estimatedTransportDkk = offerType === 'retainer' ? 0 : 350;
+  const materials = Math.min(raw.estimatedMaterialsDkk, Math.max(0, recommended - estimatedTransportDkk - 500));
+  const estimatedLaborDkk = Math.max(0, recommended - materials - estimatedTransportDkk);
   const targetPayout = Math.round((recommended * (1 - offer.targetMarginRatio)) / 50) * 50;
   const grossMarginDkk = Math.max(0, recommended - targetPayout);
   const grossMarginPct = recommended > 0 ? Math.round((grossMarginDkk / recommended) * 100) : 0;
 
+  const servicefradragNote = keywordGuardrails.servicefradragEligible
+    ? 'SKAT 2026 Servicefradrag eligible task detected (up to 18,300 DKK/adult on arbejdsløn inkl. moms; ~26% tax value).'
+    : 'Not eligible for Servicefradrag (general indoor assembly/painting is excluded under SKAT rules); labor/materials split still itemized on invoice.';
+
   return {
     ...raw,
     recommendedFixedPriceDkk: recommended,
+    estimatedLaborDkk,
+    estimatedTransportDkk,
+    servicefradragEligible: keywordGuardrails.servicefradragEligible,
+    servicefradragNote,
     requiresAuthorizedEl,
     requiresAuthorizedVvs,
     complianceFlags: mergedFlags,
@@ -303,6 +347,15 @@ function buildDeterministicBrief(params: {
 
   const greetingName = params.contactName || 'kunde';
 
+  const transportDkk = params.offerType === 'retainer' ? 0 : 350;
+  const laborEstimateDkk = Math.max(0, recommended - materialsDkk - transportDkk);
+  const servicefradragNoteDa = guardrails.servicefradragEligible
+    ? 'Bemærk: Dele af opgaven kan være berettiget til Servicefradrag (op til 18.300 DKK/voksen i 2026) på arbejdsløn inkl. moms.'
+    : 'Bemærk: Almindelig indendørs maling og møbelsamling er ikke omfattet af SKAT Servicefradrag, men arbejdsløn og materialer opdeles stadig særskilt på fakturaen.';
+  const servicefradragNoteEn = guardrails.servicefradragEligible
+    ? 'Note: Qualifying garden/terrace/appliance/alarm labor may be eligible for Danish 2026 Servicefradrag (up to 18,300 DKK/adult on arbejdsløn inkl. moms).'
+    : 'Note: Standard indoor painting and furniture assembly are excluded from SKAT Servicefradrag, though labor and materials are still itemized separately on your invoice.';
+
   const draftQuoteDa = [
     `Hej ${greetingName},`,
     '',
@@ -312,7 +365,14 @@ function buildDeterministicBrief(params: {
       'da-DK'
     )} DKK ${vatLabelDa}${
       offer.billingUnit === 'monthly' ? '/md.' : ''
-    } inkl. standardbeslag/materialer og koordineret udførelse inden for 48–72 timer (estimat ca. ${totalHours} timer).${authSuffixDa}`,
+    } (vejledende opdeling: arbejdsløn ${laborEstimateDkk.toLocaleString(
+      'da-DK'
+    )} DKK / materialer ${materialsDkk.toLocaleString(
+      'da-DK'
+    )} DKK / kørsel ${transportDkk.toLocaleString(
+      'da-DK'
+    )} DKK) med udførelse inden for 48–72 timer (estimat ca. ${totalHours} timer).${authSuffixDa}`,
+    servicefradragNoteDa,
     '',
     'Svar blot på denne besked for at bekræfte foretrukket dato, så booker vi vores tosprogede team.',
     '',
@@ -329,7 +389,14 @@ function buildDeterministicBrief(params: {
       'en-US'
     )} DKK ${vatLabelEn}${
       offer.billingUnit === 'monthly' ? '/month' : ''
-    } including standard hardware/materials and bilingual execution within 48–72 hours (estimated ~${totalHours} hours).${authSuffixEn}`,
+    } (SKAT split: labor ${laborEstimateDkk.toLocaleString(
+      'en-US'
+    )} DKK / materials ${materialsDkk.toLocaleString(
+      'en-US'
+    )} DKK / transport ${transportDkk.toLocaleString(
+      'en-US'
+    )} DKK) with bilingual execution within 48–72 hours (estimated ~${totalHours} hours).${authSuffixEn}`,
+    servicefradragNoteEn,
     '',
     'Simply reply with your preferred window and we will lock in your slot.',
     '',

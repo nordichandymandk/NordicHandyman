@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   Camera,
   CheckCircle2,
@@ -39,12 +40,51 @@ interface IntakeSuccess {
 }
 
 const PRIORITY_ZONES = [
-  { code: '2100', label: 'Østerbro / Nordhavn' },
-  { code: '2900', label: 'Hellerup' },
+  { code: '2150', label: 'Nordhavn' },
+  { code: '2100', label: 'Østerbro' },
   { code: '2000', label: 'Frederiksberg' },
+  { code: '1000', label: 'Indre By' },
+  { code: '2900', label: 'Hellerup' },
   { code: '2800', label: 'Lyngby' },
-  { code: '1000', label: 'København K' },
 ];
+
+export interface IntakePrefillPayload {
+  offer?: OfferType;
+  postalCode?: string;
+  description?: string;
+  partnerCode?: string;
+  nonce?: number;
+}
+
+function IntakeQueryParamSync({
+  onQueryPrefill,
+}: {
+  onQueryPrefill: (payload: IntakePrefillPayload) => void;
+}) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const offerParam = searchParams.get('offer') as OfferType | null;
+    const postalParam = searchParams.get('postal');
+    const noteParam = searchParams.get('note');
+    const partnerParam = searchParams.get('partner');
+    if (
+      (offerParam && OFFER_TYPES.includes(offerParam)) ||
+      postalParam ||
+      noteParam ||
+      partnerParam
+    ) {
+      onQueryPrefill({
+        offer: offerParam && OFFER_TYPES.includes(offerParam) ? offerParam : undefined,
+        postalCode: postalParam ? postalParam.replace(/\D/g, '').slice(0, 4) : undefined,
+        description: noteParam || undefined,
+        partnerCode: partnerParam ? partnerParam.toUpperCase() : undefined,
+      });
+    }
+  }, [searchParams, onQueryPrefill]);
+
+  return null;
+}
 
 export function PhotoQuoteWidget({
   selectedOffer: controlledOffer,
@@ -52,12 +92,14 @@ export function PhotoQuoteWidget({
   initialOffer = 'move_in',
   initialPostalCode = '',
   forcedLang,
+  prefill,
 }: {
   selectedOffer?: OfferType;
   onSelectOffer?: (offer: OfferType) => void;
   initialOffer?: OfferType;
   initialPostalCode?: string;
   forcedLang?: 'da' | 'en';
+  prefill?: IntakePrefillPayload | null;
 }) {
   const { lang: contextLang } = useLanguage();
   const lang = forcedLang ?? contextLang;
@@ -78,6 +120,25 @@ export function PhotoQuoteWidget({
   const [partnerCode, setPartnerCode] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [receipt, setReceipt] = useState<IntakeSuccess | null>(null);
+
+  const applyPrefill = useCallback(
+    (payload: IntakePrefillPayload) => {
+      if (payload.offer) onSelectOffer(payload.offer);
+      if (payload.postalCode) setPostalCode(payload.postalCode);
+      if (payload.description) setDescription(payload.description);
+      if (payload.partnerCode) setPartnerCode(payload.partnerCode);
+      if (payload.postalCode || payload.description) {
+        setStep(2);
+      }
+    },
+    [onSelectOffer]
+  );
+
+  useEffect(() => {
+    if (prefill && (prefill.postalCode || prefill.description || prefill.offer || prefill.partnerCode)) {
+      applyPrefill(prefill);
+    }
+  }, [prefill, applyPrefill]);
 
   const activeOffer = useMemo(() => OFFER_CATALOG[selectedOffer], [selectedOffer]);
 
@@ -330,6 +391,9 @@ export function PhotoQuoteWidget({
       id="quote-intake"
       className="bg-white/95 backdrop-blur-xl text-nordic-navy p-6 sm:p-8 shadow-2xl border border-nordic-gold/30"
     >
+      <Suspense fallback={null}>
+        <IntakeQueryParamSync onQueryPrefill={applyPrefill} />
+      </Suspense>
       {/* Header & Step Progress */}
       <div className="flex items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-100">
         <div>
@@ -699,11 +763,22 @@ export function PhotoQuoteWidget({
                 id="intake-partner-code"
                 value={partnerCode}
                 onChange={(e) => setPartnerCode(e.target.value)}
-                placeholder="DSP-CPH-10"
+                placeholder="RELO-CPH"
                 className="h-10 rounded-none border-slate-200 bg-slate-50/50 text-xs uppercase"
               />
             </div>
           </div>
+
+          {partnerCode.trim().length >= 3 && (
+            <div className="bg-nordic-navy text-white p-3 text-[11px] flex items-center gap-2 border border-nordic-gold/40">
+              <Sparkles className="w-4 h-4 text-nordic-gold shrink-0" />
+              <span>
+                {lang === 'da'
+                  ? `Partnerkode ${partnerCode.trim().toUpperCase()} aktiv: Prioriteret 48-timers tid + gratis fotorapport ved aflevering.`
+                  : `Partner Priority Code ${partnerCode.trim().toUpperCase()} active: Guaranteed 48h slot + free Handover Photo Dossier.`}
+              </span>
+            </div>
+          )}
 
           <div className="bg-slate-50 border border-slate-200 p-3 flex items-start gap-2.5 text-[11px] text-slate-600">
             <ShieldCheck className="w-4 h-4 text-nordic-gold shrink-0 mt-0.5" />

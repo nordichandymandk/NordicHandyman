@@ -80,6 +80,28 @@ export function PartnersView({ lang = 'en' }: { lang?: Language }) {
                 </div>
               </div>
             </div>
+
+            <div className="bg-white/10 border border-nordic-gold/40 p-5 space-y-3">
+              <div className="text-[10px] font-bold uppercase tracking-[0.25em] text-nordic-gold">
+                {lang === 'da'
+                  ? 'Nul Bureaukrati · Partnerkode-Prøveforløb'
+                  : 'Zero-Red-Tape Partner Priority Code Trial'}
+              </div>
+              <p className="text-xs text-white/85 leading-relaxed">
+                {lang === 'da'
+                  ? 'Afprøv os på dine næste 2–3 indflytninger uden tung indkøbskontrakt først: få straks en aktiv partnerkode (f.eks. RELO-CPH), garanteret 48t booking-slot og gratis Før/Efter Fotodossier + SKAT-opdelt faktura.'
+                  : 'Test us on your next 2–3 arrivals with zero procurement paperwork upfront: get an instant priority partner code (e.g., RELO-CPH), guaranteed 48h slot access, and a complimentary Handover-Ready Photo Dossier + SKAT-split invoice.'}
+              </p>
+              <Link
+                href="/dossier/sample"
+                className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-nordic-gold hover:text-white underline underline-offset-4"
+              >
+                <FileCheck2 className="w-3.5 h-3.5" />
+                {lang === 'da'
+                  ? 'Se Eksempel: Afleveringsdossier & SKAT-Opdelt Faktura'
+                  : 'Preview Handover-Ready Dossier & SKAT Split Invoice'}
+              </Link>
+            </div>
           </div>
 
           <div className="lg:col-span-5 bg-white text-nordic-navy p-8 shadow-2xl border border-nordic-gold/30">

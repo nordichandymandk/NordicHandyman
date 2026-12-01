@@ -5,13 +5,18 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Clock } from 'lucide-react';
 import { useLanguage } from '@/components/language-provider';
-import { PhotoQuoteWidget } from '@/components/photo-quote-widget';
+import {
+  PhotoQuoteWidget,
+  type IntakePrefillPayload,
+} from '@/components/photo-quote-widget';
 import { OffersShowcase } from '@/components/offers-showcase';
+import { ServiceCoverageSection } from '@/components/service-coverage-section';
 import type { Language, OfferType } from '@/lib/offers';
 import { translations } from '@/lib/translations';
 
 export function HomeInteractive({ forcedLang }: { forcedLang?: Language }) {
   const [selectedOffer, setSelectedOffer] = useState<OfferType>('move_in');
+  const [prefillPayload, setPrefillPayload] = useState<IntakePrefillPayload | null>(null);
   const { lang: contextLang } = useLanguage();
   const lang = forcedLang ?? contextLang;
   const t = translations[lang];
@@ -93,20 +98,28 @@ export function HomeInteractive({ forcedLang }: { forcedLang?: Language }) {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="#offers"
-                  className="inline-flex items-center border border-white/30 px-6 py-3 text-[10px] font-bold uppercase tracking-[0.25em] text-white hover:border-nordic-gold hover:text-nordic-gold transition-colors"
+                  className="inline-flex items-center border border-white/30 px-5 py-3 text-[10px] font-bold uppercase tracking-[0.22em] text-white hover:border-nordic-gold hover:text-nordic-gold transition-colors"
                 >
                   {t.hero.ctaExplore}
                 </Link>
                 <Link
-                  href={lang === 'da' ? '/da/relocation-partnere' : '/en/relocation-partners'}
-                  className="inline-flex items-center border border-nordic-gold/50 bg-nordic-gold/10 px-6 py-3 text-[10px] font-bold uppercase tracking-[0.25em] text-nordic-gold hover:bg-nordic-gold hover:text-white transition-colors"
+                  href={lang === 'da' ? '/da/depositum-tjek' : '/en/deposit-check'}
+                  className="inline-flex items-center border border-nordic-gold/50 bg-nordic-gold/10 px-5 py-3 text-[10px] font-bold uppercase tracking-[0.22em] text-nordic-gold hover:bg-nordic-gold hover:text-white transition-colors"
                 >
                   {lang === 'da'
-                    ? 'Relocation-partnere (48–72t SLA)'
-                    : 'Relocation Partners (48–72h SLA)'}
+                    ? 'Gratis Depositum-Tjek'
+                    : 'Free Deposit Risk Check'}
+                </Link>
+                <Link
+                  href={lang === 'da' ? '/da/relocation-partnere' : '/en/relocation-partners'}
+                  className="inline-flex items-center border border-white/25 px-5 py-3 text-[10px] font-bold uppercase tracking-[0.22em] text-white/90 hover:border-nordic-gold hover:text-nordic-gold transition-colors"
+                >
+                  {lang === 'da'
+                    ? 'Relocation-partnere'
+                    : 'Relocation Partners'}
                 </Link>
               </div>
             </div>
@@ -116,6 +129,7 @@ export function HomeInteractive({ forcedLang }: { forcedLang?: Language }) {
                 selectedOffer={selectedOffer}
                 onSelectOffer={setSelectedOffer}
                 forcedLang={forcedLang}
+                prefill={prefillPayload}
               />
             </div>
           </div>
@@ -124,6 +138,20 @@ export function HomeInteractive({ forcedLang }: { forcedLang?: Language }) {
 
       {/* Three Flagship Fixed-Price Packages & Retainers */}
       <OffersShowcase onSelectOffer={setSelectedOffer} forcedLang={forcedLang} />
+
+      {/* Three Non-Overlapping Interactive Copenhagen Service Coverage Cards */}
+      <ServiceCoverageSection
+        forcedLang={forcedLang}
+        onPrefillZone={(zone) => {
+          setSelectedOffer(zone.offer);
+          setPrefillPayload({
+            offer: zone.offer,
+            postalCode: zone.postalCode,
+            description: zone.notePrefix,
+            nonce: Date.now(),
+          });
+        }}
+      />
     </>
   );
 }

@@ -41,8 +41,8 @@ export const translations = {
       },
     },
     services: {
-      title: 'Ekspertise',
-      subtitle: 'Vores Eksklusive Tjenester',
+      title: 'Fagområder',
+      subtitle: 'Hvad Vi Hjælper Med',
       viewAll: 'Se alle ydelser',
       items: {
         propertyCare: {
@@ -359,8 +359,8 @@ export const translations = {
       },
     },
     services: {
-      title: 'Expertise',
-      subtitle: 'Our Exclusive Services',
+      title: 'Core Trades',
+      subtitle: 'What We Handle in Copenhagen',
       viewAll: 'View all services',
       items: {
         propertyCare: {

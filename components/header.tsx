@@ -15,7 +15,7 @@ export function Header() {
     <nav className="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-5 xl:gap-8">
             <Link href="/" className="flex items-center shrink-0">
               <Image
                 src="/images/Nordic Handyman Logo.png"
@@ -25,7 +25,7 @@ export function Header() {
                 className="h-10 w-auto"
               />
             </Link>
-            <div className="hidden lg:flex items-center gap-6">
+            <div className="hidden lg:flex items-center gap-4 xl:gap-6 whitespace-nowrap">
               <Link
                 href={lang === 'da' ? '/da/handyman-koebenhavn' : '/en/handyman-copenhagen'}
                 className={`text-[10px] font-bold tracking-[0.18em] hover:text-nordic-gold transition-colors uppercase ${
@@ -69,6 +69,14 @@ export function Header() {
                 }`}
               >
                 {lang === 'da' ? 'Områder' : 'Areas'}
+              </Link>
+              <Link
+                href={lang === 'da' ? '/da/depositum-tjek' : '/en/deposit-check'}
+                className={`text-[10px] font-bold tracking-[0.18em] hover:text-nordic-gold transition-colors uppercase ${
+                  pathname?.includes('deposit') ? 'text-nordic-gold' : 'text-nordic-navy'
+                }`}
+              >
+                {lang === 'da' ? 'Depositum-Tjek' : 'Deposit Check'}
               </Link>
               <Link
                 href="/guides"

@@ -93,12 +93,14 @@ export function HomeView({ forcedLang }: { forcedLang?: Language }) {
           { href: '/da/istandsaettelse-flyttesyn-koebenhavn', title: 'Istandsættelse & Flyttesyn København' },
           { href: '/da/ejendomsservice-erhverv-koebenhavn', title: 'Ejendomsservice Erhverv København' },
           { href: '/da/relocation-partnere', title: 'Relocation-partnere & HR (48–72t SLA)' },
+          { href: '/da/depositum-tjek', title: 'Gratis Depositum-Tjek (60 sek.)' },
         ]
       : [
           { href: '/en/handyman-copenhagen', title: 'English-Speaking Handyman & IKEA Assembly' },
           { href: '/en/move-out-deposit-copenhagen', title: 'Move-Out Repairs & Flyttesyn Deposit Prep' },
           { href: '/en/office-maintenance-copenhagen', title: 'Office & Landlord Monthly Retainers' },
           { href: '/en/relocation-partners', title: 'Relocation Agencies & Corporate HR' },
+          { href: '/en/deposit-check', title: 'Free Flyttesyn Deposit Risk Calculator' },
         ];
 
   const localAreas = [
@@ -129,6 +131,20 @@ export function HomeView({ forcedLang }: { forcedLang?: Language }) {
         lang === 'da'
           ? 'Handyman vs. Autoriseret El & VVS i Danmark: Hvad kræver autorisation?'
           : 'Handyman vs. Autoriseret El & VVS in Denmark: Legal Rules',
+    },
+    {
+      href: '/guides/servicefradrag-denmark-expats',
+      label:
+        lang === 'da'
+          ? 'Servicefradrag 2026 (18.300 DKK) & SKAT-Opdelt Faktura for Tilflyttere'
+          : '2026 Servicefradrag & Håndværkerfradrag Guide for Expats',
+    },
+    {
+      href: '/dossier/sample',
+      label:
+        lang === 'da'
+          ? 'Eksempel: Afleveringsdossier med Før/Efter-Fotos & SKAT Split'
+          : 'Sample: Handover-Ready Photo Dossier & SKAT Split Invoice',
     },
   ];
 
