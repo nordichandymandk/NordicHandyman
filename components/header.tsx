@@ -15,8 +15,8 @@ export function Header() {
     <nav className="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
-          <div className="flex items-center gap-10">
-            <Link href="/" className="flex items-center">
+          <div className="flex items-center gap-8">
+            <Link href="/" className="flex items-center shrink-0">
               <Image
                 src="/images/Nordic Handyman Logo.png"
                 alt="Nordic Handyman"
@@ -25,46 +25,72 @@ export function Header() {
                 className="h-10 w-auto"
               />
             </Link>
-            <div className="hidden lg:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-6">
               <Link
-                href="/#offers"
-                className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase"
-              >
-                {t.nav.packages}
-              </Link>
-              <Link
-                href="/#quote-intake"
-                className="text-[10px] font-bold tracking-[0.2em] text-nordic-navy hover:text-nordic-gold transition-colors uppercase"
-              >
-                {t.nav.photoQuote}
-              </Link>
-              <Link
-                href="/services/ejendomspleje"
-                className={`text-[10px] font-bold tracking-[0.2em] hover:text-nordic-gold transition-colors uppercase ${
-                  pathname === '/services/ejendomspleje' ? 'text-nordic-gold' : 'text-nordic-navy'
+                href={lang === 'da' ? '/da/handyman-koebenhavn' : '/en/handyman-copenhagen'}
+                className={`text-[10px] font-bold tracking-[0.18em] hover:text-nordic-gold transition-colors uppercase ${
+                  pathname?.includes('handyman') ? 'text-nordic-gold' : 'text-nordic-navy'
                 }`}
               >
-                {t.nav.propertyCare}
+                {lang === 'da' ? 'Indflytning' : 'Move-In Setup'}
               </Link>
               <Link
-                href="/services/flytning"
-                className={`text-[10px] font-bold tracking-[0.2em] hover:text-nordic-gold transition-colors uppercase ${
-                  pathname === '/services/flytning' ? 'text-nordic-gold' : 'text-nordic-navy'
+                href={
+                  lang === 'da'
+                    ? '/da/istandsaettelse-flyttesyn-koebenhavn'
+                    : '/en/move-out-deposit-copenhagen'
+                }
+                className={`text-[10px] font-bold tracking-[0.18em] hover:text-nordic-gold transition-colors uppercase ${
+                  pathname?.includes('flyttesyn') || pathname?.includes('move-out')
+                    ? 'text-nordic-gold'
+                    : 'text-nordic-navy'
                 }`}
               >
-                {t.nav.moving}
+                {lang === 'da' ? 'Flyttesyn' : 'Move-Out'}
               </Link>
               <Link
-                href="/partners"
-                className={`text-[10px] font-bold tracking-[0.2em] hover:text-nordic-gold transition-colors uppercase ${
-                  pathname === '/partners' ? 'text-nordic-gold' : 'text-nordic-navy'
+                href={
+                  lang === 'da'
+                    ? '/da/ejendomsservice-erhverv-koebenhavn'
+                    : '/en/office-maintenance-copenhagen'
+                }
+                className={`text-[10px] font-bold tracking-[0.18em] hover:text-nordic-gold transition-colors uppercase ${
+                  pathname?.includes('erhverv') || pathname?.includes('office')
+                    ? 'text-nordic-gold'
+                    : 'text-nordic-navy'
                 }`}
               >
-                {lang === 'da' ? 'Relocation Partnere' : 'Relocation Partners'}
+                {lang === 'da' ? 'Erhverv' : 'Office Retainers'}
+              </Link>
+              <Link
+                href="/areas"
+                className={`text-[10px] font-bold tracking-[0.18em] hover:text-nordic-gold transition-colors uppercase ${
+                  pathname?.startsWith('/areas') ? 'text-nordic-gold' : 'text-nordic-navy'
+                }`}
+              >
+                {lang === 'da' ? 'Områder' : 'Areas'}
+              </Link>
+              <Link
+                href="/guides"
+                className={`text-[10px] font-bold tracking-[0.18em] hover:text-nordic-gold transition-colors uppercase ${
+                  pathname?.startsWith('/guides') ? 'text-nordic-gold' : 'text-nordic-navy'
+                }`}
+              >
+                Guides
+              </Link>
+              <Link
+                href={lang === 'da' ? '/da/relocation-partnere' : '/en/relocation-partners'}
+                className={`text-[10px] font-bold tracking-[0.18em] hover:text-nordic-gold transition-colors uppercase ${
+                  pathname?.includes('relocation') || pathname === '/partners'
+                    ? 'text-nordic-gold'
+                    : 'text-nordic-navy'
+                }`}
+              >
+                {lang === 'da' ? 'Partnere' : 'Partners'}
               </Link>
             </div>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => setLang(lang === 'da' ? 'en' : 'da')}
@@ -76,7 +102,7 @@ export function Header() {
             <Link href="/#quote-intake">
               <Button
                 variant="outline"
-                className="hidden sm:flex border-nordic-navy text-nordic-navy hover:bg-nordic-navy hover:text-white rounded-none px-7 h-11 uppercase tracking-widest text-[10px] font-bold transition-all duration-500"
+                className="hidden sm:flex border-nordic-navy text-nordic-navy hover:bg-nordic-navy hover:text-white rounded-none px-6 h-11 uppercase tracking-widest text-[10px] font-bold transition-all duration-500"
               >
                 {t.nav.requestConsultation}
               </Button>

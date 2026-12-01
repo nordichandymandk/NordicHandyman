@@ -11,9 +11,9 @@ export function Footer() {
   return (
     <footer className="bg-white text-nordic-navy py-28 px-6 border-t border-slate-100">
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-12 gap-16 mb-20">
-          <div className="md:col-span-5">
-            <Link href="/" className="inline-block mb-10">
+        <div className="grid md:grid-cols-12 gap-14 mb-16">
+          <div className="md:col-span-4">
+            <Link href="/" className="inline-block mb-8">
               <Image
                 src="/images/Nordic Handyman Logo.png"
                 alt="Nordic Handyman"
@@ -21,20 +21,20 @@ export function Footer() {
                 height={50}
               />
             </Link>
-            <p className="text-slate-500 font-light text-base max-w-md leading-relaxed mb-8">
+            <p className="text-slate-500 font-light text-sm max-w-md leading-relaxed mb-8">
               {t.footer.about}
             </p>
-            <div className="flex gap-6">
+            <div className="flex gap-4">
               <Link
-                href="/partners"
-                className="w-11 h-11 border border-slate-200 flex items-center justify-center text-slate-400 hover:text-nordic-gold hover:border-nordic-gold transition-all duration-300"
+                href="/en/relocation-partners"
+                className="w-10 h-10 border border-slate-200 flex items-center justify-center text-slate-400 hover:text-nordic-gold hover:border-nordic-gold transition-all duration-300"
                 aria-label="Relocation Partners"
               >
                 <Globe className="w-4 h-4" />
               </Link>
               <Link
                 href="/terms"
-                className="w-11 h-11 border border-slate-200 flex items-center justify-center text-slate-400 hover:text-nordic-gold hover:border-nordic-gold transition-all duration-300"
+                className="w-10 h-10 border border-slate-200 flex items-center justify-center text-slate-400 hover:text-nordic-gold hover:border-nordic-gold transition-all duration-300"
                 aria-label="Terms and Insurance"
               >
                 <Shield className="w-4 h-4" />
@@ -42,62 +42,123 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="md:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-10">
-            <div className="space-y-6">
-              <h5 className="text-[11px] uppercase tracking-[0.4em] font-bold text-nordic-gold">
-                Navigation
+          <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
+            <div className="space-y-4">
+              <h5 className="text-[11px] uppercase tracking-[0.35em] font-bold text-nordic-gold">
+                {lang === 'da' ? 'Ydelser' : 'Services'}
               </h5>
-              <ul className="space-y-4 text-xs font-bold uppercase tracking-[0.18em] text-nordic-navy/70">
+              <ul className="space-y-3 text-xs font-semibold text-nordic-navy/75">
                 <li>
-                  <Link href="/#offers" className="hover:text-nordic-gold transition-colors">
-                    {lang === 'da' ? 'Pakker & Priser' : 'Packages & Pricing'}
+                  <Link href="/en/handyman-copenhagen" className="hover:text-nordic-gold">
+                    Handyman Copenhagen
                   </Link>
                 </li>
                 <li>
-                  <Link href="/partners" className="hover:text-nordic-gold transition-colors">
-                    {lang === 'da' ? 'Relocation Partnere' : 'Relocation Partners'}
+                  <Link href="/da/handyman-koebenhavn" className="hover:text-nordic-gold">
+                    Handyman København
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="hover:text-nordic-gold transition-colors">
-                    Services
+                  <Link href="/en/move-out-deposit-copenhagen" className="hover:text-nordic-gold">
+                    Move-Out Deposit Prep
                   </Link>
                 </li>
                 <li>
-                  <Link href="/om-os" className="hover:text-nordic-gold transition-colors">
-                    {lang === 'da' ? 'Om os' : 'About us'}
+                  <Link
+                    href="/da/istandsaettelse-flyttesyn-koebenhavn"
+                    className="hover:text-nordic-gold"
+                  >
+                    Flyttesyn København
                   </Link>
                 </li>
                 <li>
-                  <Link href="/kontakt" className="hover:text-nordic-gold transition-colors">
-                    {lang === 'da' ? 'Kontakt' : 'Contact'}
+                  <Link
+                    href="/da/ejendomsservice-erhverv-koebenhavn"
+                    className="hover:text-nordic-gold"
+                  >
+                    Ejendomsservice Erhverv
                   </Link>
                 </li>
               </ul>
             </div>
-            <div className="space-y-6">
-              <h5 className="text-[11px] uppercase tracking-[0.4em] font-bold text-nordic-gold">
-                {lang === 'da' ? 'Kontor & CVR' : 'Office & CVR'}
+
+            <div className="space-y-4">
+              <h5 className="text-[11px] uppercase tracking-[0.35em] font-bold text-nordic-gold">
+                {lang === 'da' ? 'Områder & Guides' : 'Areas & Guides'}
               </h5>
-              <p className="text-slate-500 text-sm font-light leading-loose font-sans">
-                Strandvejen 100<br />
-                2900 Hellerup<br />
-                Danmark<br />
-                CVR: 45009769
+              <ul className="space-y-3 text-xs font-semibold text-nordic-navy/75">
+                <li>
+                  <Link href="/areas/nordhavn-osterbro" className="hover:text-nordic-gold">
+                    Nordhavn & Østerbro
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/areas/frederiksberg-indre-by" className="hover:text-nordic-gold">
+                    Frederiksberg & Indre By
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/areas/hellerup-gentofte-lyngby" className="hover:text-nordic-gold">
+                    Hellerup, Gentofte & Lyngby
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/guides" className="hover:text-nordic-gold">
+                    Copenhagen Expat Guides
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/en/relocation-partners" className="hover:text-nordic-gold">
+                    Relocation Partners
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-4">
+              <h5 className="text-[11px] uppercase tracking-[0.35em] font-bold text-nordic-gold">
+                {lang === 'da' ? 'Selskab' : 'Company'}
+              </h5>
+              <ul className="space-y-3 text-xs font-semibold text-nordic-navy/75">
+                <li>
+                  <Link href="/om-os" className="hover:text-nordic-gold">
+                    {lang === 'da' ? 'Om os' : 'About us'}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/kontakt" className="hover:text-nordic-gold">
+                    {lang === 'da' ? 'Kontakt' : 'Contact'}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services" className="hover:text-nordic-gold">
+                    {lang === 'da' ? 'Alle pakker' : 'All packages'}
+                  </Link>
+                </li>
+              </ul>
+              <p className="text-slate-400 text-xs leading-relaxed pt-2">
+                Strandvejen 100
+                <br />
+                2900 Hellerup · CVR: 45009769
               </p>
             </div>
-            <div className="space-y-6 col-span-2 md:col-span-1">
-              <h5 className="text-[11px] uppercase tracking-[0.4em] font-bold text-nordic-gold">
+
+            <div className="space-y-4">
+              <h5 className="text-[11px] uppercase tracking-[0.35em] font-bold text-nordic-gold">
                 {lang === 'da' ? 'Direkte Kontakt' : 'Direct Contact'}
               </h5>
-              <p className="text-slate-500 text-sm font-light leading-loose font-sans">
-                <a href="tel:+4571873367" className="hover:text-nordic-gold">
+              <p className="text-slate-500 text-xs leading-loose font-sans">
+                <a href="tel:+4571873367" className="hover:text-nordic-gold block">
                   +45 71 87 33 67
                 </a>
-                <br />
-                <a href="mailto:kontakt@nordichandyman.dk" className="hover:text-nordic-gold">
+                <a href="mailto:kontakt@nordichandyman.dk" className="hover:text-nordic-gold block">
                   kontakt@nordichandyman.dk
                 </a>
+              </p>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                {lang === 'da'
+                  ? 'Dækningsområde: Storkøbenhavn, Nordhavn, Frederiksberg, Hellerup, Gentofte & Lyngby'
+                  : 'Service area: Copenhagen, Nordhavn, Frederiksberg, Hellerup, Gentofte & Lyngby'}
               </p>
             </div>
           </div>

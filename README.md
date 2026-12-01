@@ -1,12 +1,12 @@
 # Nordic Handyman
 
-Bilingual (Danish / English) property maintenance, fixed-price turnkey relocation, and operations platform built for Greater Copenhagen (`CVR: 45009769`).
+English & Danish handyman, move-in assembly, move-out flyttesyn prep, and monthly property maintenance platform built for Greater Copenhagen (`CVR: 45009769`).
 
 Live site: [nordichandyman.dk](https://www.nordichandyman.dk)
 
 ## Overview
 
-Nordic Handyman combines structured digital service intake with asset-light subcontractor dispatch for international expats, relocation agencies, private landlords, and boutique offices across Greater Copenhagen. Instead of ad-hoc email chains and slow manual estimating, the platform standardizes fixed-price turnkey packages, recurring monthly maintenance retainers, and AI-assisted photo-to-quote scoping with mandatory human-in-the-loop approval before quotes are issued.
+Nordic Handyman combines structured digital service intake with asset-light subcontractor dispatch for international expats, relocation agencies, private landlords, and boutique offices across Greater Copenhagen. Instead of ad-hoc email chains and slow manual estimating, the platform standardizes fixed-price move-in/move-out packages, monthly maintenance retainers, bilingual SEO landing pages (`/en/*`, `/da/*`, `/areas/*`, `/guides/*`), and AI-assisted photo-to-quote scoping with mandatory human approval.
 
 ### Core Offers
 

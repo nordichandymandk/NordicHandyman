@@ -47,18 +47,29 @@ const PRIORITY_ZONES = [
 ];
 
 export function PhotoQuoteWidget({
-  selectedOffer,
-  onSelectOffer,
+  selectedOffer: controlledOffer,
+  onSelectOffer: controlledOnSelectOffer,
+  initialOffer = 'move_in',
+  initialPostalCode = '',
+  forcedLang,
 }: {
-  selectedOffer: OfferType;
-  onSelectOffer: (offer: OfferType) => void;
+  selectedOffer?: OfferType;
+  onSelectOffer?: (offer: OfferType) => void;
+  initialOffer?: OfferType;
+  initialPostalCode?: string;
+  forcedLang?: 'da' | 'en';
 }) {
-  const { lang } = useLanguage();
+  const { lang: contextLang } = useLanguage();
+  const lang = forcedLang ?? contextLang;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const [internalOffer, setInternalOffer] = useState<OfferType>(initialOffer);
+  const selectedOffer = controlledOffer ?? internalOffer;
+  const onSelectOffer = controlledOnSelectOffer ?? setInternalOffer;
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [photos, setPhotos] = useState<PhotoPreview[]>([]);
-  const [postalCode, setPostalCode] = useState('');
+  const [postalCode, setPostalCode] = useState(initialPostalCode);
   const [description, setDescription] = useState('');
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');

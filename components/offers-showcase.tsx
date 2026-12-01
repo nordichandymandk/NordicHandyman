@@ -11,10 +11,13 @@ const FLAGSHIP_OFFERS: OfferType[] = ['move_in', 'move_out', 'retainer'];
 
 export function OffersShowcase({
   onSelectOffer,
+  forcedLang,
 }: {
   onSelectOffer: (offer: OfferType) => void;
+  forcedLang?: 'da' | 'en';
 }) {
-  const { lang } = useLanguage();
+  const { lang: contextLang } = useLanguage();
+  const lang = forcedLang ?? contextLang;
 
   const handleChoose = (offerId: OfferType) => {
     onSelectOffer(offerId);
