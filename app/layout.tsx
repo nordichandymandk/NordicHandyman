@@ -14,16 +14,16 @@ const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfa
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.nordichandyman.dk'),
-  title: 'Nordic Handyman — Bilingual Turnkey Property Care & Retainers | Greater Copenhagen',
+  title: 'Nordic Handyman — Tosproget ejendomspleje, fastprispakker & erhvervsaftaler | Storkøbenhavn',
   description:
-    'Fixed-price move-in packages, deposit-back flyttesyn prep, monthly office/landlord retainers, and 15-minute photo-to-quote scoping in Greater Copenhagen.',
+    'Indflytningsklare fastprispakker (inkl. moms), flyttesyn-klargøring, månedlige kontor-/udlejeraftaler (ekskl. moms) og 15-min. Photo-to-Quote i Storkøbenhavn. CVR: 45009769.',
   icons: {
     icon: '/images/Nordic Logo.png',
   },
   openGraph: {
-    title: 'Nordic Handyman — Bilingual Property Care & Turnkey Packages',
+    title: 'Nordic Handyman — Tosproget ejendomspleje & fastprispakker i Storkøbenhavn',
     description:
-      'Fixed-price bilingual property care and recurring maintenance retainers in Copenhagen, Frederiksberg, Nordhavn, Lyngby, and Hellerup.',
+      'Fastprispakker og månedlige vedligeholdelsesaftaler på dansk og engelsk i København, Frederiksberg, Nordhavn, Lyngby og Hellerup.',
     images: [{ url: '/images/Hero section Cover - Nordic handyman .jpg' }],
   },
 };

@@ -23,6 +23,7 @@ const locations = [
   { name: 'Klampenborg', coords: [55.7749, 12.5886] },
   { name: 'Strandvejen', coords: [55.8200, 12.5700] },
   { name: 'Charlottenlund', coords: [55.7523, 12.5816] },
+  { name: 'Lyngby', coords: [55.7704, 12.5038] },
   { name: 'Hellerup', coords: [55.7337, 12.5786] },
   { name: 'Nordhavn', coords: [55.7096, 12.5925] },
   { name: 'Østerbro', coords: [55.7032, 12.5721] },

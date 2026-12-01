@@ -279,7 +279,7 @@ export const translations = {
       }
     },
     footer: {
-      about: 'Eksklusiv ejendomspleje og concierge-service til private hjem, ambassader og internationale organisationer i Storkøbenhavn og Nordsjælland.',
+      about: 'Tosproget ejendomspleje, fastprispakker og månedlige vedligeholdelsesaftaler til expats, relocation-bureauer, kontorer og udlejere i Storkøbenhavn (København, Frederiksberg, Nordhavn, Lyngby & Hellerup).',
       rights: 'Alle rettigheder forbeholdes. CVR: 45009769',
     },
     process: {
@@ -309,12 +309,12 @@ export const translations = {
       ]
     },
     serviceMap: {
-      title: 'Vores Område',
-      subtitle: 'Eksklusive Adresser Vi Varetager',
-      description: 'Vi opererer primært langs den nordsjællandske guldkyst og i Københavns mest eftertragtede kvarterer.',
-      badge: 'Luxury Service Available',
+      title: 'Vores Dækningsområde',
+      subtitle: 'Storkøbenhavn & Nordhavn–Hellerup-korridoren',
+      description: 'Vi betjener hele Storkøbenhavn — med fast prioritetsdækning i København K, Østerbro/Nordhavn, Frederiksberg, Lyngby, Hellerup og langs Strandvejen.',
+      badge: '48–72t SLA Tilgængelig',
       legendTitle: 'Aktiv Servicezone',
-      legendText: 'Dækker hele kyststrækningen\nfra København til Rungsted',
+      legendText: 'København · Frederiksberg\nNordhavn · Lyngby · Hellerup',
     }
   },
   en: {
@@ -597,7 +597,7 @@ export const translations = {
       }
     },
     footer: {
-      about: 'Exclusive property care and concierge service for private homes, embassies, and international organizations in Greater Copenhagen and North Zealand.',
+      about: 'Bilingual property care, fixed-price turnkey packages, and monthly retainers for expats, relocation agencies, boutique offices, and landlords across Greater Copenhagen.',
       rights: 'All rights reserved. CVR: 45009769',
     },
     process: {
@@ -627,12 +627,12 @@ export const translations = {
       ]
     },
     serviceMap: {
-      title: 'Our Territory',
-      subtitle: 'Exclusive Addresses We Service',
-      description: 'We operate primarily along the North Zealand "Gold Coast" and in Copenhagen\'s most coveted neighborhoods.',
-      badge: 'Luxury Service Available',
+      title: 'Service Coverage',
+      subtitle: 'Greater Copenhagen & Nordhavn–Hellerup Corridor',
+      description: 'Priority 48–72h coverage across Copenhagen K, Østerbro/Nordhavn, Frederiksberg, Lyngby, Hellerup, and Strandvejen.',
+      badge: '48–72h SLA Available',
       legendTitle: 'Active Service Zone',
-      legendText: 'Covers the entire coastline\nfrom Copenhagen to Rungsted',
+      legendText: 'Copenhagen · Frederiksberg\nNordhavn · Lyngby · Hellerup',
     }
   }
 };

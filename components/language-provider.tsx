@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { translations } from '@/lib/translations';
 
 type Language = 'da' | 'en';
@@ -17,6 +17,14 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [lang, setLang] = useState<Language>('da');
 
   const t = translations[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title =
+      lang === 'da'
+        ? 'Nordic Handyman — Tosproget ejendomspleje, fastprispakker & erhvervsaftaler | Storkøbenhavn'
+        : 'Nordic Handyman — Bilingual Turnkey Property Care & Retainers | Greater Copenhagen';
+  }, [lang]);
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>

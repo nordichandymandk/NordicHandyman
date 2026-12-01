@@ -24,6 +24,14 @@ export const intakeFieldsSchema = z
       .trim()
       .regex(/^\d{4}$/, 'Postal code must be 4 digits (e.g. 2100, 2900, 1000).'),
     language: z.enum(['da', 'en']).default('da'),
+    billingMode: z.enum(['b2c_inkl_moms', 'b2b_ekskl_moms']).optional(),
+    partnerCode: z
+      .string()
+      .trim()
+      .max(40)
+      .optional()
+      .default('')
+      .transform((v) => v.toUpperCase().replace(/[^A-Z0-9_-]/g, '')),
     contactName: z.string().trim().min(2, 'Please provide your name.').max(120),
     contactEmail: z
       .string()
@@ -123,6 +131,23 @@ export const leadPayloadSchema = z
   );
 
 export type LeadPayloadInput = z.infer<typeof leadPayloadSchema>;
+
+export const partnerInquirySchema = z.object({
+  agencyName: z.string().trim().min(2, 'Please provide your agency or company name.').max(160),
+  contactName: z.string().trim().min(2, 'Please provide a contact name.').max(120),
+  contactEmail: z.string().trim().email('Please provide a valid work email.'),
+  contactPhone: z.string().trim().max(40).optional().default(''),
+  monthlyVolume: z.enum(['1-4', '5-10', '11-20', '20+']).default('5-10'),
+  preferredCode: z
+    .string()
+    .trim()
+    .max(32)
+    .optional()
+    .default('')
+    .transform((v) => v.toUpperCase().replace(/[^A-Z0-9_-]/g, '')),
+  notes: z.string().trim().max(2000).optional().default(''),
+  language: z.enum(['da', 'en']).default('en'),
+});
 
 export const approveQuoteSchema = z.object({
   approvedPriceDkk: z.number().finite().positive().max(250000),

@@ -1,7 +1,9 @@
 import { z } from 'zod';
 import {
+  formatVatLabel,
   getOfferDefinition,
   isGreaterCopenhagenPostalCode,
+  type BillingMode,
   type Language,
   type OfferType,
 } from '@/lib/offers';
@@ -88,13 +90,22 @@ const VVS_PATTERNS: RegExp[] = [
   /\btoilet\s*install/i,
 ];
 
+const LARGE_VOLUME_PATTERNS: RegExp[] = [
+  /\b([5-9]|1\d|2\d)\s*(pax|wardrobes?|skabe|garderober|curtain|gardiner|rooms?|værelser)\b/i,
+  /\b(1[0-9]{2}|[2-9][0-9]{2})\s*(m2|kvm|sqm)\b/i,
+  /\bhele\s*(lejligheden|huset|villaen)\b/i,
+  /\bentire\s*(apartment|house|villa)\b/i,
+];
+
 export function detectComplianceGuardrails(text: string): {
   requiresAuthorizedEl: boolean;
   requiresAuthorizedVvs: boolean;
+  exceedsBaseTierCap: boolean;
   complianceFlags: string[];
 } {
   const requiresAuthorizedEl = ELECTRICAL_PATTERNS.some((rx) => rx.test(text));
   const requiresAuthorizedVvs = VVS_PATTERNS.some((rx) => rx.test(text));
+  const exceedsBaseTierCap = LARGE_VOLUME_PATTERNS.some((rx) => rx.test(text));
   const complianceFlags: string[] = [];
 
   if (requiresAuthorizedEl) {
@@ -107,8 +118,13 @@ export function detectComplianceGuardrails(text: string): {
       'DANISH_COMPLIANCE_VVS: Potential pressurized water, drainage, heating, or gas work detected — route via partnered autoriseret VVS-installatør.'
     );
   }
+  if (exceedsBaseTierCap) {
+    complianceFlags.push(
+      'SCOPE_CAP_WARNING: Volume/area appears to exceed base tier cap (4h/6 items or 60 m²) — verify multi-day/custom pricing before confirming.'
+    );
+  }
 
-  return { requiresAuthorizedEl, requiresAuthorizedVvs, complianceFlags };
+  return { requiresAuthorizedEl, requiresAuthorizedVvs, exceedsBaseTierCap, complianceFlags };
 }
 
 function finalizeBrief(
@@ -150,6 +166,8 @@ function buildDeterministicBrief(params: {
   offerType: OfferType;
   postalCode: string;
   language: Language;
+  billingMode: BillingMode;
+  partnerCode: string;
   contactName: string;
   description: string;
   photoCount: number;
@@ -157,6 +175,9 @@ function buildDeterministicBrief(params: {
   const offer = getOfferDefinition(params.offerType);
   const guardrails = detectComplianceGuardrails(params.description);
   const inZone = isGreaterCopenhagenPostalCode(params.postalCode);
+  const vatTreatment = params.billingMode === 'b2b_ekskl_moms' ? 'ekskl_moms' : 'inkl_moms';
+  const vatLabelDa = formatVatLabel(vatTreatment, 'da');
+  const vatLabelEn = formatVatLabel(vatTreatment, 'en');
 
   const lower = params.description.toLowerCase();
   const tasks: z.infer<typeof scopingTaskSchema>[] = [];
@@ -166,14 +187,14 @@ function buildDeterministicBrief(params: {
       {
         task: 'Mounting & hardware installation (TV, art, curtain rails)',
         trade: 'multi_trade',
-        estimatedHours: 2.5,
-        notes: 'Check wall type (concrete vs drywall) from photos.',
+        estimatedHours: guardrails.exceedsBaseTierCap ? 4.5 : 2.5,
+        notes: 'Verify wall substrate (concrete vs drywall) from photos.',
       },
       {
         task: 'Furniture/wardrobe assembly & lighting connection',
         trade: 'carpentry',
-        estimatedHours: 3.0,
-        notes: 'Standard lamp connections only unless autoriseret el flag triggered.',
+        estimatedHours: guardrails.exceedsBaseTierCap ? 5.0 : 2.0,
+        notes: 'Base tier capped at 4h / 6 tasks; escalate to extended package if larger.',
       }
     );
   } else if (params.offerType === 'move_out') {
@@ -181,25 +202,23 @@ function buildDeterministicBrief(params: {
       {
         task: 'Wall patching, sanding & touch-up / room painting',
         trade: 'painting',
-        estimatedHours: 6.0,
-        notes: 'Match Danish flyttesyn handover standard.',
+        estimatedHours: guardrails.exceedsBaseTierCap ? 10.0 : 5.5,
+        notes: 'Base tier covers up to 60 m² / 8h; adjust for larger apartments.',
       },
       {
         task: 'Bathroom silicone/grout refresh & fixture tightening',
         trade: 'multi_trade',
         estimatedHours: 2.5,
-        notes: 'Confirm wall/floor surface integrity on site.',
+        notes: 'Deliver before/after photo documentation for flyttesyn.',
       }
     );
   } else if (params.offerType === 'retainer') {
-    tasks.push(
-      {
-        task: 'Monthly preventative inspection & 48h ticket repairs',
-        trade: 'multi_trade',
-        estimatedHours: 4.0,
-        notes: 'Includes initial site baseline checklist.',
-      }
-    );
+    tasks.push({
+      task: 'Monthly preventative inspection & 48h ticket repairs',
+      trade: 'multi_trade',
+      estimatedHours: 4.0,
+      notes: 'Base retainer includes 4h/month; Growth includes 10h/month.',
+    });
   } else {
     tasks.push({
       task: 'Photo-scoped property maintenance & execution',
@@ -208,7 +227,7 @@ function buildDeterministicBrief(params: {
         : guardrails.requiresAuthorizedVvs
         ? 'authorized_vvs'
         : 'multi_trade',
-      estimatedHours: 3.5,
+      estimatedHours: 3.0,
       notes: 'Scope based on submitted description and photos.',
     });
   }
@@ -240,9 +259,13 @@ function buildDeterministicBrief(params: {
   }
 
   const totalHours = tasks.reduce((sum, item) => sum + item.estimatedHours, 0);
-  const materialsDkk = params.offerType === 'move_out' ? 1200 : params.offerType === 'move_in' ? 450 : 350;
+  const materialsDkk =
+    params.offerType === 'move_out' ? 1200 : params.offerType === 'move_in' ? 450 : 350;
 
   let recommended = offer.defaultRecommendedDkk;
+  if (guardrails.exceedsBaseTierCap) {
+    recommended = Math.round(offer.priceMaxDkk * 0.9);
+  }
   if (guardrails.requiresAuthorizedEl || guardrails.requiresAuthorizedVvs) {
     recommended = Math.min(offer.priceMaxDkk, recommended + 1200);
   }
@@ -250,29 +273,46 @@ function buildDeterministicBrief(params: {
     recommended += 600;
   }
 
+  // Convert display baseline if B2B ekskl. moms is selected on a B2C-listed offer
+  if (offer.vatTreatment === 'inkl_moms' && vatTreatment === 'ekskl_moms') {
+    recommended = Math.round((recommended / 1.25) / 50) * 50;
+  }
+
   const zoneNoteDa = inZone
-    ? `postnummer ${params.postalCode} (prioriteret zone i Storkøbenhavn)`
-    : `postnummer ${params.postalCode} (inkl. kørselstillæg uden for Storkøbenhavn)`;
+    ? `postnummer ${params.postalCode} (Storkøbenhavn)`
+    : `postnummer ${params.postalCode} (inkl. kørselstillæg)`;
   const zoneNoteEn = inZone
-    ? `postal code ${params.postalCode} (Greater Copenhagen priority zone)`
+    ? `postal code ${params.postalCode} (Greater Copenhagen)`
     : `postal code ${params.postalCode} (includes out-of-zone travel)`;
 
   const authSuffixDa =
     guardrails.requiresAuthorizedEl || guardrails.requiresAuthorizedVvs
-      ? ' Bemærk: Opgaven indeholder dele, der kræver autoriseret el/VVS-partner, hvilket er indregnet i vores koordinerede tilbud.'
+      ? ' Bemærk: Opgaven indeholder dele, der kræver autoriseret el/VVS-partner, hvilket koordineres direkte.'
       : '';
   const authSuffixEn =
     guardrails.requiresAuthorizedEl || guardrails.requiresAuthorizedVvs
-      ? ' Note: Your scope includes work requiring a licensed Danish autoriseret el/VVS partner, which we coordinate directly within this offer.'
+      ? ' Note: Your scope includes work requiring a licensed Danish autoriseret el/VVS partner, which we coordinate directly.'
       : '';
+
+  const partnerSuffixDa = params.partnerCode
+    ? ` (Relocation partnerkode registreret: ${params.partnerCode})`
+    : '';
+  const partnerSuffixEn = params.partnerCode
+    ? ` (Relocation partner code noted: ${params.partnerCode})`
+    : '';
 
   const greetingName = params.contactName || 'kunde';
 
   const draftQuoteDa = [
     `Hej ${greetingName},`,
     '',
-    `Tak for din henvendelse og de ${params.photoCount} vedhæftede fotos for ${offer.da.name} i ${zoneNoteDa}.`,
-    `Baseret på din beskrivelse foreslår vi en fast pris på ${recommended.toLocaleString('da-DK')} DKK${offer.billingUnit === 'monthly' ? '/md.' : ''} inkl. standardbeslag/materialer og koordineret udførelse på ét samlet besøg (estimat ca. ${totalHours} timer).${authSuffixDa}`,
+    `Tak for din henvendelse og de ${params.photoCount} vedhæftede fotos for ${offer.da.name} i ${zoneNoteDa}.${partnerSuffixDa}`,
+    `Afgrænsning: ${offer.da.scopeCap}`,
+    `Baseret på din beskrivelse foreslår vi en fast pris på ${recommended.toLocaleString(
+      'da-DK'
+    )} DKK ${vatLabelDa}${
+      offer.billingUnit === 'monthly' ? '/md.' : ''
+    } inkl. standardbeslag/materialer og koordineret udførelse inden for 48–72 timer (estimat ca. ${totalHours} timer).${authSuffixDa}`,
     '',
     'Svar blot på denne besked for at bekræfte foretrukket dato, så booker vi vores tosprogede team.',
     '',
@@ -283,10 +323,15 @@ function buildDeterministicBrief(params: {
   const draftQuoteEn = [
     `Hi ${params.contactName || 'there'},`,
     '',
-    `Thank you for your request and ${params.photoCount} photo(s) for ${offer.en.name} in ${zoneNoteEn}.`,
-    `Based on your scope, our recommended fixed price is ${recommended.toLocaleString('en-US')} DKK${offer.billingUnit === 'monthly' ? '/month' : ''} including standard hardware/materials and coordinated bilingual execution (estimated ~${totalHours} hours).${authSuffixEn}`,
+    `Thank you for your request and ${params.photoCount} photo(s) for ${offer.en.name} in ${zoneNoteEn}.${partnerSuffixEn}`,
+    `Scope boundary: ${offer.en.scopeCap}`,
+    `Based on your notes, our recommended fixed price is ${recommended.toLocaleString(
+      'en-US'
+    )} DKK ${vatLabelEn}${
+      offer.billingUnit === 'monthly' ? '/month' : ''
+    } including standard hardware/materials and bilingual execution within 48–72 hours (estimated ~${totalHours} hours).${authSuffixEn}`,
     '',
-    'Simply reply with your preferred window and we will confirm your booking.',
+    'Simply reply with your preferred window and we will lock in your slot.',
     '',
     'Best regards,',
     'Nordic Handyman (CVR: 45009769)',
@@ -315,28 +360,41 @@ function buildDeterministicBrief(params: {
 function buildScopingPrompt(params: {
   offerType: OfferType;
   postalCode: string;
+  billingMode: BillingMode;
+  partnerCode: string;
   description: string;
   contactName: string;
 }): string {
   const offer = getOfferDefinition(params.offerType);
+  const vatLabel =
+    params.billingMode === 'b2b_ekskl_moms'
+      ? 'excl. VAT (ekskl. moms)'
+      : 'incl. 25% Danish VAT (inkl. moms)';
+
   return [
     'You are the internal operations estimator for Nordic Handyman in Greater Copenhagen (CVR: 45009769).',
     'Inspect the customer notes and attached photos and return ONLY valid JSON matching the exact schema below.',
     '',
     `Selected offer: ${offer.id} (${offer.en.name}, typical band ${offer.priceMinDkk}-${offer.priceMaxDkk} DKK ${offer.billingUnit})`,
+    `Scope cap rule: ${offer.en.scopeCap}`,
+    `Billing VAT mode: ${vatLabel}`,
+    params.partnerCode ? `Partner referral code: ${params.partnerCode}` : '',
     `Postal code: ${params.postalCode}`,
     `Customer name: ${params.contactName}`,
     `Customer note: ${params.description}`,
     '',
-    'Danish Compliance Guardrails:',
+    'Pricing & Danish Compliance Guardrails:',
+    '- Protect 35-45% gross margin. If photos/notes exceed the base tier cap (e.g., >4h, >6 items, many wardrobes, >60 m²), price accordingly above the base tier.',
+    '- Always label prices explicitly with "inkl. moms" (DA) / "incl. VAT (inkl. moms)" (EN) for consumer jobs, or "ekskl. moms" (DA) / "excl. VAT (ekskl. moms)" (EN) for B2B.',
     '- Set requiresAuthorizedEl=true if photos/notes suggest fixed electrical installation, fusebox/eltavle, new wiring/outlets, wet-zone electrical, EV charger, or recessed spots.',
     '- Set requiresAuthorizedVvs=true if photos/notes suggest concealed plumbing, pressurized water pipes, drainage/kloak, district heating/fjernvarme, gas, or wetroom membrane.',
-    '- Target 35-45% gross margin; price competitively and clearly in DKK.',
     '- Write polite, ready-to-send fixed-price quotes in BOTH Danish (draftQuoteDa) and English (draftQuoteEn).',
     '',
     'Required JSON shape:',
     '{"taskBreakdown":[{"task":"string","trade":"multi_trade|carpentry|painting|cleaning|authorized_el|authorized_vvs","estimatedHours":number,"notes":"string"}],"estimatedHours":number,"estimatedMaterialsDkk":number,"suggestedPriceMinDkk":number,"suggestedPriceMaxDkk":number,"recommendedFixedPriceDkk":number,"requiresAuthorizedEl":boolean,"requiresAuthorizedVvs":boolean,"complianceFlags":["string"],"draftQuoteDa":"string","draftQuoteEn":"string"}',
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 function extractJsonObject(text: string): unknown {
@@ -441,6 +499,8 @@ export async function runPrivateAiScoping(params: {
   offerType: OfferType;
   postalCode: string;
   language: Language;
+  billingMode: BillingMode;
+  partnerCode: string;
   contactName: string;
   description: string;
   photos: ValidatedPhoto[];
@@ -471,6 +531,8 @@ export async function runPrivateAiScoping(params: {
     offerType: params.offerType,
     postalCode: params.postalCode,
     language: params.language,
+    billingMode: params.billingMode,
+    partnerCode: params.partnerCode,
     contactName: params.contactName,
     description: params.description,
     photoCount: params.photos.length,

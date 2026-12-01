@@ -10,9 +10,10 @@ Nordic Handyman combines structured digital service intake with asset-light subc
 
 ### Core Offers
 
-- **Move-In Ready Package (3.900 – 7.500 DKK):** Fixed-price bilingual single-visit setup covering TV/art mounting, curtain rails, wardrobe/furniture assembly, lighting installation, and minor adjustments.
-- **Deposit-Back Move-Out Refresh / Flyttesyn Prep (6.500 – 18.000 DKK):** Wall patching, touch-up painting, silicone/grout refresh, and fixture tightening designed to protect residential rental deposits.
-- **Monthly Office & Landlord Care Retainer (2.900 – 6.900 DKK/month):** Preventative inspections, 48-hour minor repairs, office/AV setups, and seasonal care for 10–60 person offices, private clinics, and multi-unit landlords.
+- **Move-In Ready Package (`3.900 – 7.500 DKK inkl. moms`):** Consumer-facing fixed-price single-visit setup (base tier capped at up to 4 hours / 6 mountings or assemblies with standard plugs/screws included) with 48–72h bilingual turnaround.
+- **Deposit-Back Move-Out Refresh / Flyttesyn Prep (`6.500 – 18.000 DKK inkl. moms`):** Base tier covers 1–2 rooms up to 60 m² / 8 hours (hole patching, touch-up painting, silicone refresh, hardware tightening) with before/after photo handover documentation.
+- **Monthly Office & Landlord Care Retainer (`2.900 – 6.900 DKK/md. ekskl. moms`):** B2B retainer (base tier 4h/month + quarterly preventative check + 48h ticket SLA; growth tier 10h/month) for 10–60 person offices, clinics, and landlords with 3–15 units.
+- **Relocation Agency Partner Program (`/partners`):** B2B2C workflow for Copenhagen Destination Service Providers (DSPs), HR desks, and incoming international staff (settling-in grant or agency invoicing, 48–72h SLA, photo-verified handover reports, and 10% partner referral code tracking).
 
 ## Tech Stack
 
@@ -26,7 +27,7 @@ Nordic Handyman combines structured digital service intake with asset-light subc
 
 The PostgreSQL schema in `supabase/migrations/` models both customer intake and operational dispatch:
 
-- **Intake & AI Scoping:** `leads`, `quote_requests` (postal zone, offer package, private Storage photo paths, AI task breakdown, estimated hours/materials, target subcontractor payout, Danish *autoriseret el/VVS* compliance flags, and bilingual quote drafts awaiting human approval).
+- **Intake & AI Scoping:** `leads`, `quote_requests` (postal zone, offer package, VAT `billing_mode`, `partner_code`, `notification_status`, private Storage photo paths, AI task breakdown, Danish *autoriseret el/VVS* compliance flags, and bilingual quote drafts), and `relocation_partners`.
 - **Operations & Subcontractor Dispatch:** `profiles`, `properties`, `professionals`, `professional_skills`, `service_categories`, `services`, `job_posts`, `bookings`, `messages`, `reviews`, `invoices`, and `earnings`.
 - **Security & Access Control:** Row Level Security (RLS) enabled across exposed tables, private `intake-photos` Storage bucket, and server-side Zod validation before persisting via `SUPABASE_SECRET_KEY`.
 

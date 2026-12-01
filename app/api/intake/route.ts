@@ -1,6 +1,8 @@
 import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { runPrivateAiScoping } from '@/lib/ai-scoping';
+import { notifyIntakeSubmission } from '@/lib/notifications';
+import { getOfferDefinition } from '@/lib/offers';
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from '@/lib/supabase-admin';
 import {
   intakeFieldsSchema,
@@ -28,6 +30,10 @@ export async function POST(request: Request) {
       offerType: String(formData.get('offerType') ?? ''),
       postalCode: String(formData.get('postalCode') ?? ''),
       language: String(formData.get('language') ?? 'da'),
+      billingMode: formData.get('billingMode')
+        ? String(formData.get('billingMode'))
+        : undefined,
+      partnerCode: String(formData.get('partnerCode') ?? ''),
       contactName: String(formData.get('contactName') ?? ''),
       contactEmail: String(formData.get('contactEmail') ?? ''),
       contactPhone: String(formData.get('contactPhone') ?? ''),
@@ -58,10 +64,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: validatedPhotos.error }, { status: 400 });
     }
 
+    const offer = getOfferDefinition(parsedFields.data.offerType);
+    const billingMode =
+      parsedFields.data.billingMode ||
+      (offer.vatTreatment === 'ekskl_moms' ? 'b2b_ekskl_moms' : 'b2c_inkl_moms');
+
     const supabase = getSupabaseAdmin();
     const requestId = crypto.randomUUID();
     const referenceCode = buildReferenceCode();
     const uploadedPaths: string[] = [];
+    const signedPhotoUrls: string[] = [];
 
     for (let i = 0; i < validatedPhotos.photos.length; i += 1) {
       const photo = validatedPhotos.photos[i];
@@ -84,15 +96,38 @@ export async function POST(request: Request) {
       }
 
       uploadedPaths.push(objectPath);
+      const { data: signed } = await supabase.storage
+        .from('intake-photos')
+        .createSignedUrl(objectPath, 3600);
+      if (signed?.signedUrl) {
+        signedPhotoUrls.push(signed.signedUrl);
+      }
     }
 
     const scoping = await runPrivateAiScoping({
       offerType: parsedFields.data.offerType,
       postalCode: parsedFields.data.postalCode,
       language: parsedFields.data.language,
+      billingMode,
+      partnerCode: parsedFields.data.partnerCode,
       contactName: parsedFields.data.contactName,
       description: parsedFields.data.description,
       photos: validatedPhotos.photos,
+    });
+
+    const notification = await notifyIntakeSubmission({
+      referenceCode,
+      offerType: parsedFields.data.offerType,
+      postalCode: parsedFields.data.postalCode,
+      language: parsedFields.data.language,
+      billingMode,
+      partnerCode: parsedFields.data.partnerCode,
+      contactName: parsedFields.data.contactName,
+      contactEmail: parsedFields.data.contactEmail,
+      contactPhone: parsedFields.data.contactPhone,
+      description: parsedFields.data.description,
+      signedPhotoUrls,
+      scoping,
     });
 
     const contactParts = [
@@ -106,8 +141,11 @@ export async function POST(request: Request) {
     const leadSummary = [
       `[${referenceCode}]`,
       `Postal: ${parsedFields.data.postalCode}`,
+      `Billing: ${billingMode}`,
+      parsedFields.data.partnerCode ? `Partner: ${parsedFields.data.partnerCode}` : '',
       `Photos: ${uploadedPaths.length}`,
       `Est: ${scoping.recommendedFixedPriceDkk} DKK`,
+      `Alert: ${notification.status}`,
       scoping.requiresAuthorizedEl ? 'FLAG:AUTORISERET_EL' : '',
       scoping.requiresAuthorizedVvs ? 'FLAG:AUTORISERET_VVS' : '',
       `Note: ${parsedFields.data.description}`,
@@ -141,6 +179,9 @@ export async function POST(request: Request) {
         offer_type: parsedFields.data.offerType,
         postal_code: parsedFields.data.postalCode,
         language: parsedFields.data.language,
+        billing_mode: billingMode,
+        partner_code: parsedFields.data.partnerCode,
+        notification_status: notification.status,
         contact_name: parsedFields.data.contactName,
         contact_email: parsedFields.data.contactEmail,
         contact_phone: parsedFields.data.contactPhone,
@@ -176,7 +217,6 @@ export async function POST(request: Request) {
         );
       }
 
-      // If quote_requests migration has not been applied yet, archive the private brief on the lead row
       if (leadRow?.id) {
         await supabase
           .from('leads')
@@ -185,6 +225,9 @@ export async function POST(request: Request) {
               referenceCode,
               offerType: parsedFields.data.offerType,
               postalCode: parsedFields.data.postalCode,
+              billingMode,
+              partnerCode: parsedFields.data.partnerCode,
+              notificationStatus: notification.status,
               photoPaths: uploadedPaths,
               scoping,
             })}`,
@@ -201,6 +244,8 @@ export async function POST(request: Request) {
         postalCode: parsedFields.data.postalCode,
         photoCount: uploadedPaths.length,
         estimatedResponseMinutes: 15,
+        notificationDispatched:
+          notification.status === 'sent' || notification.status === 'webhook_sent',
       },
       { status: 201 }
     );

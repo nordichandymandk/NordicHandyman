@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { notifyLeadSubmission } from '@/lib/notifications';
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from '@/lib/supabase-admin';
 import { leadPayloadSchema } from '@/lib/validation/intake';
 
@@ -42,7 +43,22 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unable to save inquiry.' }, { status: 500 });
     }
 
-    return NextResponse.json({ ok: true }, { status: 201 });
+    const notification = await notifyLeadSubmission({
+      source: parsed.data.source,
+      contactInfo: parsed.data.contact_info,
+      service: parsed.data.service,
+      language: parsed.data.language,
+      message: parsed.data.message,
+    });
+
+    return NextResponse.json(
+      {
+        ok: true,
+        notificationDispatched:
+          notification.status === 'sent' || notification.status === 'webhook_sent',
+      },
+      { status: 201 }
+    );
   } catch (err) {
     console.error('Leads route error:', err);
     return NextResponse.json({ error: 'Unexpected server error.' }, { status: 500 });

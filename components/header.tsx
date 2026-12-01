@@ -55,6 +55,14 @@ export function Header() {
                 {t.nav.moving}
               </Link>
               <Link
+                href="/partners"
+                className={`text-[10px] font-bold tracking-[0.2em] hover:text-nordic-gold transition-colors uppercase ${
+                  pathname === '/partners' ? 'text-nordic-gold' : 'text-nordic-navy'
+                }`}
+              >
+                {lang === 'da' ? 'Relocation Partnere' : 'Relocation Partners'}
+              </Link>
+              <Link
                 href="/om-os"
                 className={`text-[10px] font-bold tracking-[0.2em] hover:text-nordic-gold transition-colors uppercase ${
                   pathname === '/om-os' ? 'text-nordic-gold' : 'text-nordic-navy'

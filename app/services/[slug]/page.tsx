@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     title: `${serviceDa.name} | Nordic Handyman`,
     description: serviceDa.text,
     openGraph: {
-      title: `${serviceDa.name} - Eksklusiv Ejendomsservice`,
+      title: `${serviceDa.name} — Tosproget Ejendomspleje i Storkøbenhavn`,
       description: serviceDa.text,
       images: [`/images/${slug}-new.jpg`],
     },

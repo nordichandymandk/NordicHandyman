@@ -10,6 +10,7 @@ import {
   MapPin,
   ShieldCheck,
   Sparkles,
+  Tag,
   Upload,
   X,
 } from 'lucide-react';
@@ -17,7 +18,12 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useLanguage } from '@/components/language-provider';
-import { OFFER_CATALOG, OFFER_TYPES, type OfferType } from '@/lib/offers';
+import {
+  OFFER_CATALOG,
+  OFFER_TYPES,
+  type BillingMode,
+  type OfferType,
+} from '@/lib/offers';
 
 interface PhotoPreview {
   id: string;
@@ -57,10 +63,18 @@ export function PhotoQuoteWidget({
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [contactPhone, setContactPhone] = useState('');
+  const [billingMode, setBillingMode] = useState<BillingMode>('b2c_inkl_moms');
+  const [partnerCode, setPartnerCode] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [receipt, setReceipt] = useState<IntakeSuccess | null>(null);
 
   const activeOffer = useMemo(() => OFFER_CATALOG[selectedOffer], [selectedOffer]);
+
+  useEffect(() => {
+    setBillingMode(
+      activeOffer.vatTreatment === 'ekskl_moms' ? 'b2b_ekskl_moms' : 'b2c_inkl_moms'
+    );
+  }, [activeOffer.vatTreatment]);
 
   useEffect(() => {
     return () => {
@@ -174,6 +188,8 @@ export function PhotoQuoteWidget({
       payload.append('offerType', selectedOffer);
       payload.append('postalCode', postalCode.trim());
       payload.append('language', lang);
+      payload.append('billingMode', billingMode);
+      payload.append('partnerCode', partnerCode.trim());
       payload.append('contactName', contactName.trim());
       payload.append('contactEmail', contactEmail.trim());
       payload.append('contactPhone', contactPhone.trim());
@@ -207,8 +223,8 @@ export function PhotoQuoteWidget({
 
       toast.success(
         lang === 'da'
-          ? 'Modtaget! Vi udarbejder dit fastpristilbud nu.'
-          : 'Received! We are preparing your fixed-price quote now.'
+          ? 'Modtaget! Vores team er alarmeret og sender fastpristilbud hurtigst muligt.'
+          : 'Received! Our team has been alerted and will issue your fixed-price quote shortly.'
       );
     } catch (error) {
       const message =
@@ -231,6 +247,7 @@ export function PhotoQuoteWidget({
     setContactName('');
     setContactEmail('');
     setContactPhone('');
+    setPartnerCode('');
     setReceipt(null);
     setStep(1);
   };
@@ -253,8 +270,8 @@ export function PhotoQuoteWidget({
         </h3>
         <p className="text-sm text-slate-600 leading-relaxed mb-6">
           {lang === 'da'
-            ? 'Vores tosprogede team gennemgår dine billeder, tjekker om opgaven kræver autoriseret el/VVS, og sender et endeligt fastpristilbud inden for 15 minutter i åbningstiden.'
-            : 'Our bilingual operations lead is reviewing your photos, checking any Danish autoriseret el/VVS requirements, and preparing a clear fixed-price quote within 15 minutes during business hours.'}
+            ? 'Vores tosprogede team (kontakt@nordichandyman.dk) gennemgår dine billeder, tjekker evt. krav til autoriseret el/VVS og sender et skriftligt fastpristilbud inden for 15 minutter i åbningstiden.'
+            : 'Our bilingual operations lead (kontakt@nordichandyman.dk) is reviewing your photos, checking any Danish autoriseret el/VVS rules, and preparing a written fixed-price offer within 15 minutes during business hours.'}
         </p>
 
         <div className="bg-slate-50 border border-slate-200 p-5 space-y-2 text-xs mb-6">
@@ -303,7 +320,7 @@ export function PhotoQuoteWidget({
       className="bg-white/95 backdrop-blur-xl text-nordic-navy p-6 sm:p-8 shadow-2xl border border-nordic-gold/30"
     >
       {/* Header & Step Progress */}
-      <div className="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
+      <div className="flex items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-100">
         <div>
           <p className="text-[10px] uppercase tracking-[0.35em] text-nordic-gold font-bold flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5" />
@@ -352,31 +369,27 @@ export function PhotoQuoteWidget({
                   key={offerId}
                   type="button"
                   onClick={() => onSelectOffer(offerId)}
-                  className={`text-left p-4 border transition-all duration-300 ${
+                  className={`text-left p-3.5 border transition-all duration-300 ${
                     active
                       ? 'border-nordic-navy bg-nordic-navy text-white shadow-lg'
                       : 'border-slate-200 bg-slate-50/70 hover:border-nordic-gold text-nordic-navy'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span
-                      className={`text-[9px] font-bold uppercase tracking-[0.2em] ${
-                        active ? 'text-nordic-gold' : 'text-nordic-gold'
-                      }`}
-                    >
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-nordic-gold">
                       {copy.badge}
-                    </span>
-                    <span
-                      className={`text-[11px] font-semibold ${
-                        active ? 'text-white/90' : 'text-slate-600'
-                      }`}
-                    >
-                      {copy.priceLabel}
                     </span>
                   </div>
                   <div className="font-serif text-lg leading-snug mb-1">{copy.shortTitle}</div>
+                  <div
+                    className={`text-[11px] font-semibold mb-1 ${
+                      active ? 'text-white' : 'text-nordic-navy'
+                    }`}
+                  >
+                    {copy.priceLabel}
+                  </div>
                   <p
-                    className={`text-xs line-clamp-2 leading-relaxed ${
+                    className={`text-[11px] line-clamp-2 leading-relaxed ${
                       active ? 'text-white/75' : 'text-slate-500'
                     }`}
                   >
@@ -387,9 +400,14 @@ export function PhotoQuoteWidget({
             })}
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600 leading-relaxed">
-            <strong className="text-nordic-navy block mb-1">{activeOffer[lang].name}</strong>
-            {activeOffer[lang].summary}
+          <div className="bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600 leading-relaxed space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <strong className="text-nordic-navy">{activeOffer[lang].name}</strong>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-nordic-gold">
+                {activeOffer[lang].vatNote}
+              </span>
+            </div>
+            <p>{activeOffer[lang].scopeCap}</p>
           </div>
 
           <Button
@@ -417,7 +435,6 @@ export function PhotoQuoteWidget({
             </span>
           </div>
 
-          {/* Photo upload zone */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-[10px] font-bold uppercase tracking-widest text-nordic-navy flex items-center gap-1.5">
@@ -487,7 +504,6 @@ export function PhotoQuoteWidget({
             )}
           </div>
 
-          {/* Postal code */}
           <div>
             <label
               htmlFor="intake-postal-code"
@@ -524,7 +540,6 @@ export function PhotoQuoteWidget({
             </div>
           </div>
 
-          {/* Note */}
           <div>
             <label
               htmlFor="intake-description"
@@ -541,8 +556,8 @@ export function PhotoQuoteWidget({
               onChange={(e) => setDescription(e.target.value)}
               placeholder={
                 lang === 'da'
-                  ? 'F.eks. opsætning af 65" TV på betonvæg, 3 gardinstænger og PAX-skab i Nordhavn...'
-                  : 'E.g. mount 65" TV on concrete wall, 3 curtain rails, IKEA wardrobe assembly in Nordhavn...'
+                  ? 'F.eks. opsætning af 65" TV på betonvæg, 3 gardinstænger og 1 PAX-skab i Nordhavn...'
+                  : 'E.g. mount 65" TV on concrete wall, 3 curtain rails, 1 IKEA PAX assembly in Nordhavn...'
               }
               className="w-full p-3 rounded-none border border-slate-200 bg-slate-50/50 text-sm focus:border-nordic-gold focus:outline-none"
             />
@@ -569,14 +584,14 @@ export function PhotoQuoteWidget({
         </div>
       )}
 
-      {/* Step 3: Contact Info & Submit */}
+      {/* Step 3: Contact Info, Billing Mode & Partner Code */}
       {step === 3 && (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3.5">
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
               {lang === 'da'
-                ? 'Trin 3 — Hvor må vi sende tilbuddet?'
-                : 'Step 3 — Where should we send your quote?'}
+                ? 'Trin 3 — Modtag dit tilbud'
+                : 'Step 3 — Receive Your Quote'}
             </p>
             <span className="text-[10px] font-semibold text-nordic-navy bg-slate-100 px-2.5 py-1">
               {postalCode} · {photos.length} {lang === 'da' ? 'fotos' : 'photos'}
@@ -586,7 +601,7 @@ export function PhotoQuoteWidget({
           <div>
             <label
               htmlFor="intake-name"
-              className="text-[10px] font-bold uppercase tracking-widest text-nordic-navy block mb-1.5"
+              className="text-[10px] font-bold uppercase tracking-widest text-nordic-navy block mb-1"
             >
               {lang === 'da' ? 'Navn / Virksomhed' : 'Name / Company'}
             </label>
@@ -596,7 +611,7 @@ export function PhotoQuoteWidget({
               value={contactName}
               onChange={(e) => setContactName(e.target.value)}
               placeholder={lang === 'da' ? 'Dit navn eller kontor' : 'Your name or company'}
-              className="h-11 rounded-none border-slate-200 bg-slate-50/50 text-sm"
+              className="h-10 rounded-none border-slate-200 bg-slate-50/50 text-sm"
             />
           </div>
 
@@ -604,7 +619,7 @@ export function PhotoQuoteWidget({
             <div>
               <label
                 htmlFor="intake-email"
-                className="text-[10px] font-bold uppercase tracking-widest text-nordic-navy block mb-1.5"
+                className="text-[10px] font-bold uppercase tracking-widest text-nordic-navy block mb-1"
               >
                 E-mail
               </label>
@@ -614,13 +629,13 @@ export function PhotoQuoteWidget({
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="h-11 rounded-none border-slate-200 bg-slate-50/50 text-sm"
+                className="h-10 rounded-none border-slate-200 bg-slate-50/50 text-sm"
               />
             </div>
             <div>
               <label
                 htmlFor="intake-phone"
-                className="text-[10px] font-bold uppercase tracking-widest text-nordic-navy block mb-1.5"
+                className="text-[10px] font-bold uppercase tracking-widest text-nordic-navy block mb-1"
               >
                 {lang === 'da' ? 'Telefon (valgfri v. e-mail)' : 'Phone (optional w/ email)'}
               </label>
@@ -630,7 +645,51 @@ export function PhotoQuoteWidget({
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
                 placeholder="+45 71 87 33 67"
-                className="h-11 rounded-none border-slate-200 bg-slate-50/50 text-sm"
+                className="h-10 rounded-none border-slate-200 bg-slate-50/50 text-sm"
+              />
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label
+                htmlFor="intake-billing-mode"
+                className="text-[10px] font-bold uppercase tracking-widest text-nordic-navy block mb-1"
+              >
+                {lang === 'da' ? 'Fakturering / Moms' : 'Billing & VAT'}
+              </label>
+              <select
+                id="intake-billing-mode"
+                value={billingMode}
+                onChange={(e) => setBillingMode(e.target.value as BillingMode)}
+                className="w-full h-10 px-2.5 border border-slate-200 bg-slate-50/50 text-xs"
+              >
+                <option value="b2c_inkl_moms">
+                  {lang === 'da'
+                    ? 'Privat / Relocation-tilskud (inkl. moms)'
+                    : 'Private / Settling-in grant (inkl. moms)'}
+                </option>
+                <option value="b2b_ekskl_moms">
+                  {lang === 'da'
+                    ? 'Virksomhed / Bureau / Udlejer (ekskl. moms)'
+                    : 'Company / DSP / Landlord (ekskl. moms)'}
+                </option>
+              </select>
+            </div>
+            <div>
+              <label
+                htmlFor="intake-partner-code"
+                className="text-[10px] font-bold uppercase tracking-widest text-nordic-navy flex items-center gap-1 mb-1"
+              >
+                <Tag className="w-3 h-3 text-nordic-gold" />
+                {lang === 'da' ? 'Relocation-kode (valgfri)' : 'Partner Code (optional)'}
+              </label>
+              <Input
+                id="intake-partner-code"
+                value={partnerCode}
+                onChange={(e) => setPartnerCode(e.target.value)}
+                placeholder="DSP-CPH-10"
+                className="h-10 rounded-none border-slate-200 bg-slate-50/50 text-xs uppercase"
               />
             </div>
           </div>
@@ -639,8 +698,8 @@ export function PhotoQuoteWidget({
             <ShieldCheck className="w-4 h-4 text-nordic-gold shrink-0 mt-0.5" />
             <span>
               {lang === 'da'
-                ? 'Alle fotos gemmes privat og gennemgås manuelt før fastpristilbud sendes. Autoriseret el/VVS flagges automatisk.'
-                : 'Photos are stored privately and reviewed before issuing a fixed-price quote. Authorized Danish el/VVS rules are checked automatically.'}
+                ? 'Alle fotos gemmes privat og gennemgås før endeligt tilbud sendes (CVR: 45009769). Autoriseret el/VVS flagges automatisk.'
+                : 'Photos are stored privately and reviewed before issuing a final quote (CVR: 45009769). Authorized Danish el/VVS rules are checked automatically.'}
             </span>
           </div>
 

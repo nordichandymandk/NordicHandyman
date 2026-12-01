@@ -84,8 +84,14 @@ export default function ServicesPage() {
                     </span>
                   </div>
                   <h2 className="font-serif text-3xl text-nordic-navy mb-2">{copy.name}</h2>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-nordic-gold mb-2">
+                    {copy.vatNote}
+                  </p>
                   <p className="text-sm text-slate-500 mb-4">{copy.audience}</p>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-6">{copy.summary}</p>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">{copy.summary}</p>
+                  <div className="bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 leading-relaxed mb-5">
+                    {copy.scopeCap}
+                  </div>
                   <ul className="space-y-2 mb-8">
                     {copy.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2 text-sm text-slate-700">

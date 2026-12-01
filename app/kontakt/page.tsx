@@ -106,7 +106,7 @@ export default function Kontakt() {
                   </div>
                   <div>
                     <h4 className="text-[10px] font-bold text-nordic-navy uppercase tracking-widest mb-2">{t.contact.email}</h4>
-                    <a href="mailto:nordichandymandk@gmail.com" className="text-2xl font-serif text-nordic-navy hover:text-nordic-gold transition-colors">nordichandymandk@gmail.com</a>
+                    <a href="mailto:kontakt@nordichandyman.dk" className="text-2xl font-serif text-nordic-navy hover:text-nordic-gold transition-colors">kontakt@nordichandyman.dk</a>
                   </div>
                 </div>
 
@@ -162,9 +162,9 @@ export default function Kontakt() {
                     className="w-full h-16 px-4 rounded-none border border-slate-200 focus:border-nordic-gold focus:outline-none transition-colors bg-slate-50/50 text-sm font-light appearance-none"
                   >
                     <option value="">{t.contact.form.servicePlaceholder}</option>
-                    <option value="move_in">{lang === 'da' ? 'Indflytningsklar Pakke (3.900 – 7.500 DKK)' : 'Move-In Ready Package (3,900 – 7,500 DKK)'}</option>
-                    <option value="move_out">{lang === 'da' ? 'Flyttesyn & Depositum-Sikring (6.500 – 18.000 DKK)' : 'Deposit-Back Move-Out Refresh (6,500 – 18,000 DKK)'}</option>
-                    <option value="retainer">{lang === 'da' ? 'Månedlig Kontor- & Udlejeraftale (2.900 – 6.900 DKK/md.)' : 'Monthly Office & Landlord Retainer (2,900 – 6,900 DKK/mo)'}</option>
+                    <option value="move_in">{lang === 'da' ? 'Indflytningsklar Pakke (3.900 – 7.500 DKK inkl. moms)' : 'Move-In Ready Package (3,900 – 7,500 DKK incl. VAT)'}</option>
+                    <option value="move_out">{lang === 'da' ? 'Flyttesyn & Depositum-Sikring (6.500 – 18.000 DKK inkl. moms)' : 'Deposit-Back Move-Out Refresh (6,500 – 18,000 DKK incl. VAT)'}</option>
+                    <option value="retainer">{lang === 'da' ? 'Månedlig Kontor- & Udlejeraftale (2.900 – 6.900 DKK/md. ekskl. moms)' : 'Monthly Office & Landlord Retainer (2,900 – 6,900 DKK/mo excl. VAT)'}</option>
                     <option value="ejendomspleje">{t.services.items.propertyCare.name}</option>
                     <option value="havepleje">{t.services.items.gardenPark.name}</option>
                     <option value="flytning">{t.services.items.moving.name}</option>

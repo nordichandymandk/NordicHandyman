@@ -128,20 +128,35 @@ export default function Home() {
               <div className="grid sm:grid-cols-3 gap-4 pt-6 border-t border-white/15 text-xs text-white/80">
                 <div>
                   <div className="font-serif text-xl text-nordic-gold">3.900+ DKK</div>
-                  <div className="text-[11px] text-white/70">
-                    {lang === 'da' ? 'Indflytningsklar pakke' : 'Move-In Ready package'}
+                  <div className="text-[11px] text-white/85">
+                    {lang === 'da'
+                      ? 'Indflytningsklar (inkl. moms)'
+                      : 'Move-In Ready (incl. VAT)'}
+                  </div>
+                  <div className="text-[10px] text-white/55">
+                    {lang === 'da' ? 'Op til 4 t. / 6 opgaver' : 'Up to 4 hrs / 6 tasks'}
                   </div>
                 </div>
                 <div>
                   <div className="font-serif text-xl text-nordic-gold">6.500+ DKK</div>
-                  <div className="text-[11px] text-white/70">
-                    {lang === 'da' ? 'Flyttesyn & depositum' : 'Deposit-back flyttesyn'}
+                  <div className="text-[11px] text-white/85">
+                    {lang === 'da'
+                      ? 'Flyttesyn Prep (inkl. moms)'
+                      : 'Move-Out Refresh (incl. VAT)'}
+                  </div>
+                  <div className="text-[10px] text-white/55">
+                    {lang === 'da' ? 'Op til 60 m² / 8 t.' : 'Up to 60 m² / 8 hrs'}
                   </div>
                 </div>
                 <div>
                   <div className="font-serif text-xl text-nordic-gold">2.900+ DKK/md</div>
-                  <div className="text-[11px] text-white/70">
-                    {lang === 'da' ? 'Kontor & udlejer aftale' : 'Office & landlord MRR'}
+                  <div className="text-[11px] text-white/85">
+                    {lang === 'da'
+                      ? 'Kontoraftale (ekskl. moms)'
+                      : 'Office Retainer (excl. VAT)'}
+                  </div>
+                  <div className="text-[10px] text-white/55">
+                    {lang === 'da' ? 'Inkl. 4 t./md. & 48t SLA' : 'Incl. 4 hrs/mo & 48h SLA'}
                   </div>
                 </div>
               </div>
@@ -152,6 +167,12 @@ export default function Home() {
                   className="inline-flex items-center border border-white/30 px-6 py-3 text-[10px] font-bold uppercase tracking-[0.25em] text-white hover:border-nordic-gold hover:text-nordic-gold transition-colors"
                 >
                   {t.hero.ctaExplore}
+                </Link>
+                <Link
+                  href="/partners"
+                  className="inline-flex items-center border border-nordic-gold/50 bg-nordic-gold/10 px-6 py-3 text-[10px] font-bold uppercase tracking-[0.25em] text-nordic-gold hover:bg-nordic-gold hover:text-white transition-colors"
+                >
+                  {lang === 'da' ? 'Relocation-partnere (48–72t SLA)' : 'Relocation Partners (48–72h SLA)'}
                 </Link>
               </div>
             </div>
