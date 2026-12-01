@@ -4,6 +4,8 @@ test('homepage displays VAT labels, scope caps, and photo-to-quote widget', asyn
   await page.goto('http://localhost:3000');
 
   await expect(page.locator('nav').getByAltText('Nordic Handyman')).toBeVisible();
+  await expect(page.locator('nav').getByRole('link', { name: /om os|about/i })).toHaveCount(0);
+  await expect(page.locator('footer').getByRole('link', { name: /om os|about/i })).toBeVisible();
   await expect(page.locator('h1')).toContainText('Tosproget ejendomspleje');
   await expect(page.locator('iframe[src*="youtube.com"]')).toHaveCount(0);
 

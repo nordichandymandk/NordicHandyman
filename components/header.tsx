@@ -62,14 +62,6 @@ export function Header() {
               >
                 {lang === 'da' ? 'Relocation Partnere' : 'Relocation Partners'}
               </Link>
-              <Link
-                href="/om-os"
-                className={`text-[10px] font-bold tracking-[0.2em] hover:text-nordic-gold transition-colors uppercase ${
-                  pathname === '/om-os' ? 'text-nordic-gold' : 'text-nordic-navy'
-                }`}
-              >
-                {t.nav.about}
-              </Link>
             </div>
           </div>
           <div className="flex items-center gap-5">

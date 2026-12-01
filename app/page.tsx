@@ -98,9 +98,9 @@ export default function Home() {
             alt="Nordic Handyman Greater Copenhagen property care"
             fill
             priority
-            className="object-cover opacity-35"
+            className="object-cover opacity-45"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-nordic-navy via-nordic-navy/85 to-nordic-navy/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-nordic-navy via-nordic-navy/85 to-nordic-navy/65" />
         </div>
 
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
