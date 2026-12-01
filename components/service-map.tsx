@@ -14,9 +14,7 @@ export function ServiceMap() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-48 bg-slate-950 overflow-hidden relative">
-      <div className="absolute inset-0 bg-[url('/images/pattern.png')] opacity-5 pointer-events-none" />
-
+    <section className="py-36 bg-slate-950 overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 relative z-10">
         <div className="text-center mb-24">
           <h2 className="text-[10px] uppercase tracking-[0.6em] text-nordic-gold font-bold mb-8">

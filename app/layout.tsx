@@ -13,15 +13,17 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nordichandyman.dk'),
-  title: 'Nordic Handyman - Kompromisløs ejendomsservice til Danmarks mest eksklusive adresser',
-  description: 'Diskret ambassadevedligeholdelse, parkpleje og eksklusiv flytning i Hellerup og på Strandvejen.',
+  metadataBase: new URL('https://www.nordichandyman.dk'),
+  title: 'Nordic Handyman — Bilingual Turnkey Property Care & Retainers | Greater Copenhagen',
+  description:
+    'Fixed-price move-in packages, deposit-back flyttesyn prep, monthly office/landlord retainers, and 15-minute photo-to-quote scoping in Greater Copenhagen.',
   icons: {
     icon: '/images/Nordic Logo.png',
   },
   openGraph: {
-    title: 'Nordic Handyman - Eksklusiv Ejendomsservice',
-    description: 'Vi varetager dine værdier med absolut diskretion og tårnhøjt fagligt niveau.',
+    title: 'Nordic Handyman — Bilingual Property Care & Turnkey Packages',
+    description:
+      'Fixed-price bilingual property care and recurring maintenance retainers in Copenhagen, Frederiksberg, Nordhavn, Lyngby, and Hellerup.',
     images: [{ url: '/images/Hero section Cover - Nordic handyman .jpg' }],
   },
 };

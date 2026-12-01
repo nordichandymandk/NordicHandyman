@@ -2,105 +2,146 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { LayoutPanelTop, Hammer, Sparkles, Wrench, Shovel, Paintbrush, Droplets, Truck, Eraser, House, MapPin, Search } from 'lucide-react';
+import { useLanguage } from '@/components/language-provider';
+import { OFFER_CATALOG, type OfferType } from '@/lib/offers';
 
-const services = [
-  { name: 'Murer', slug: 'murer', image: '/images/Brick layer.jpg', icon: LayoutPanelTop, desc: 'Professionelt murerarbejde.' },
-  { name: 'Tømrer', slug: 'toemrer', image: '/images/Carpenter.jpg', icon: Hammer, desc: 'Alt inden for tømrerarbejde.' },
-  { name: 'Rengøring', slug: 'rengoering', image: '/images/Cleaner.jpg', icon: Sparkles, desc: 'Grundig og effektiv rengøring.' },
-  { name: 'Elektriker', slug: 'elektriker', image: '/images/Electrician.jpg', icon: Wrench, desc: 'Sikker el-installation.' },
-  { name: 'Havearbejde', slug: 'havearbejde', image: '/images/Gardner.jpg', icon: Shovel, desc: 'Vedligeholdelse af din have.' },
-  { name: 'Maler', slug: 'maler', image: '/images/Painter.jpg', icon: Paintbrush, desc: 'Kvalitetsbevidst malerarbejde.' },
-  { name: 'VVS', slug: 'vvs', image: '/images/VVS.jpg', icon: Droplets, desc: 'Autoriseret VVS-service.' },
-  { name: 'Flyttehjælp', slug: 'flyttehjaelp', image: '/images/movers.jpg', icon: Truck, desc: 'Sikker og effektiv flyttehjælp.' },
-  { name: 'Pudsearbejde', slug: 'pudsearbejde', image: '/images/Plastering.jpg', icon: Eraser, desc: 'Perfekt finish på dine vægge.' },
-  { name: 'Vinduespudser', slug: 'vinduespudser', image: '/images/Window cleaner.jpg', icon: Sparkles, desc: 'Krystalklare ruder hver gang.' },
-  { name: 'Møbelsamling', slug: 'moebelsamling', image: '/images/funiture assemby.jpg', icon: Wrench, desc: 'Vi samler dine nye møbler.' },
-];
+const OFFER_IDS: OfferType[] = ['move_in', 'move_out', 'retainer', 'custom'];
 
 export default function ServicesPage() {
+  const { lang, t } = useLanguage();
+
+  const specialtyPillars = [
+    {
+      slug: 'ejendomspleje',
+      image: '/images/ejendomspleje-new.jpg',
+      title: t.services.items.propertyCare.name,
+      text: t.services.items.propertyCare.text,
+    },
+    {
+      slug: 'havepleje',
+      image: '/images/park-havepleje-park.jpg',
+      title: t.services.items.gardenPark.name,
+      text: t.services.items.gardenPark.text,
+    },
+    {
+      slug: 'flytning',
+      image: '/images/moving.webp',
+      title: t.services.items.moving.name,
+      text: t.services.items.moving.text,
+    },
+    {
+      slug: 'ambassadeservice',
+      image: '/images/ambassadeservice-new.jpg',
+      title: t.services.items.diplomatic.name,
+      text: t.services.items.diplomatic.text,
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-nordic-gray">
-      {/* Navigation */}
-      <nav className="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/images/Nordic Handyman Logo.png"
-              alt="Nordic Handyman"
-              width={200}
-              height={45}
-              className="h-10 w-auto"
-            />
-          </Link>
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/" className="text-sm font-semibold text-nordic-navy hover:text-nordic-blue">Forside</Link>
-            <Link href="/om-os" className="text-sm font-semibold text-nordic-navy hover:text-nordic-blue">Om os</Link>
-            <Link href="/kontakt" className="text-sm font-semibold text-nordic-navy hover:text-nordic-blue">Kontakt</Link>
-          </div>
-          <Link href="/book">
-            <Button size="sm" className="bg-nordic-navy text-white rounded-full px-6">Book nu</Button>
-          </Link>
-        </div>
-      </nav>
-
-      {/* Hero */}
-      <section className="py-20 px-4 bg-[#E9F1F8]">
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-nordic-blue/10 text-nordic-blue rounded-full px-4 py-2 mb-6">
-            <House className="w-4 h-4" />
-            <span className="text-sm font-bold uppercase tracking-wider">Vores Tjenester</span>
-          </div>
-          <h1 className="text-5xl font-black text-nordic-navy mb-6">Alt til dit hjem</h1>
-          <p className="text-xl text-slate-600 max-w-2xl mx-auto mb-10">
-            Vi tilbyder et komplet udvalg af håndværkerservices til dit hjem. Professionelt udført og altid til tiden.
+    <div className="min-h-screen bg-white pt-28">
+      <section className="py-16 px-4 bg-[#f8fafc] border-b border-slate-100">
+        <div className="max-w-7xl mx-auto">
+          <p className="text-[11px] uppercase tracking-[0.45em] text-nordic-gold font-bold mb-4">
+            {lang === 'da' ? 'Pakker, Retainers & Specialer' : 'Packages, Retainers & Trades'}
           </p>
-
-          <div className="max-w-xl mx-auto relative">
-            <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Indtast postnummer for at se tilgængelighed"
-              className="w-full pl-12 pr-4 py-4 rounded-2xl border-0 shadow-lg focus:ring-2 focus:ring-nordic-blue"
-            />
-            <Button className="absolute right-2 top-2 bg-nordic-navy hover:bg-nordic-blue text-white rounded-xl">
-              Tjek nu
+          <h1 className="font-serif text-4xl md:text-6xl text-nordic-navy mb-6 max-w-4xl leading-tight">
+            {lang === 'da'
+              ? 'Gennemskuelige fastprisløsninger til boliger, kontorer og udlejere'
+              : 'Transparent Fixed-Price Packages & Retainers in Greater Copenhagen'}
+          </h1>
+          <p className="text-lg text-slate-600 font-light max-w-2xl mb-8">
+            {lang === 'da'
+              ? 'Start med 1–4 fotos i vores Photo-to-Quote flow og få et skriftligt tilbud på dansk eller engelsk.'
+              : 'Start with 1–4 photos in our Photo-to-Quote intake and receive a clear bilingual fixed-price proposal.'}
+          </p>
+          <Link href="/#quote-intake">
+            <Button className="h-12 px-8 bg-nordic-navy text-white hover:bg-nordic-gold rounded-none text-[10px] font-bold uppercase tracking-[0.25em]">
+              {lang === 'da' ? 'Få Photo-to-Quote nu' : 'Get Photo-to-Quote Now'}
             </Button>
+          </Link>
+        </div>
+      </section>
+
+      <section className="py-20 px-4">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8">
+          {OFFER_IDS.map((id) => {
+            const offer = OFFER_CATALOG[id];
+            const copy = offer[lang];
+            return (
+              <div
+                key={id}
+                className="border border-slate-200 p-8 flex flex-col justify-between bg-white shadow-sm"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-3">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-nordic-gold">
+                      {copy.badge}
+                    </span>
+                    <span className="text-sm font-semibold text-nordic-navy">
+                      {copy.priceLabel}
+                    </span>
+                  </div>
+                  <h2 className="font-serif text-3xl text-nordic-navy mb-2">{copy.name}</h2>
+                  <p className="text-sm text-slate-500 mb-4">{copy.audience}</p>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-6">{copy.summary}</p>
+                  <ul className="space-y-2 mb-8">
+                    {copy.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-2 text-sm text-slate-700">
+                        <Check className="w-4 h-4 text-nordic-gold shrink-0 mt-0.5" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link href={`/kontakt?service=${id}`}>
+                  <Button
+                    variant="outline"
+                    className="w-full h-11 border-nordic-navy text-nordic-navy hover:bg-nordic-navy hover:text-white rounded-none text-[10px] font-bold uppercase tracking-[0.25em]"
+                  >
+                    {lang === 'da' ? 'Anmod om tilbud' : 'Request Quote'}
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="py-20 px-4 bg-slate-50 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="font-serif text-3xl md:text-4xl text-nordic-navy mb-10">
+            {lang === 'da' ? 'Fagområder & Specialer' : 'Specialist Service Pillars'}
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {specialtyPillars.map((pillar) => (
+              <Link
+                key={pillar.slug}
+                href={`/services/${pillar.slug}`}
+                className="group bg-white border border-slate-200 overflow-hidden hover:border-nordic-gold transition-colors"
+              >
+                <div className="relative h-48">
+                  <Image
+                    src={pillar.image}
+                    alt={pillar.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="font-serif text-xl text-nordic-navy mb-2">{pillar.title}</h3>
+                  <p className="text-xs text-slate-500 line-clamp-3 leading-relaxed">
+                    {pillar.text}
+                  </p>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
-
-      {/* Grid */}
-      <section className="py-24 px-4">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service) => (
-            <Link key={service.slug} href={`/services/${service.slug}`} className="group bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100">
-              <div className="relative h-64">
-                <Image src={service.image} alt={service.name} fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-nordic-navy/20 group-hover:bg-nordic-navy/0 transition-colors" />
-              </div>
-              <div className="p-8">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-nordic-gray flex items-center justify-center">
-                    <service.icon className="w-6 h-6 text-nordic-blue" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-nordic-navy">{service.name}</h3>
-                </div>
-                <p className="text-slate-600 mb-6">{service.desc}</p>
-                <div className="flex items-center text-nordic-blue font-bold">
-                  Læs mere & book
-                  <Search className="w-4 h-4 ml-2" />
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <footer className="bg-nordic-navy text-white py-12 px-4 text-center">
-        <p className="text-white/40">© 2024 Nordic Handyman ApS</p>
-      </footer>
     </div>
   );
 }

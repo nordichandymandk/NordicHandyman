@@ -1,19 +1,29 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Mail, Phone, MapPin, Globe, Loader2, ArrowLeft } from 'lucide-react';
+import { Mail, Phone, MapPin, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/components/language-provider';
-import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
-import Link from 'next/link';
 import Image from 'next/image';
+
+function ServiceParamSync({ onService }: { onService: (value: string) => void }) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const serviceParam = searchParams.get('service');
+    if (serviceParam) {
+      onService(serviceParam);
+    }
+  }, [searchParams, onService]);
+
+  return null;
+}
 
 export default function Kontakt() {
   const { lang, t } = useLanguage();
-  const searchParams = useSearchParams();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -22,29 +32,33 @@ export default function Kontakt() {
     service: ''
   });
 
-  useEffect(() => {
-    const serviceParam = searchParams.get('service');
-    if (serviceParam) {
-      setFormData(prev => ({ ...prev, service: serviceParam }));
-    }
-  }, [searchParams]);
+  const handleServiceParam = useCallback((serviceParam: string) => {
+    setFormData((prev) =>
+      prev.service === serviceParam ? prev : { ...prev, service: serviceParam }
+    );
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
     try {
-      const { error } = await supabase
-        .from('leads')
-        .insert([{
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
           contact_info: `${formData.name} <${formData.email}>`,
           message: formData.message,
           source: 'contact_page',
           language: lang,
-          service: formData.service
-        }]);
+          service: formData.service,
+        }),
+      });
 
-      if (error) throw error;
+      if (!response.ok) {
+        const err = (await response.json().catch(() => ({}))) as { error?: string };
+        throw new Error(err.error || 'Failed to submit contact form');
+      }
 
       toast.success(lang === 'da' ? 'Besked sendt! Vi kontakter dig snarest.' : 'Message sent! We will contact you shortly.');
       setFormData({ name: '', email: '', message: '', service: '' });
@@ -58,6 +72,9 @@ export default function Kontakt() {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      <Suspense fallback={null}>
+        <ServiceParamSync onService={handleServiceParam} />
+      </Suspense>
       <div className="pt-48 pb-32">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-24 items-start">
@@ -145,6 +162,9 @@ export default function Kontakt() {
                     className="w-full h-16 px-4 rounded-none border border-slate-200 focus:border-nordic-gold focus:outline-none transition-colors bg-slate-50/50 text-sm font-light appearance-none"
                   >
                     <option value="">{t.contact.form.servicePlaceholder}</option>
+                    <option value="move_in">{lang === 'da' ? 'Indflytningsklar Pakke (3.900 – 7.500 DKK)' : 'Move-In Ready Package (3,900 – 7,500 DKK)'}</option>
+                    <option value="move_out">{lang === 'da' ? 'Flyttesyn & Depositum-Sikring (6.500 – 18.000 DKK)' : 'Deposit-Back Move-Out Refresh (6,500 – 18,000 DKK)'}</option>
+                    <option value="retainer">{lang === 'da' ? 'Månedlig Kontor- & Udlejeraftale (2.900 – 6.900 DKK/md.)' : 'Monthly Office & Landlord Retainer (2,900 – 6,900 DKK/mo)'}</option>
                     <option value="ejendomspleje">{t.services.items.propertyCare.name}</option>
                     <option value="havepleje">{t.services.items.gardenPark.name}</option>
                     <option value="flytning">{t.services.items.moving.name}</option>

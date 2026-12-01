@@ -6,21 +6,20 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useLanguage } from '@/components/language-provider';
-import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
 import { Sparkles, Loader2 } from 'lucide-react';
 
 const carouselData = [
-  { slug: 'murer', img: '/images/Brick layer.jpg' },
-  { slug: 'toemrer', img: '/images/Carpenter.jpg' },
-  { slug: 'elektriker', img: '/images/Electrician.jpg' },
-  { slug: 'havepleje', img: '/images/Gardner.jpg' },
-  { slug: 'maler', img: '/images/Painter.jpg' },
-  { slug: 'vvs', img: '/images/VVS.jpg' },
-  { slug: 'vinduespudsning', img: '/images/Window cleaner.jpg' },
-  { slug: 'moebelsamling', img: '/images/funiture assemby.jpg' },
-  { slug: 'flytning', img: '/images/movers.jpg' },
   { slug: 'ejendomspleje', img: '/images/ejendomspleje-new.jpg' },
+  { slug: 'ejendomspleje', img: '/images/Carpenter.jpg' },
+  { slug: 'ejendomspleje', img: '/images/Electrician.jpg' },
+  { slug: 'havepleje', img: '/images/Gardner.jpg' },
+  { slug: 'flytning', img: '/images/Painter.jpg' },
+  { slug: 'ejendomspleje', img: '/images/VVS.jpg' },
+  { slug: 'havepleje', img: '/images/Window cleaner.jpg' },
+  { slug: 'flytning', img: '/images/funiture assemby.jpg' },
+  { slug: 'flytning', img: '/images/movers.jpg' },
+  { slug: 'ambassadeservice', img: '/images/ambassadeservice-new.jpg' },
 ];
 
 const col1Data = [...carouselData.slice(0, 6), ...carouselData.slice(0, 6)];
@@ -52,11 +51,20 @@ export function CTASection() {
     setIsCtaSubmitting(true);
 
     try {
-      const { error } = await supabase
-        .from('leads')
-        .insert([{ contact_info: ctaContactInfo, source: 'cta_capture', language: lang }]);
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contact_info: ctaContactInfo,
+          source: 'cta_capture',
+          language: lang,
+        }),
+      });
 
-      if (error) throw error;
+      if (!response.ok) {
+        const err = (await response.json().catch(() => ({}))) as { error?: string };
+        throw new Error(err.error || 'Request failed');
+      }
 
       toast.success(lang === 'da' ? 'Tak! Vi kontakter dig snarest.' : 'Thank you! We will contact you shortly.');
       setCtaContactInfo('');

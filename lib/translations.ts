@@ -1,40 +1,43 @@
 export const translations = {
   da: {
     nav: {
+      packages: 'Pakker & Priser',
+      photoQuote: 'Photo-to-Quote',
       propertyCare: 'Ejendomspleje',
+      moving: 'Flyttesyn & Relocation',
+      about: 'Om os',
       gardenPark: 'Park & Have',
-      moving: 'Flytning & Relocation',
-      diplomatic: 'Diplomatiske Tjenester',
-      requestConsultation: 'Anmod om Konsultation',
+      diplomatic: 'Erhverv & Ambassader',
+      requestConsultation: 'Få Fastpristilbud',
     },
     hero: {
-      headline: 'Kompromisløs ejendomspleje til Danmarks mest eksklusive adresser.',
-      subheadlinePrefix: 'Vi varetager herskabsejendomme, ',
-      subheadlineHighlight: 'ambassader og luksusvillaer i Hellerup, Charlottenlund og langs Strandvejen',
-      subheadlineSuffix: '. Altid med absolut diskretion og tårnhøjt fagligt niveau.',
-      inputPlaceholder: 'Indtast dit telefonnummer eller e-mail for en fortrolig samtale',
-      ctaConcierge: 'Kontakt Vores Concierge',
-      ctaExplore: 'Udforsk Vores Services',
+      headline: 'Tosproget ejendomspleje og fastprispakker i Storkøbenhavn.',
+      subheadlinePrefix: 'Indflytningsklare løsninger, flyttesyn-klargøring og månedlige vedligeholdelsesaftaler i ',
+      subheadlineHighlight: 'København, Frederiksberg, Nordhavn, Lyngby og Hellerup',
+      subheadlineSuffix: ' — vurderet ud fra dine fotos på 15 minutter.',
+      inputPlaceholder: 'Indtast dit telefonnummer eller e-mail for en hurtig aftale',
+      ctaConcierge: 'Få et fastpristilbud',
+      ctaExplore: 'Se Pakker & Priser',
     },
     banners: {
-      pet: 'PET-egnethed & Straffeattest',
-      vat: 'Momsfritagede fakturaer til ambassader',
-      insurance: 'Omfattende ansvarsforsikring for total tryghed',
+      pet: 'Flydende Dansk & Engelsk (DA / EN)',
+      vat: 'Fastpris-pakker & B2B-fakturering',
+      insurance: 'Vetted fagfolk, autoriseret el/VVS & ansvarsforsikring',
     },
     values: {
-      title: 'Vores Fundament',
-      subtitle: 'Værdier Der Forpligter',
+      title: 'Vores Model',
+      subtitle: 'Hvorfor Internationale Kunder & Kontorer Vælger Os',
       discretion: {
-        title: 'Absolut Diskretion',
-        text: 'Vores personale er sikkerhedsgodkendt og opererer under strenge fortrolighedsaftaler. Vi væbner os med tavshed og diskretion.',
+        title: 'Klart Sprog & Fast Pris',
+        text: 'Ingen tabte opkald eller uklare timeoverslag. Alle tilbud sendes skriftligt på dansk eller engelsk med klar fast pris før opstart.',
       },
       quality: {
-        title: 'Skræddersyet Kvalitet',
-        text: 'Vi tror ikke på standardløsninger. Hver opgave udføres til en pletfri standard med minutiøs sans for detaljen.',
+        title: '15-Min. Photo-to-Quote',
+        text: 'Upload 1–4 fotos og få et struktureret fastpristilbud hurtigt — gennemgået manuelt inkl. tjek for lovpligtig autoriseret el/VVS.',
       },
       contact: {
-        title: 'Én Fast Kontaktperson',
-        text: 'Du får tilknyttet en dedikeret estate manager, som koordinerer alle håndværkere, gartnere og detailere for dig.',
+        title: 'Én Partner til Alt',
+        text: 'Fra TV-ophængning og flyttesyn til løbende kontoraftaler koordinerer vi alt via vores faste hold af kvalitetssikrede specialister.',
       },
     },
     services: {
@@ -244,17 +247,17 @@ export const translations = {
       }
     },
     ctaSection: {
-      title: 'Din Personlige Estate Manager & Concierge',
-      subtitle: 'Fra diskret vedligeholdelse til omfattende ejendomspleje. Vi varetager alle jeres praktiske behov med professionalisme og diskretion.',
+      title: 'Tosproget Ejendomspleje Uden Besvær',
+      subtitle: 'Uanset om du hjælper internationale medarbejdere på plads, skal sikre depositum ved flyttesyn, eller driver kontor/klinik, får du én fast partner til klar fast pris.',
       inputPlaceholder: 'Indtast dit telefonnummer eller e-mail',
       submit: 'Anmod om opringning',
       call: 'Ring direkte',
-      book: 'Book en Konsultation',
+      book: 'Få Photo-to-Quote',
       benefits: [
-        'Sikkerhedsgodkendt personale',
-        'Dedikeret Estate Manager',
-        'Omfattende ansvarsforsikring for total tryghed',
-        'Momsfri fakturering til ambassader'
+        'Flydende dansk & engelsk koordinering',
+        'Fastprispakker & månedlige B2B-aftaler',
+        'Fuld erhvervsansvarsforsikring',
+        'Tilknyttet autoriseret el & VVS'
       ]
     },
     contact: {
@@ -316,40 +319,43 @@ export const translations = {
   },
   en: {
     nav: {
+      packages: 'Packages & Pricing',
+      photoQuote: 'Photo-to-Quote',
       propertyCare: 'Property Care',
+      moving: 'Move-Out & Relocation',
+      about: 'About',
       gardenPark: 'Garden & Park',
-      moving: 'Relocation & Moving',
-      diplomatic: 'Diplomatic Services',
-      requestConsultation: 'Request Consultation',
+      diplomatic: 'Corporate & Embassies',
+      requestConsultation: 'Get Fixed Quote',
     },
     hero: {
-      headline: 'Uncompromising property care for Denmark\'s most exclusive addresses.',
-      subheadlinePrefix: 'We manage manor houses, ',
-      subheadlineHighlight: 'embassies, and luxury villas in Hellerup, Charlottenlund, and along Strandvejen',
-      subheadlineSuffix: '. Always with absolute discretion and an exceptionally high level of professionalism.',
-      inputPlaceholder: 'Enter your phone number or email for a confidential conversation',
-      ctaConcierge: 'Contact Our Concierge',
-      ctaExplore: 'Explore Our Services',
+      headline: 'Bilingual Turnkey & Recurring Property Care in Greater Copenhagen.',
+      subheadlinePrefix: 'Fixed-price move-in packages, deposit-back move-out refreshes, and monthly office & landlord retainers across ',
+      subheadlineHighlight: 'Copenhagen, Frederiksberg, Nordhavn, Lyngby, and Hellerup',
+      subheadlineSuffix: ' — scoped from your photos in 15 minutes.',
+      inputPlaceholder: 'Enter your phone number or email for a quick quote',
+      ctaConcierge: 'Request Fixed Quote',
+      ctaExplore: 'View Packages & Pricing',
     },
     banners: {
-      pet: 'PET-eligibility & Clean Records',
-      vat: 'VAT-exempt billing for embassies',
-      insurance: 'Comprehensive liability insurance for total peace of mind',
+      pet: 'Fluent English & Danish (EN / DA)',
+      vat: 'Fixed-price packages & clean B2B billing',
+      insurance: 'Vetted trades, autoriseret el/VVS & full liability insurance',
     },
     values: {
-      title: 'Our Foundation',
-      subtitle: 'Values That Commit',
+      title: 'How We Win',
+      subtitle: 'Built for Expats, Relocation Teams & Offices',
       discretion: {
-        title: 'Absolute Discretion',
-        text: 'Our staff are security-vetted and operate under strict non-disclosure agreements. We arm ourselves with silence and discretion.',
+        title: 'Bilingual & Fixed-Price',
+        text: 'No missed calls or vague hourly estimates. Every scope and invoice is delivered clearly in English or Danish before work starts.',
       },
       quality: {
-        title: 'Bespoke Quality',
-        text: 'We do not believe in standard solutions. Every task is executed to a spotless standard with meticulous attention to detail.',
+        title: '15-Min Photo-to-Quote',
+        text: 'Upload 1–4 photos for rapid structured scoping with human approval and automatic Danish autoriseret el/VVS compliance checks.',
       },
       contact: {
-        title: 'Single Point of Contact',
-        text: 'You will be assigned a dedicated estate manager who coordinates all craftsmen, gardeners, and detailers for you.',
+        title: 'Single Reliable Partner',
+        text: 'From move-in mounting and flyttesyn prep to monthly office retainers, we coordinate a vetted multi-trade bench seamlessly.',
       },
     },
     services: {
@@ -559,17 +565,17 @@ export const translations = {
       }
     },
     ctaSection: {
-      title: 'Your Personal Estate Manager & Concierge',
-      subtitle: 'From discreet maintenance to comprehensive property care. We handle all your practical needs with professionalism and discretion.',
+      title: 'Bilingual Property Care Without the Friction',
+      subtitle: 'Whether you are relocating to Copenhagen, preparing a rental for flyttesyn, or running a 10–60 person office, get one reliable partner with transparent fixed pricing.',
       inputPlaceholder: 'Enter your phone number or email',
-      submit: 'Request a call',
+      submit: 'Request callback',
       call: 'Call directly',
-      book: 'Book a Consultation',
+      book: 'Get Photo-to-Quote',
       benefits: [
-        'Security-vetted personnel',
-        'Dedicated Estate Manager',
-        'Comprehensive liability insurance for total peace of mind',
-        'VAT-exempt billing for embassies'
+        'Fluent Danish & English coordination',
+        'Fixed-price packages & monthly retainers',
+        'Full commercial liability insurance (erhvervsansvarsforsikring)',
+        'Partnered autoriseret el & VVS specialists'
       ]
     },
     contact: {
